@@ -160,7 +160,7 @@
 
 ## 使用方法
 
-1. 导入 JSON 到你的 ComfyUI，确保已下载：NovaAnimeAMV70 主模型、Qwen3-0.6B 文本编码器、Qwen-Image VAE；需要时再装 Anima LoRA
+1. 导入 JSON 到你的 ComfyUI，确保已下载：NovaAnimeAMV70 主模型、Qwen3-0.6B 文本编码器、Qwen-Image VAE；需要时再装 LoRA
 2. 正面提示词写入节点 **8 的 value**（会自动拼接节点 18 的画风后缀）：
    - 固定开头：`Anime illustration, 2D anime style, clean crisp line art`
    - 接英文自然语言整段描述或 Danbooru 风格标签（如 `1girl, black hair, ...`）

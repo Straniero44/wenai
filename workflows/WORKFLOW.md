@@ -109,7 +109,7 @@
 | 30:6 | CLIPTextEncode | 正向条件编码 |
 | 30:13 | ConditioningZeroOut | 负向条件（CFG 1 下为零化占位） |
 | 30:5 | EmptyLatentImage | 画布（由 49 分辨率选择器决定） |
-| 49 | ResolutionSelector | 分辨率：1:1 / 1MP / 8 对齐 |
+| 49 | ResolutionSelector | 分辨率：4:3 / 1MP / 8 对齐 |
 | 30:3 | KSampler | 采样：euler / simple，8 步，CFG 1 |
 | 30:8 | VAEDecode | 解码 |
 | 29 | SaveImage | 输出（前缀 nsfw-anime/nsfw-img） |
@@ -128,7 +128,7 @@
 
 - Krea2 走自然语言提示词，不认 Danbooru 标签；括号权重在普通 CLIP 编码下无效
 - CFG 为 1，负向条件被 `ConditioningZeroOut` 置零；负面词在此工作流基本不起作用
-- 分辨率由节点 49 控制（默认 1:1 / 1MP），改画幅请改这里
+- 分辨率由节点 49 控制（默认 4:3 / 1MP），改画幅请改这里
 
 ---
 

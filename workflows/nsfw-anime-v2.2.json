@@ -1,0 +1,337 @@
+{
+  "1": {
+    "inputs": {
+      "unet_name": "NovaAnimeAMV70.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Nova Anime AM 主模型 (UNET)"
+    }
+  },
+  "2": {
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Anima 文本编码器 (Qwen3-0.6B)"
+    }
+  },
+  "3": {
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Anima 专用 16通道 VAE"
+    }
+  },
+  "4": {
+    "inputs": {
+      "lora_name": "Asanagi_Anima V2.safetensors",
+      "strength_model": 1,
+      "strength_clip": 1,
+      "model": [
+        "1",
+        0
+      ],
+      "clip": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "LoraLoader",
+    "_meta": {
+      "title": "可选 Anima LoRA (仅限 Anima 生态)"
+    }
+  },
+  "5": {
+    "inputs": {
+      "value": false
+    },
+    "class_type": "PrimitiveBoolean",
+    "_meta": {
+      "title": "启用 LoRA 开关 (Enable LoRA)"
+    }
+  },
+  "6": {
+    "inputs": {
+      "switch": [
+        "5",
+        0
+      ],
+      "on_false": [
+        "1",
+        0
+      ],
+      "on_true": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "Model 开关 (Off=原模型 / On=LoRA)"
+    }
+  },
+  "7": {
+    "inputs": {
+      "switch": [
+        "5",
+        0
+      ],
+      "on_false": [
+        "2",
+        0
+      ],
+      "on_true": [
+        "4",
+        1
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "CLIP 开关 (Off=原CLIP / On=LoRA)"
+    }
+  },
+  "8": {
+    "inputs": {
+      "value": "Explicit, highly detailed 2D anime illustration, clean crisp line art. Seen from a side-angle medium-wide shot on a messy bed in a dimly lit bedroom, with both full bodies clearly in frame from head to toe. Two nude young women are in a head-to-toe 69 position, facing opposite directions. Lying on her back with her head on the left, a petite young woman with medium-length blonde hair, brown eyes, and medium breasts spreads her thighs wide while looking up and licking the vulva positioned above her face. Positioned on top facing the opposite way with her head on the right, a tall young woman with long straight black hair, black eyes, and large breasts lowers her face between the blonde woman's thighs to lick her wet vulva. Sweat glistens on their flushed skin, with visible saliva strands and soft warm bedroom lighting."
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "正面提示词 (Positive Prompt)"
+    }
+  },
+  "9": {
+    "inputs": {
+      "value": "Low quality, blurry, outdated illustration with jpeg artifacts, cropped framing, watermarks, signatures, text, and logos. Realistic photograph, 3D rendering, western cartoon, rough sketch, crayon, or traditional painting style. Bad anatomy, deformed or mutated bodies, elongated torsos, poorly drawn hands with extra or missing fingers, extra legs, and fused limbs. Censorship, mosaic blur, and black censor bars. Futanari, intersex anatomy, hermaphrodites, and female characters with penises or testicles."
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "负面提示词 (Negative Prompt)"
+    }
+  },
+  "10": {
+    "inputs": {
+      "aspect_ratio": "4:3 (Standard)",
+      "megapixels": 1,
+      "multiple": 16
+    },
+    "class_type": "ResolutionSelector",
+    "_meta": {
+      "title": "分辨率选择 (推荐 1.0 MP / 16倍数)"
+    }
+  },
+  "11": {
+    "inputs": {
+      "width": [
+        "10",
+        0
+      ],
+      "height": [
+        "10",
+        1
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "空 Latent 图像 (Empty Latent)"
+    }
+  },
+  "12": {
+    "inputs": {
+      "text": [
+        "19",
+        0
+      ],
+      "clip": [
+        "7",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP 编码 - 正面 (Positive)"
+    }
+  },
+  "13": {
+    "inputs": {
+      "text": [
+        "9",
+        0
+      ],
+      "clip": [
+        "7",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP 编码 - 负面 (Negative)"
+    }
+  },
+  "14": {
+    "inputs": {
+      "seed": 151023363430301,
+      "steps": 28,
+      "cfg": 5.5,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "denoise": 1,
+      "model": [
+        "6",
+        0
+      ],
+      "positive": [
+        "12",
+        0
+      ],
+      "negative": [
+        "13",
+        0
+      ],
+      "latent_image": [
+        "24",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler (Nova Anime AM: CFG 4-5)"
+    }
+  },
+  "15": {
+    "inputs": {
+      "samples": [
+        "14",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE 解码"
+    }
+  },
+  "16": {
+    "inputs": {
+      "filename_prefix": "nsfw-anime/nsfw-img",
+      "images": [
+        "15",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "保存图片 (Save Image)"
+    }
+  },
+  "18": {
+    "inputs": {
+      "value": "\n@naidong \\(artist\\)"
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "补充提示词 B (Prompt B)"
+    }
+  },
+  "19": {
+    "inputs": {
+      "string_a": [
+        "8",
+        0
+      ],
+      "string_b": [
+        "18",
+        0
+      ],
+      "delimiter": ""
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "拼接正面提示词 (A + B)"
+    }
+  },
+  "20": {
+    "inputs": {
+      "image": "Hbybs.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "参考图 (纯黑图=文生图 / 上传图=图生图)"
+    }
+  },
+  "21": {
+    "inputs": {
+      "empty_color": "0, 0, 0",
+      "empty_threshold": 0,
+      "images": [
+        "20",
+        0
+      ]
+    },
+    "class_type": "ImageBatchFilter",
+    "_meta": {
+      "title": "检测纯黑占位图 (ImageBatchFilter)"
+    }
+  },
+  "22": {
+    "inputs": {
+      "pixels": [
+        "20",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE 编码 (参考图)"
+    }
+  },
+  "23": {
+    "inputs": {
+      "a": [
+        "21",
+        1
+      ],
+      "b": "",
+      "operation": "a == b",
+      "case_sensitive": true
+    },
+    "class_type": "easy mathString",
+    "_meta": {
+      "title": "判断是否有有效参考图 (a == '')"
+    }
+  },
+  "24": {
+    "inputs": {
+      "boolean": [
+        "23",
+        0
+      ],
+      "on_true": [
+        "22",
+        0
+      ],
+      "on_false": [
+        "11",
+        0
+      ]
+    },
+    "class_type": "easy ifElse",
+    "_meta": {
+      "title": "Latent 切换 (真=参考图 / 假=空Latent)"
+    }
+  }
+}

@@ -132,6 +132,48 @@
 
 ---
 
+# 生图工作流 v2.2（nsfw-anime-v2.2.json）
+
+> **Nova Anime AM 版本**：自然语言提示词的 Nova-AM 管线，v2.1（Krea2）的补充选项，按模型环境二选一。
+
+适配模型：**Nova Anime AM**（`NovaAnimeAMV70.safetensors`）+ **文本编码器** Qwen3-0.6B（`qwen_3_06b_base.safetensors`）+ **VAE**（`qwen_image_vae.safetensors`）
+
+## 节点结构
+
+| 节点 | 类型 | 作用 |
+|---|---|---|
+| 1 | UNETLoader | 加载 Nova Anime AM 主模型（NovaAnimeAMV70） |
+| 2 | CLIPLoader | 加载 Anima 文本编码器 Qwen3-0.6B（type stable_diffusion） |
+| 3 | VAELoader | 加载 Anima 专用 16 通道 VAE（qwen_image_vae） |
+| 4 / 5 / 6 / 7 | LoraLoader / PrimitiveBoolean / ComfySwitchNode ×2 | 可选 Anima LoRA 及模型/CLIP 开关（默认关闭） |
+| 8 | PrimitiveStringMultiline | 正面提示词输入口 |
+| 9 | PrimitiveStringMultiline | 负面提示词 |
+| 18 | PrimitiveStringMultiline | 补充提示词 B（默认 LoRA 触发词） |
+| 19 | StringConcatenate | 拼接正面提示词（A + B） |
+| 20 / 21 / 22 / 23 / 24 | LoadImage / ImageBatchFilter / VAEEncode / easy mathString / easy ifElse | 参考图检测与 Latent 切换（纯黑占位图=文生图，上传图=图生图） |
+| 10 | ResolutionSelector | 分辨率：4:3 / 1MP / 16 对齐 |
+| 11 | EmptyLatentImage | 空 Latent 画布 |
+| 12 / 13 | CLIPTextEncode | 正 / 负条件编码 |
+| 14 | KSampler | 采样：euler_ancestral / normal，28 步，CFG 5.5 |
+| 15 | VAEDecode | 解码 |
+| 16 | SaveImage | 输出（前缀 nsfw-anime/nsfw-img） |
+
+## 使用方法
+
+1. 导入 JSON 到 ComfyUI，确保已下载：NovaAnimeAMV70 主模型、Qwen3-0.6B 文本编码器、Qwen-Image VAE；需要时再装 Anima LoRA
+2. 正面提示词写入节点 **8 的 value**（也可用节点 18 追加补充提示词，两段经节点 19 拼接）
+3. 可选 LoRA：节点 5 置 True 启用节点 4 的 Anima LoRA（默认关闭）
+4. 图生图（可选）：节点 20 上传参考图；保留纯黑占位图则为文生图
+5. Agent 对接：comfy 插件配置 `workflowPath` 指向本文件，`promptNodeId: 8`，`promptInputName: value`，图片输入节点 20
+
+## 注意
+
+- Nova-AM 走自然语言提示词，不认 Danbooru 标签
+- 分辨率由节点 10 控制（默认 4:3 / 1MP / 16 对齐）
+- 参考图节点 20 默认是纯黑占位图，用于区分文生图 / 图生图
+
+---
+
 # 生图工作流 v3.0（nsfw-anime-v3.0.json，动图版）
 
 > **动图版**：在 v2.0（WAI）静帧基础上接 Wan 图生视频，输出 12fps 无限循环 GIF。**流程时间明显更长**（静帧 + 视频采样两段），追求速度或只要静态图仍用 v2.0。

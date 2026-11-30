@@ -161,14 +161,16 @@
 ## 使用方法
 
 1. 导入 JSON 到你的 ComfyUI，确保已下载：NovaAnimeAMV70 主模型、Qwen3-0.6B 文本编码器、Qwen-Image VAE；需要时再装 Anima LoRA
-2. 正面提示词写入节点 **8 的 value**（节点 18 可追加补充提示词，两段经节点 19 拼接）
+2. 正面提示词写入节点 **8 的 value**（节点 18 可追加补充提示词，两段经节点 19 拼接）：
+   - 固定开头：`Explicit, highly detailed 2D anime illustration, clean crisp line art`
+   - 接自然语言描述或 Danbooru 风格标签（如 `1girl, black hair, ...`）
 3. 可选 LoRA：节点 5 置 True 启用节点 4 的 Anima LoRA（默认关闭）
 4. 图生图（可选）：节点 20 上传参考图；保留纯黑占位图则为文生图
 5. Agent 对接：comfy 插件配置 `workflowPath` 指向本文件，`promptNodeId: 8`，`promptInputName: value`
 
 ## 注意
 
-- Nova-AM 走自然语言提示词，不认 Danbooru 标签
+- Nova-AM 走自然语言提示词，或 Danbooru 标签与自然语言混合
 - 参考图节点 20 默认是纯黑占位图，用于区分文生图 / 图生图
 - 分辨率由节点 10 控制（默认 4:3 / 1MP / 16 对齐），改画幅请改这里
 

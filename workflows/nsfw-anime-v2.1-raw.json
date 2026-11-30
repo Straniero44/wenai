@@ -336,12 +336,12 @@
         "ver": "0.25.0"
       },
       "widgets_values": [
-        "1:1 (Square)",
+        "4:3 (Standard)",
         1,
         8
       ],
       "widgets_values_named": {
-        "aspect_ratio": "1:1 (Square)",
+        "aspect_ratio": "4:3 (Standard)",
         "megapixels": 1,
         "multiple": 8
       }

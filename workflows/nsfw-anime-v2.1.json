@@ -16,7 +16,7 @@
   },
   "49": {
     "inputs": {
-      "aspect_ratio": "1:1 (Square)",
+      "aspect_ratio": "4:3 (Standard)",
       "megapixels": 1,
       "multiple": 8
     },

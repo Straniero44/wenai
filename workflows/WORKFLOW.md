@@ -1,6 +1,6 @@
 # ComfyUI Workflow 说明
 
-本目录包含四个生图工作流版本（nsfw-anime-v1.0.json = Pony 旧版 / nsfw-anime-v2.0.json = WAI 现行版 / nsfw-anime-v2.1.json = Krea2 版 / nsfw-anime-v3.0.json = 动图版，WAI 静帧 + Wan 图生视频 GIF）。
+本目录包含五个生图工作流版本（nsfw-anime-v1.0.json = Pony 旧版 / nsfw-anime-v2.0.json = WAI 现行版 / nsfw-anime-v2.1.json = Krea2 版 / nsfw-anime-v2.2.json = Nova-AM 版 / nsfw-anime-v3.0.json = 动图版，WAI 静帧 + Wan 图生视频 GIF）。
 
 ---
 
@@ -86,7 +86,7 @@
 
 # 生图工作流 v2.1（nsfw-anime-v2.1.json）
 
-> **Krea2 版本**：把 v2.0 的 Danbooru 标签体系换成 Krea2 的自然语言提示词；与 v2.2（Nova-AM）同为自然语言版本，按模型环境二选一；v2.0（Danbooru 标签）保留供回退参考。
+> **Krea2 版本**：自然语言提示词的生图工作流；不替代 v2.0（Danbooru 标签）。
 
 适配模型：**Krea2 Turbo**（`krea2TurboOfficialComfy_krea2TurboFp8.safetensors`）
 
@@ -134,7 +134,7 @@
 
 # 生图工作流 v2.2（nsfw-anime-v2.2.json）
 
-> **Nova Anime AM 版本**：自然语言提示词的 Nova-AM 管线，与 v2.1（Krea2）同为自然语言版本，按模型环境二选一；v2.0（Danbooru 标签）保留供回退参考。
+> **Nova Anime AM 版本**：自然语言提示词的生图工作流，与 v2.1（Krea2）同为自然语言版本，按模型环境二选一。
 
 适配模型：**Nova Anime AM**（`NovaAnimeAMV70.safetensors`）
 

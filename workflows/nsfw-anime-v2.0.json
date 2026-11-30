@@ -133,7 +133,7 @@
         0
       ],
       "string_b": "rating_explicit, masterpiece, best quality, amazing quality, absurdres, 1girl, black hair, short hair, petite, small breasts, purple eyes, heart pupils, pregnant, pregnant belly, 1boy, black hair, short hair, black eyes, muscular, correct anatomy, four limbs visible, collar, reverse cowgirl position, girl on top, sitting on lap, facing viewer, vaginal, sex, cum, cum in pussy, cum drip, hand on stomach, peeing, yellow urine",
-      "delimiter": ""
+      "delimiter": ", "
     },
     "class_type": "StringConcatenate",
     "_meta": {

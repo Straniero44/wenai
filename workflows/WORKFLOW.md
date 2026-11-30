@@ -1,12 +1,12 @@
 # ComfyUI Workflow 说明
 
-本目录包含五个生图工作流版本（nsfw-anime-v1.0.json = Pony 旧版 / nsfw-anime-v2.0.json = WAI 现行版 / nsfw-anime-v2.1.json = Krea2 版 / nsfw-anime-v2.2.json = Nova-AM 版 / nsfw-anime-v3.0.json = 动图版，WAI 静帧 + Wan 图生视频 GIF）。
+本目录包含五个生图工作流版本（nsfw-anime-v1.0.json = Pony 旧版 / nsfw-anime-v2.0.json = WAI 版 / nsfw-anime-v2.1.json = Krea2 版 / nsfw-anime-v2.2.json = Nova-AM 现行版 / nsfw-anime-v3.0.json = 动图版，WAI 静帧 + Wan 图生视频 GIF）。
 
 ---
 
 # 生图工作流 v1.0（nsfw-anime-v1.0.json）
 
-> **旧版（Pony 时代）**。现行版本为 v2.0（WAI），本章保留供回退参考。
+> **旧版（Pony 时代）**。现行版本为 v2.2（Nova-AM），本章保留供回退参考。
 
 适配模型：**Pony Diffusion V6 XL**（`ponyDiffusionV6XL_v6StartWithThisOne.safetensors`）
 

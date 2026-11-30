@@ -86,7 +86,7 @@
 
 # 生图工作流 v2.1（nsfw-anime-v2.1.json）
 
-> **当前使用版本**：Krea2 的自然语言提示词；v2.0（Danbooru 标签）保留供回退参考。
+> **Krea2 版本**：把 v2.0 的 Danbooru 标签体系换成 Krea2 的自然语言提示词；与 v2.2（Nova-AM）同为自然语言版本，按模型环境二选一；v2.0（Danbooru 标签）保留供回退参考。
 
 适配模型：**Krea2 Turbo**（`krea2TurboOfficialComfy_krea2TurboFp8.safetensors`）
 
@@ -134,9 +134,11 @@
 
 # 生图工作流 v2.2（nsfw-anime-v2.2.json）
 
-> **Nova Anime AM 版本**：自然语言提示词的 Nova-AM 管线，v2.1（Krea2）的补充选项，按模型环境二选一。
+> **当前使用版本**：Nova-AM 的自然语言提示词；v2.1（Krea2）与 v2.0（Danbooru 标签）保留供回退参考。
+>
+> **Nova Anime AM 版本**：自然语言提示词的 Nova-AM 管线，与 v2.1（Krea2）同为自然语言版本，按模型环境二选一。
 
-适配模型：**Nova Anime AM**（`NovaAnimeAMV70.safetensors`）+ **文本编码器** Qwen3-0.6B（`qwen_3_06b_base.safetensors`）+ **VAE**（`qwen_image_vae.safetensors`）
+适配模型：**Nova Anime AM**（`NovaAnimeAMV70.safetensors`）
 
 ## 节点结构
 
@@ -160,17 +162,17 @@
 
 ## 使用方法
 
-1. 导入 JSON 到 ComfyUI，确保已下载：NovaAnimeAMV70 主模型、Qwen3-0.6B 文本编码器、Qwen-Image VAE；需要时再装 Anima LoRA
-2. 正面提示词写入节点 **8 的 value**（也可用节点 18 追加补充提示词，两段经节点 19 拼接）
+1. 导入 JSON 到你的 ComfyUI，确保已下载：NovaAnimeAMV70 主模型、Qwen3-0.6B 文本编码器、Qwen-Image VAE；需要时再装 Anima LoRA
+2. 正面提示词写入节点 **8 的 value**（节点 18 可追加补充提示词，两段经节点 19 拼接）
 3. 可选 LoRA：节点 5 置 True 启用节点 4 的 Anima LoRA（默认关闭）
 4. 图生图（可选）：节点 20 上传参考图；保留纯黑占位图则为文生图
-5. Agent 对接：comfy 插件配置 `workflowPath` 指向本文件，`promptNodeId: 8`，`promptInputName: value`，图片输入节点 20
+5. Agent 对接：comfy 插件配置 `workflowPath` 指向本文件，`promptNodeId: 8`，`promptInputName: value`
 
 ## 注意
 
 - Nova-AM 走自然语言提示词，不认 Danbooru 标签
-- 分辨率由节点 10 控制（默认 4:3 / 1MP / 16 对齐）
 - 参考图节点 20 默认是纯黑占位图，用于区分文生图 / 图生图
+- 分辨率由节点 10 控制（默认 4:3 / 1MP / 16 对齐），改画幅请改这里
 
 ---
 

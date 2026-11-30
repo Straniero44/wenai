@@ -146,9 +146,9 @@
 | 2 | CLIPLoader | 加载 Anima 文本编码器 Qwen3-0.6B（type stable_diffusion） |
 | 3 | VAELoader | 加载 Anima 专用 16 通道 VAE（qwen_image_vae） |
 | 4 / 5 / 6 / 7 | LoraLoader / PrimitiveBoolean / ComfySwitchNode ×2 | 可选 Anima LoRA 及模型/CLIP 开关（默认关闭） |
-| 8 | PrimitiveStringMultiline | 正面提示词输入口 |
+| 8 | PrimitiveStringMultiline | **正面提示词输入口** |
 | 9 | PrimitiveStringMultiline | 负面提示词 |
-| 18 | PrimitiveStringMultiline | 补充提示词 B（默认 LoRA 触发词） |
+| 18 | PrimitiveStringMultiline | 画风后缀（默认 LoRA 触发词） |
 | 19 | StringConcatenate | 拼接正面提示词（A + B） |
 | 20 / 21 / 22 / 23 / 24 | LoadImage / ImageBatchFilter / VAEEncode / easy mathString / easy ifElse | 参考图检测与 Latent 切换（纯黑占位图=文生图，上传图=图生图） |
 | 10 | ResolutionSelector | 分辨率：4:3 / 1MP / 16 对齐 |
@@ -161,9 +161,9 @@
 ## 使用方法
 
 1. 导入 JSON 到你的 ComfyUI，确保已下载：NovaAnimeAMV70 主模型、Qwen3-0.6B 文本编码器、Qwen-Image VAE；需要时再装 Anima LoRA
-2. 正面提示词写入节点 **8 的 value**（节点 18 可追加补充提示词，两段经节点 19 拼接）：
-   - 固定开头：`Explicit, highly detailed 2D anime illustration, clean crisp line art`
-   - 接自然语言描述或 Danbooru 风格标签（如 `1girl, black hair, ...`）
+2. 正面提示词写入节点 **8 的 value**（会自动拼接节点 18 的画风后缀）：
+   - 固定开头：`Anime illustration, 2D anime style, clean crisp line art`
+   - 接英文自然语言整段描述或 Danbooru 风格标签（如 `1girl, black hair, ...`）
 3. 可选 LoRA：节点 5 置 True 启用节点 4 的 Anima LoRA（默认关闭）
 4. 图生图（可选）：节点 20 上传参考图；保留纯黑占位图则为文生图
 5. Agent 对接：comfy 插件配置 `workflowPath` 指向本文件，`promptNodeId: 8`，`promptInputName: value`

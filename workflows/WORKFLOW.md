@@ -1,6 +1,6 @@
 # ComfyUI Workflow 说明
 
-本目录包含五份工作流：生图四版本（nsfw-anime-v1.0.json = Pony 旧版 / nsfw-anime-v2.0.json = WAI 现行版 / nsfw-anime-v2.1.json = Krea2 版 / nsfw-anime-v2.2.json = Nova-AM 版）+ 动图版（nsfw-anime-v3.0.json，WAI 静帧 + Wan 图生视频，main/voice 分支均有）与语音（voice-qwen.json，仅 voice 分支）。
+本目录包含五个生图工作流版本（nsfw-anime-v1.0.json = Pony 旧版 / nsfw-anime-v2.0.json = WAI 版 / nsfw-anime-v2.1.json = Krea2 版 / nsfw-anime-v2.2.json = Nova-AM 现行版 / nsfw-anime-v3.0.json = 动图版，WAI 静帧 + Wan 图生视频 GIF）。另有语音工作流（voice-qwen.json，仅 voice 分支）。
 
 ---
 
@@ -8,7 +8,7 @@
 
 > **旧版（Pony 时代）**。现行版本为 v2.0（WAI），本章保留供回退参考。
 
-适配模型：**Pony Diffusion V6 XL**（`ponyDiffusionV6XL_v6StartWithThisOne.safetensors`）
+适配模型：**Pony Diffusion V6 XL**
 
 ## 节点结构
 
@@ -49,7 +49,7 @@
 
 > **当前使用版本（WAI）**。旧版 1.0（Pony）保留供回退参考。
 
-适配模型：**WAI-Nsfw-Illustrious-17**（`WAI-Nsfw-Illustrious-17.safetensors`）
+适配模型：**WAI NSFW illustrious SDXL**（可选 NoobAI XL 与 Nova Anime XL）
 
 ## 节点结构
 
@@ -88,7 +88,7 @@
 
 > **Krea2 版本**：自然语言提示词的生图工作流；不替代 v2.0（Danbooru 标签）。
 
-适配模型：**Krea2 Turbo**（`krea2TurboOfficialComfy_krea2TurboFp8.safetensors`）
+适配模型：**Krea2 Turbo**
 
 ## 节点结构
 
@@ -136,13 +136,13 @@
 
 > **Nova Anime AM 版本**：自然语言提示词的生图工作流，与 v2.1（Krea2）同为自然语言版本，按模型环境二选一。
 
-适配模型：**Nova Anime AM**（`NovaAnimeAMV70.safetensors`）
+适配模型：**Nova Anime AM**（可选 WAI ANIMA 与 Nova Anime AM）
 
 ## 节点结构
 
 | 节点 | 类型 | 作用 |
 |---|---|---|
-| 1 | UNETLoader | 加载 Nova Anime AM 主模型（NovaAnimeAMV70） |
+| 1 | UNETLoader | 加载 Nova Anime AM 主模型 |
 | 2 | CLIPLoader | 加载 Anima 文本编码器 Qwen3-0.6B（type stable_diffusion） |
 | 3 | VAELoader | 加载 Anima 专用 16 通道 VAE（qwen_image_vae） |
 | 4 / 5 / 6 / 7 | LoraLoader / PrimitiveBoolean / ComfySwitchNode ×2 | 可选 Anima LoRA 及模型/CLIP 开关（默认关闭） |
@@ -180,7 +180,7 @@
 
 > **动图版**：在 v2.0（WAI）静帧基础上接 Wan 图生视频，输出 12fps 无限循环 GIF。**流程时间明显更长**（静帧 + 视频采样两段），追求速度或只要静态图仍用 v2.0。
 
-适配模型：**WAI-Nsfw-Illustrious-17**（静帧，同 v2.0）+ **Wan 图生视频模型（fp8 unet HIGH/LOW 双档）**；可选 **Qwen3.5-VL**（AILab 节点，参考图自动反推提示词）
+适配模型：**WAI NSFW illustrious SDXL**（静帧，同 v2.0）+ **Wan 图生视频模型（fp8 unet HIGH/LOW 双档）**；可选 **Qwen3.5-VL**（AILab 节点，参考图自动反推提示词）
 
 ## 节点结构
 

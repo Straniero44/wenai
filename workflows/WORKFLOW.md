@@ -134,7 +134,7 @@
 
 # 生图工作流 v2.2（nsfw-anime-v2.2.json）
 
-> **Nova Anime AM 版本**：自然语言提示词的生图工作流，与 v2.1（Krea2）同为自然语言版本，按模型环境二选一。
+> **Nova-AM 版本**：自然语言提示词的生图工作流，与 v2.1（Krea2）同为自然语言版本，按模型环境二选一。
 
 适配模型：**Nova Anime AM**（可选 WAI ANIMA 与 Nova Anime AM）
 

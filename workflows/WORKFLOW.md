@@ -49,7 +49,7 @@
 
 > **WAI-SDXL 版本**。旧版 1.0（Pony）保留供回退参考。
 
-适配模型：**WAI-SDXL NSFW Illustrious**（可选 NoobAI XL 与 Nova Anime XL）
+适配模型：**WAI NSFW illustrious SDXL**（可选 NoobAI XL 与 Nova Anime XL）
 
 ## 节点结构
 
@@ -180,7 +180,7 @@
 
 > **动图版**：在 v2.0（WAI-SDXL）静帧基础上接 Wan 图生视频，输出 12fps 无限循环 GIF。**流程时间明显更长**（静帧 + 视频采样两段），追求速度或只要静态图仍用 v2.0。
 
-适配模型：**WAI-SDXL NSFW Illustrious**（静帧，同 v2.0）+ **Wan 图生视频模型（fp8 unet HIGH/LOW 双档）**；可选 **Qwen3.5-VL**（AILab 节点，参考图自动反推提示词）
+适配模型：**WAI NSFW illustrious SDXL**（静帧，同 v2.0）+ **Wan 图生视频模型（fp8 unet HIGH/LOW 双档）**；可选 **Qwen3.5-VL**（AILab 节点，参考图自动反推提示词）
 
 ## 节点结构
 

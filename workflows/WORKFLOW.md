@@ -8,7 +8,7 @@
 
 > **当前使用版本（real 写实管线）**。两段式：第一段 MOSS-Image 生成写实场景，第二段 Krea2 身份编辑把女主正脸（`assets/face-real.jpg`）换到画面人物上。
 
-适配模型：**MOSS-Image SFT turbo**（`moss_image_sft_turbo_int8_convrot.safetensors`）+ **NSFW LoRA**（`MOSS-Image-NSFW-Uncensored-LoRA-ComfyUI.safetensors`，强度 0.7）；换脸段 **Krea2 turbo**（`krea2TurboOfficialComfy_krea2TurboFp8.safetensors`）+ **identity edit LoRA**（`krea2_identity_edit_v2.safetensors`，强度 1.0）
+适配模型：**MOSS-Image SFT turbo** + **NSFW LoRA**（强度 0.7）；换脸段 **Krea2 turbo** + **identity edit LoRA**（强度 1.0）
 
 ## 节点结构
 

@@ -1,6 +1,6 @@
 # ComfyUI Workflow 说明
 
-本目录包含五个生图工作流版本（nsfw-anime-v1.0.json = Pony 旧版 / nsfw-anime-v2.0.json = WAI 版 / nsfw-anime-v2.1.json = Krea2 版 / nsfw-anime-v2.2.json = Nova-AM 现行版 / nsfw-anime-v3.0.json = 动图版，WAI-SDXL 静帧 + Wan 图生视频 GIF）。
+本目录包含五个生图工作流版本（nsfw-anime-v1.0.json = Pony 旧版 / nsfw-anime-v2.0.json = WAI-SDXL 版 / nsfw-anime-v2.1.json = Krea2 版 / nsfw-anime-v2.2.json = Nova-AM 现行版 / nsfw-anime-v3.0.json = 动图版，WAI-SDXL 静帧 + Wan 图生视频 GIF）。
 
 ---
 
@@ -178,7 +178,7 @@
 
 # 生图工作流 v3.0（nsfw-anime-v3.0.json，动图版）
 
-> **动图版**：在 v2.0（WAI）静帧基础上接 Wan 图生视频，输出 12fps 无限循环 GIF。**流程时间明显更长**（静帧 + 视频采样两段），追求速度或只要静态图仍用 v2.0。
+> **动图版**：在 v2.0（WAI-SDXL）静帧基础上接 Wan 图生视频，输出 12fps 无限循环 GIF。**流程时间明显更长**（静帧 + 视频采样两段），追求速度或只要静态图仍用 v2.0。
 
 适配模型：**WAI-SDXL NSFW Illustrious**（静帧，同 v2.0）+ **Wan 图生视频模型（fp8 unet HIGH/LOW 双档）**；可选 **Qwen3.5-VL**（AILab 节点，参考图自动反推提示词）
 

@@ -186,15 +186,15 @@
         512,
         1024,
         1024,
-        1009215487841551,
+        245657542802017,
         true,
         "SKP-NSFW_Master_Krea2_turbo.safetensors",
         0.8,
-        false,
-        "yoneyama_mai_krea2_3_d32_final.safetensors",
+        true,
+        "Hentai_Studio_Quality_krea2_3350141_epoch_10.safetensors",
         0.8,
         "",
-        "krea2TurboOfficialComfy_krea2TurboFp8.safetensors",
+        "krea2_turbo_anime_fp8_e4m3.safetensors",
         "qwen3vl_4b_bf16.safetensors",
         "qwen_image_vae.safetensors"
       ],
@@ -205,15 +205,15 @@
         "max_length_1": 512,
         "width_1": 1024,
         "height_1": 1024,
-        "seed_1": 1009215487841551,
+        "seed_1": 245657542802017,
         "value_3": true,
         "lora_name_1": "SKP-NSFW_Master_Krea2_turbo.safetensors",
         "strength_model_1": 0.8,
-        "enable_style": false,
-        "style_lora": "yoneyama_mai_krea2_3_d32_final.safetensors",
+        "enable_style": true,
+        "style_lora": "Hentai_Studio_Quality_krea2_3350141_epoch_10.safetensors",
         "style_strength": 0.8,
         "string_b_1": "",
-        "unet_name": "krea2TurboOfficialComfy_krea2TurboFp8.safetensors",
+        "unet_name": "krea2_turbo_anime_fp8_e4m3.safetensors",
         "clip_name": "qwen3vl_4b_bf16.safetensors",
         "vae_name": "qwen_image_vae.safetensors"
       }
@@ -343,7 +343,7 @@
       "widgets_values_named": {
         "aspect_ratio": "4:3 (Standard)",
         "megapixels": 1,
-        "multiple": 8
+        "multiple": 16
       }
     },
     {
@@ -374,10 +374,10 @@
         "Node name for S&R": "PrimitiveStringMultiline"
       },
       "widgets_values": [
-        "Anime illustration, 2D anime style, cel shading, clean crisp line art, soft pastel palette, detailed bedroom background.\n\nTwo adult women are scissoring on a bed, fully nude, uncensored, warm flesh tones. Their legs are spread wide and intertwined, hips pressed together; both vulvas are clearly visible and pressed against each other, wet and glistening, no censorship bars, no mosaic.\n\nThe woman on top is tall, with long straight black hair falling over her shoulders, black eyes and medium breasts; she leans down, flushed, breathing hard.\n\nThe woman beneath is petite, with medium-length blonde hair spread across the pillow, brown eyes and medium breasts; she looks up shyly, blushing, lips parted, gripping the bedsheet.\n\nCamera positioned low and close between their spread legs, both faces and both pussies clearly in frame, sweat on skin, warm bedroom light, shallow depth of field, highly detailed, masterpiece."
+        "Anime illustration, 2D anime style, clean crisp line art, detailed bedroom background.\n\nTwo adult women are scissoring on a bed, fully nude, uncensored, warm flesh tones. Their legs are spread wide and intertwined, hips pressed together; both vulvas are clearly visible and pressed against each other, wet and glistening, no censorship bars, no mosaic.\n\nThe woman on top is tall, with long straight black hair falling over her shoulders, black eyes and medium breasts; she leans down, flushed, breathing hard.\n\nThe woman beneath is petite, with medium-length blonde hair spread across the pillow, brown eyes and medium breasts; she looks up shyly, blushing, lips parted, gripping the bedsheet.\n\nCamera positioned low and close between their spread legs, both faces and both pussies clearly in frame, sweat on skin, warm bedroom light, shallow depth of field, highly detailed, masterpiece."
       ],
       "widgets_values_named": {
-        "value": "Anime illustration, 2D anime style, cel shading, clean crisp line art, soft pastel palette, detailed bedroom background.\n\nTwo adult women are scissoring on a bed, fully nude, uncensored, warm flesh tones. Their legs are spread wide and intertwined, hips pressed together; both vulvas are clearly visible and pressed against each other, wet and glistening, no censorship bars, no mosaic.\n\nThe woman on top is tall, with long straight black hair falling over her shoulders, black eyes and medium breasts; she leans down, flushed, breathing hard.\n\nThe woman beneath is petite, with medium-length blonde hair spread across the pillow, brown eyes and medium breasts; she looks up shyly, blushing, lips parted, gripping the bedsheet.\n\nCamera positioned low and close between their spread legs, both faces and both pussies clearly in frame, sweat on skin, warm bedroom light, shallow depth of field, highly detailed, masterpiece."
+        "value": "Anime illustration, 2D anime style, clean crisp line art, detailed bedroom background.\n\nTwo adult women are scissoring on a bed, fully nude, uncensored, warm flesh tones. Their legs are spread wide and intertwined, hips pressed together; both vulvas are clearly visible and pressed against each other, wet and glistening, no censorship bars, no mosaic.\n\nThe woman on top is tall, with long straight black hair falling over her shoulders, black eyes and medium breasts; she leans down, flushed, breathing hard.\n\nThe woman beneath is petite, with medium-length blonde hair spread across the pillow, brown eyes and medium breasts; she looks up shyly, blushing, lips parted, gripping the bedsheet.\n\nCamera positioned low and close between their spread legs, both faces and both pussies clearly in frame, sweat on skin, warm bedroom light, shallow depth of field, highly detailed, masterpiece."
       }
     }
   ],
@@ -865,7 +865,7 @@
               "ver": "0.25.0"
             },
             "widgets_values": [
-              735915477938686,
+              245657542802017,
               "randomize",
               8,
               1,
@@ -874,7 +874,7 @@
               1
             ],
             "widgets_values_named": {
-              "seed": 735915477938686,
+              "seed": 245657542802017,
               "control_after_generate": "randomize",
               "steps": 8,
               "cfg": 1,
@@ -1942,11 +1942,11 @@
               ]
             },
             "widgets_values": [
-              "yoneyama_mai_krea2_3_d32_final.safetensors",
+              "Hentai_Studio_Quality_krea2_3350141_epoch_10.safetensors",
               0.8
             ],
             "widgets_values_named": {
-              "lora_name": "yoneyama_mai_krea2_3_d32_final.safetensors",
+              "lora_name": "Hentai_Studio_Quality_krea2_3350141_epoch_10.safetensors",
               "strength_model": 0.8
             }
           },
@@ -2538,10 +2538,10 @@
     "VHS_MetadataImage": true,
     "VHS_KeepIntermediate": true,
     "ds": {
-      "scale": 0.6209213230591553,
+      "scale": 0.8264462809917362,
       "offset": [
-        2302.952998303192,
-        649.0649998130874
+        1562.3803309793186,
+        598.5234605294004
       ]
     }
   },

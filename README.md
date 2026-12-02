@@ -39,7 +39,7 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 - `SKILL.tag.md`：Danbooru 标签风格，适配 v1.0 / v2.0 / v3.0 工作流
 - `SKILL.nl.md`：自然语言描述风格，适配 v2.1 / v2.2 工作流
 
-当前 `SKILL.md` 与 `SKILL.nl.md` 一致；使用 v2.1（Krea2）/ v2.2（Nova-AM）时，请将 `SKILL.md` 替换为 `SKILL.nl.md`。
+当前 `SKILL.md` 与 `SKILL.nl.md` 一致；使用 v2.1（Krea2-ANIME）/ v2.2（Nova-AM）时，请将 `SKILL.md` 替换为 `SKILL.nl.md`。
 
 ### 4. 生图环境
 

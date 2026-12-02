@@ -18,7 +18,7 @@
     "inputs": {
       "aspect_ratio": "4:3 (Standard)",
       "megapixels": 1,
-      "multiple": 8
+      "multiple": 16
     },
     "class_type": "ResolutionSelector",
     "_meta": {
@@ -75,7 +75,7 @@
   },
   "30:3": {
     "inputs": {
-      "seed": 1009215487841551,
+      "seed": 245657542802017,
       "steps": 8,
       "cfg": 1,
       "sampler_name": "euler",
@@ -125,7 +125,7 @@
   },
   "30:10": {
     "inputs": {
-      "unet_name": "krea2TurboOfficialComfy_krea2TurboFp8.safetensors",
+      "unet_name": "krea2_turbo_anime_fp8_e4m3.safetensors",
       "weight_dtype": "default"
     },
     "class_type": "UNETLoader",
@@ -323,7 +323,7 @@
   },
   "30:23": {
     "inputs": {
-      "value": true
+      "value": false
     },
     "class_type": "PrimitiveBoolean",
     "_meta": {
@@ -383,7 +383,7 @@
   },
   "30:51": {
     "inputs": {
-      "lora_name": "yoneyama_mai_krea2_3_d32_final.safetensors",
+      "lora_name": "Hentai_Studio_Quality_krea2_3350141_epoch_10.safetensors",
       "strength_model": 0.8,
       "model": [
         "30:22",
@@ -399,7 +399,7 @@
   },
   "30:53": {
     "inputs": {
-      "value": false
+      "value": true
     },
     "class_type": "PrimitiveBoolean",
     "_meta": {

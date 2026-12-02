@@ -86,21 +86,21 @@
 
 # 生图工作流 v2.1（nsfw-anime-v2.1.json）
 
-> **Krea2 版本**：自然语言提示词的生图工作流；不替代 v2.0（Danbooru 标签）。
+> **Krea2-ANIME 版本**：自然语言提示词的生图工作流；不替代 v2.0（Danbooru 标签）。
 
-适配模型：**Krea2 Turbo**
+适配模型：**Krea2 Anime**
 
 ## 节点结构
 
 | 节点 | 类型 | 作用 |
 |---|---|---|
-| 30:10 | UNETLoader | 加载 Krea2 Turbo 主模型 |
+| 30:10 | UNETLoader | 加载 Krea2 Anime 主模型 |
 | 30:11 | CLIPLoader | 加载 Qwen3-VL-4B 文本编码器（type krea2） |
 | 30:12 | VAELoader | 加载 Qwen-Image VAE |
 | 30:15 | LoraLoaderModelOnly | NSFW LoRA（强度 0.8） |
 | 30:51 | LoraLoaderModelOnly | 风格 LoRA（强度 0.8） |
-| 30:23 / 30:22 | PrimitiveBoolean / ComfySwitchNode | NSFW LoRA 开关（默认开启） |
-| 30:53 / 30:54 | PrimitiveBoolean / ComfySwitchNode | 风格 LoRA 开关（默认关闭） |
+| 30:23 / 30:22 | PrimitiveBoolean / ComfySwitchNode | NSFW LoRA 开关（默认关闭，使用原版模型时开启） |
+| 30:53 / 30:54 | PrimitiveBoolean / ComfySwitchNode | 风格 LoRA 开关（默认开启） |
 | 30:18 | PrimitiveStringMultiline | 系统提示词 |
 | **52** | PrimitiveStringMultiline | **用户提示词输入口（52 的 value）** |
 | 30:16 | TextGenerate | LLM 自动扩写提示词（Qwen3-VL） |
@@ -116,7 +116,7 @@
 
 ## 使用方法
 
-1. 导入 JSON 到 ComfyUI，确保已下载：Krea2 Turbo 主模型、Qwen3-VL-4B 文本编码器、Qwen-Image VAE；需要时再装两个 LoRA
+1. 导入 JSON 到 ComfyUI，确保已下载：Krea2 Anime 主模型、Qwen3-VL-4B 文本编码器、Qwen-Image VAE；需要时再装两个 LoRA
 2. 正面提示词写入节点 **52 的 value**
    - 开头固定：`Anime illustration, 2D anime style, clean crisp line art`
    - 接英文自然语言整段描述

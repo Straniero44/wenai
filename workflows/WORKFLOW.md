@@ -121,7 +121,7 @@
    - 开头固定：`Anime illustration, 2D anime style, clean crisp line art`
    - 接英文自然语言整段描述
 3. 扩写模式（可选）：节点 30:24 置 True，由 Qwen3-VL 按系统提示词自动扩写，适合简短输入
-4. LoRA：NSFW LoRA 由节点 30:23 控制（默认关闭，使用原版模型时开启）；风格 LoRA 由节点 30:53 控制（默认开启），触发词在节点 30:27 填写（当前为空）
+4. LoRA：NSFW LoRA 由节点 30:23 控制（默认关闭）；风格 LoRA 由节点 30:53 控制（默认开启），触发词在节点 30:27 填写（当前为空）
 5. Agent 对接：comfy 插件配置 `workflowPath` 指向本文件，`promptNodeId: 52`，`promptInputName: value`
 
 ## 注意

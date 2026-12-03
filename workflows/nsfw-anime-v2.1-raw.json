@@ -194,7 +194,7 @@
         "Hentai_Studio_Quality_krea2_3350141_epoch_10.safetensors",
         0.8,
         "",
-        "krea2_turbo_anime_fp8_e4m3.safetensors",
+        "JANK2_v1.0_INT8_CONVROT.safetensors",
         "qwen3vl_4b_bf16.safetensors",
         "qwen_image_vae.safetensors"
       ],
@@ -213,7 +213,7 @@
         "style_lora": "Hentai_Studio_Quality_krea2_3350141_epoch_10.safetensors",
         "style_strength": 0.8,
         "string_b_1": "",
-        "unet_name": "krea2_turbo_anime_fp8_e4m3.safetensors",
+        "unet_name": "JANK2_v1.0_INT8_CONVROT.safetensors",
         "clip_name": "qwen3vl_4b_bf16.safetensors",
         "vae_name": "qwen_image_vae.safetensors"
       }

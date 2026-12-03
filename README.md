@@ -64,7 +64,7 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 - 每轮生图后默认生成配套语音：第一人称呻吟式台词，与旁白同风格，少于 300 字符
 - 语音用 `message` 工具 `asVoice` 发送，不依赖自动投递
 - TTS 引擎两种来源（同为 tts，任选其一）：
-  - **云 TTS 服务**：如豆包等云端语音合成服务（通过 Agent 的 tts 工具调用）
+  - **云 TTS 服务**：如豆包等云端语音合成服务（通过 Agent 的 tts 工具调用）。Seed TTS 3.0 支持在台词文本里写方括号情绪标签（如 `[whispering]`、`[pants]`、`[groans]`），标签清单与用法见 `references/emotion.md`；**非 3.0 需要用户自己改 skill.md 去除情绪标签相关规则**
   - **ComfyUI 本地 TTS**：本分支提供工作流示例（`voice-qwen.json`，适配 Qwen3-TTS），详见 workflows/WORKFLOW.md
 
 ## 📁 目录结构
@@ -76,6 +76,8 @@ wenai/
 ├── SKILL.nl.md           # 自然语言版（生图规则对应 v2.1 / v2.2）
 ├── HEARTBEAT.md          # 主动心动（心跳）：随机主动消息（可选，需 Agent 心跳功能）
 ├── CRON.md               # 主动心动（定时）：按节奏主动消息（可选，需 Agent 定时任务功能）
+├── references/
+│   └── emotion.md        # Seed TTS 3.0 情绪标签参考（标签清单与用法）
 ├── workflows/            # ComfyUI 生图工作流（详见 workflows/WORKFLOW.md）
 │   ├── WORKFLOW.md       # 工作流说明：节点结构 / 使用方法 / 注意事项
 │   ├── nsfw-anime-v1.0.json / v1.0-raw.json

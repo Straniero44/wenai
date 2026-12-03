@@ -125,7 +125,7 @@
   },
   "30:10": {
     "inputs": {
-      "unet_name": "krea2_turbo_anime_fp8_e4m3.safetensors",
+      "unet_name": "JANK2_v1.0_INT8_CONVROT.safetensors",
       "weight_dtype": "default"
     },
     "class_type": "UNETLoader",

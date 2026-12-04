@@ -190,22 +190,6 @@
       "title": "是否判断"
     }
   },
-  "25:2": {
-    "inputs": {
-      "text": [
-        "25:17",
-        0
-      ],
-      "clip": [
-        "25:13",
-        1
-      ]
-    },
-    "class_type": "CLIPTextEncode",
-    "_meta": {
-      "title": "CLIP文本编码"
-    }
-  },
   "25:3": {
     "inputs": {
       "text": [
@@ -310,8 +294,8 @@
         0
       ],
       "positive": [
-        "25:2",
-        0
+        "25:250",
+        2
       ],
       "negative": [
         "25:3",
@@ -666,6 +650,67 @@
     "class_type": "KSamplerAdvanced",
     "_meta": {
       "title": "K采样器（高级）"
+    }
+  },
+  "25:249": {
+    "inputs": {
+      "model": [
+        "25:13",
+        0
+      ],
+      "pos": [
+        "25:3",
+        0
+      ],
+      "neg": [
+        "25:3",
+        0
+      ],
+      "latent": [
+        "25:23",
+        0
+      ],
+      "vae": [
+        "25:1",
+        2
+      ],
+      "clip": [
+        "25:13",
+        1
+      ]
+    },
+    "class_type": "easy pipeIn",
+    "_meta": {
+      "title": "Pipe In"
+    }
+  },
+  "25:250": {
+    "inputs": {
+      "clip_skip": 0,
+      "optional_positive": [
+        "25:17",
+        0
+      ],
+      "positive_token_normalization": "none",
+      "positive_weight_interpretation": "A1111",
+      "optional_negative": "",
+      "negative_token_normalization": "none",
+      "negative_weight_interpretation": "A1111",
+      "a1111_prompt_style": false,
+      "conditioning_mode": "replace",
+      "average_strength": 1.0,
+      "old_cond_start": 0.0,
+      "old_cond_end": 1.0,
+      "new_cond_start": 0.0,
+      "new_cond_end": 1.0,
+      "pipe": [
+        "25:249",
+        0
+      ]
+    },
+    "class_type": "easy pipeEdit",
+    "_meta": {
+      "title": "Positive Encode (A1111 BREAK)"
     }
   }
 }

@@ -8,22 +8,6 @@
       "title": "Checkpoint加载器（简易）"
     }
   },
-  "2": {
-    "inputs": {
-      "text": [
-        "17",
-        0
-      ],
-      "clip": [
-        "13",
-        1
-      ]
-    },
-    "class_type": "CLIPTextEncode",
-    "_meta": {
-      "title": "CLIP文本编码"
-    }
-  },
   "3": {
     "inputs": {
       "text": "3d, realistic, photorealistic, photo, photograph, cgi, unreal engine, octane render, 3d render, hyperrealistic, realism, real skin, detailed skin texture, pores, skin imperfections, real face, monochrome, grayscale, black and white, bad anatomy, bad hands, missing fingers, extra digits, extra limbs, bad proportions, deformed, disfigured, malformed, mutated, mutation, extra arms, extra legs, fused fingers, too many fingers, cloned face, long neck, mutilated, robotic, cyborg, mechanical parts, text, watermark, signature, logo, cropped, out of frame, low quality, worst quality, jpeg artifacts, blurry, error, duplicate, morbid, ugly, blurry eyes, asymmetrical eyes, poorly drawn face, poorly drawn hands, fusion, oversaturated",
@@ -61,8 +45,8 @@
         0
       ],
       "positive": [
-        "2",
-        0
+        "174",
+        2
       ],
       "negative": [
         "3",
@@ -221,6 +205,67 @@
     "class_type": "easy ifElse",
     "_meta": {
       "title": "是否判断"
+    }
+  },
+  "173": {
+    "inputs": {
+      "model": [
+        "13",
+        0
+      ],
+      "pos": [
+        "3",
+        0
+      ],
+      "neg": [
+        "3",
+        0
+      ],
+      "latent": [
+        "23",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "clip": [
+        "13",
+        1
+      ]
+    },
+    "class_type": "easy pipeIn",
+    "_meta": {
+      "title": "Pipe In"
+    }
+  },
+  "174": {
+    "inputs": {
+      "clip_skip": 0,
+      "optional_positive": [
+        "17",
+        0
+      ],
+      "positive_token_normalization": "none",
+      "positive_weight_interpretation": "A1111",
+      "optional_negative": "",
+      "negative_token_normalization": "none",
+      "negative_weight_interpretation": "A1111",
+      "a1111_prompt_style": false,
+      "conditioning_mode": "replace",
+      "average_strength": 1.0,
+      "old_cond_start": 0.0,
+      "old_cond_end": 1.0,
+      "new_cond_start": 0.0,
+      "new_cond_end": 1.0,
+      "pipe": [
+        "173",
+        0
+      ]
+    },
+    "class_type": "easy pipeEdit",
+    "_meta": {
+      "title": "Positive Encode (A1111 BREAK)"
     }
   }
 }

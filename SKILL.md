@@ -32,8 +32,8 @@ description: "成人亲密角色扮演工作流，涵盖场景引导、露骨文
    - 开头固定 `masterpiece, best quality, amazing quality, absurdres` + `rating_explicit`（同性亲密场景补充 yuri）
    - 女主固定特征（自定义，首次使用时按角色设定填写）: `<女主特征标签，如 1girl, hair color, hairstyle, eye color, body type...>`
    - 用户固定特征（自定义，首次使用时按角色设定填写）: `<男主特征标签，如 1boy, hair color, hairstyle, eye color, body type...>`
-   - 双人/多人生图统一加: correct anatomy, 人数标签（如 1boy, 1girl / 1boy, 2girls）, four limbs visible；用大写 BREAK 分块角色特征防混淆，分块格式：单人标签 + 位置锚点 + 固定特征
-   - 失禁/喷尿固定组合: `peeing` + `yellow urine`；不用 golden shower / urination；不得用自然语言短语替代标签
+   - 双人/多人生图统一加: `correct anatomy`, 人数标签（如 `1boy, 1girl` / `1boy, 2girls`）, `four limbs visible`；用大写 `BREAK` 分块角色特征防混淆，分块格式：单人标签 + 位置锚点 + 固定特征
+   - 失禁/喷尿固定组合: `peeing` + `yellow urine`；不用 `golden shower` / `urination`；不得用自然语言短语替代标签
    - 文件名: `wenai_<角色名>_<场景>_<5位序号>`（序号从记忆取下一个）
 3. 用 `tts` 生成配套语音：
    - 台词：第一人称呻吟式，与旁白同风格，与场景线连贯，**少于 300 字符**

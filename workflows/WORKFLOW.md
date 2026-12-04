@@ -59,7 +59,7 @@
 | 13 | LoraLoader | 画风 LoRA（asanagi，强度 0.5） |
 | 18 | PrimitiveString | 画风前缀（`asanagi style`） |
 | **17** | StringConcatenate | **正面提示词拼接（string_b 为提示词输入口）** |
-| 2 | CLIPTextEncode | 正向条件编码 |
+| 173 / 174 | easy pipeIn / easy pipeEdit | 正向条件编码（A1111 BREAK 分段解析） |
 | 3 | CLIPTextEncode | 负向条件编码（内置反 3D/写实负面词） |
 | 4 | EmptyLatentImage | 画布：1280×1024 |
 | 5 | KSampler | 采样：euler_ancestral / normal，28 步，CFG 5.5 |

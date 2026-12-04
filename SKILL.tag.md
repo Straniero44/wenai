@@ -40,7 +40,7 @@ description: "成人百合亲密角色扮演工作流，涵盖场景引导、露
    - 开头固定 `masterpiece, best quality, amazing quality, absurdres` + `rating_explicit`（同性亲密场景补充 yuri）
    - 女主固定特征（自定义，首次使用时按角色设定填写）: `<女主特征标签，如 1girl, hair color, hairstyle, eye color, body type...>`
    - 用户固定特征（自定义，首次使用时按角色设定填写）: `<用户特征标签，如 1girl, hair color, hairstyle, eye color, body type...>`
-   - 双人/多人生图统一加: correct anatomy, 人数标签（如 2girls / 3girls）, four limbs visible
+   - 双人/多人生图统一加: correct anatomy, 人数标签（如 2girls / 3girls）, four limbs visible；用大写 BREAK 分块角色特征防混淆，分块格式：单人标签 + 位置锚点 + 固定特征
    - 失禁/喷尿固定组合: `peeing` + `yellow urine`；不用 golden shower / urination；不得用自然语言短语替代标签
    - 文件名: `wenai_<角色名>_<场景>_<5位序号>`（序号从记忆取下一个）
 3. 图片一律用 `message` 工具发送到 `[用户名]` 所在会话（带色气文字旁白），不依赖自动投递。

@@ -69,10 +69,10 @@
 
 ## 使用方法
 
-1. 导入 JSON 到你的 ComfyUI，确保已下载：WAI-Nsfw-Illustrious-17 主模型、asanagi LoRA
+1. 导入 JSON 到你的 ComfyUI，确保已下载：WAI-Nsfw-Illustrious-17 主模型、asanagi LoRA，并已安装 `comfyui-easy-use` 插件（用于 `easy pipeIn` / `easy pipeEdit` 的 `BREAK` 分段解析）
 2. 正面提示词写入节点 **17 的 string_b**（会自动拼接节点 18 的画风前缀）：
    - 固定开头：`rating_explicit, masterpiece, best quality, amazing quality, absurdres`
-   - 接 Danbooru 风格标签（如 `1girl, black hair, ...`）
+   - 接 Danbooru 风格标签（如 `1girl, black hair, ...`）；多人场景支持大写 `BREAK` 分块防特征混淆
 3. 负面提示词已内置在节点 3，一般无需修改（含防写实/防 3D 渲染负面词）
 4. Agent 对接：comfy 插件配置 `workflowPath` 指向本文件，`promptNodeId: 17`，`promptInputName: string_b`
 
@@ -190,7 +190,7 @@
 | 238 | AILab_QwenVL_Advanced | Image to Prompt（Qwen3.5-VL 自动反推提示词） |
 | 240 | ComfySwitchNode | auto / manual 提示词切换（True = auto） |
 | **29 / 31** | PrimitiveStringMultiline | **手写提示词输入口（29 的 value = 正向完整提示词）** |
-| 25:x 组 | CheckpointLoaderSimple / LoraLoader / KSampler / VAEDecode 等 | WAI-SDXL 静帧生成（结构同 v2.0，首尾帧） |
+| 25:x 组 | CheckpointLoaderSimple / LoraLoader / easy pipeIn / easy pipeEdit / KSampler / VAEDecode 等 | WAI-SDXL 静帧生成（含 A1111 BREAK 解析，结构同 v2.0，首尾帧） |
 | 236:xx 组 | WanFirstLastFrameToVideo / KSamplerAdvanced ×2 / CreateVideo 等 | 首尾帧图生视频（fp8 unet HIGH/LOW 双档） |
 | 247 | ImageScaleBy | GIF 压缩：缩图 0.8x |
 | 248 | ImageQuantize | GIF 压缩：128 色 bayer-8 |

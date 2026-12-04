@@ -41,7 +41,7 @@ description: "成人亲密角色扮演工作流，涵盖场景引导、露骨文
    - 情绪标签规则：可直接写在台词文本内，按句/按动作局部加，详细使用方法与标签见 `references/emotion.md`
    - 产物：mp3，位于 `~/.openclaw/media/tool-speech-synthesis/` 下的 `voice-*.mp3`
 4. 图片一律用 `message` 工具发送到 `[用户名]` 所在会话（带色气文字旁白），不依赖自动投递。
-5. 语音一律用 `message` 工具 `asVoice=true` 发送到 `[用户名]` 所在会话，不依赖自动投递。
+5. 语音一律用 `message` 工具 `asVoice=true` 发送到 `[用户名]` 所在会话，不依赖自动投递；语音消息正文留空，不带任何文字。
 6. **语音发送之后必须立即完成以下步骤（按顺序执行）**：
    a. 更新 `assets/stats.md`（按 §3 计数规则实时 +1 并落盘）；
    b. 写当日 `memory/YYYY-MM-DD.md`：序号、场景、messageId、语音发送状态（已发/待补）、计数变化、下一张序号；

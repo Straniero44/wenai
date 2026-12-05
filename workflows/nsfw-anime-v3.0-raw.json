@@ -20,32 +20,20 @@
       "mode": 0,
       "inputs": [
         {
-          "localized_name": "为假时",
           "name": "on_false",
           "shape": 7,
           "type": "STRING",
           "link": 319
         },
         {
-          "localized_name": "为真时",
           "name": "on_true",
           "shape": 7,
           "type": "STRING",
           "link": 320
-        },
-        {
-          "localized_name": "切换",
-          "name": "switch",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "switch"
-          },
-          "link": null
         }
       ],
       "outputs": [
         {
-          "localized_name": "输出",
           "name": "output",
           "type": "STRING",
           "slot_index": 0,
@@ -122,59 +110,11 @@
           "link": null
         },
         {
-          "name": "cfg",
-          "type": "FLOAT",
-          "widget": {
-            "name": "cfg"
-          },
-          "link": null
-        },
-        {
           "label": "sampler",
           "name": "sampler_name",
           "type": "COMBO",
           "widget": {
             "name": "sampler_name"
-          },
-          "link": null
-        },
-        {
-          "name": "scheduler",
-          "type": "COMBO",
-          "widget": {
-            "name": "scheduler"
-          },
-          "link": null
-        },
-        {
-          "name": "denoise",
-          "type": "FLOAT",
-          "widget": {
-            "name": "denoise"
-          },
-          "link": null
-        },
-        {
-          "name": "width",
-          "type": "INT",
-          "widget": {
-            "name": "width"
-          },
-          "link": null
-        },
-        {
-          "name": "height",
-          "type": "INT",
-          "widget": {
-            "name": "height"
-          },
-          "link": null
-        },
-        {
-          "name": "batch_size",
-          "type": "INT",
-          "widget": {
-            "name": "batch_size"
           },
           "link": null
         }
@@ -244,29 +184,9 @@
       "flags": {},
       "order": 0,
       "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "图像",
-          "name": "image",
-          "type": "COMBO",
-          "widget": {
-            "name": "image"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "选择文件上传",
-          "name": "upload",
-          "type": "IMAGEUPLOAD",
-          "widget": {
-            "name": "upload"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "图像",
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
@@ -274,7 +194,6 @@
           ]
         },
         {
-          "localized_name": "遮罩",
           "name": "MASK",
           "type": "MASK",
           "links": null
@@ -306,20 +225,9 @@
       "flags": {},
       "order": 1,
       "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "值",
-          "name": "value",
-          "type": "STRING",
-          "widget": {
-            "name": "value"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "字符串",
           "name": "STRING",
           "type": "STRING",
           "links": [
@@ -341,8 +249,8 @@
       "id": 31,
       "type": "PrimitiveStringMultiline",
       "pos": [
-        110.35846331527098,
-        835.5796690664347
+        107.0082095081644,
+        831.1126299097486
       ],
       "size": [
         400,
@@ -351,20 +259,9 @@
       "flags": {},
       "order": 2,
       "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "值",
-          "name": "value",
-          "type": "STRING",
-          "widget": {
-            "name": "value"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "字符串",
           "name": "STRING",
           "type": "STRING",
           "links": [
@@ -396,20 +293,9 @@
       "flags": {},
       "order": 3,
       "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "值",
-          "name": "value",
-          "type": "STRING",
-          "widget": {
-            "name": "value"
-          },
-          "link": null
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "localized_name": "字符串",
           "name": "STRING",
           "type": "STRING",
           "links": [
@@ -443,210 +329,32 @@
       "mode": 0,
       "inputs": [
         {
-          "localized_name": "image",
           "name": "image",
           "shape": 7,
           "type": "IMAGE",
           "link": 321
         },
         {
-          "localized_name": "image2",
           "name": "image2",
           "shape": 7,
           "type": "IMAGE",
           "link": null
         },
         {
-          "localized_name": "image3",
           "name": "image3",
           "shape": 7,
           "type": "IMAGE",
           "link": null
         },
         {
-          "localized_name": "video",
           "name": "video",
           "shape": 7,
           "type": "IMAGE",
-          "link": null
-        },
-        {
-          "localized_name": "model_name",
-          "name": "model_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "model_name"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "quantization",
-          "name": "quantization",
-          "type": "COMBO",
-          "widget": {
-            "name": "quantization"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "attention_mode",
-          "name": "attention_mode",
-          "type": "COMBO",
-          "widget": {
-            "name": "attention_mode"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "use_torch_compile",
-          "name": "use_torch_compile",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "use_torch_compile"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "device",
-          "name": "device",
-          "type": "COMBO",
-          "widget": {
-            "name": "device"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "preset_prompt",
-          "name": "preset_prompt",
-          "type": "COMBO",
-          "widget": {
-            "name": "preset_prompt"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "camera_tag",
-          "name": "camera_tag",
-          "type": "COMBO",
-          "widget": {
-            "name": "camera_tag"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "prompt",
-          "name": "prompt",
-          "type": "STRING",
-          "widget": {
-            "name": "prompt"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "max_tokens",
-          "name": "max_tokens",
-          "type": "INT",
-          "widget": {
-            "name": "max_tokens"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "temperature",
-          "name": "temperature",
-          "type": "FLOAT",
-          "widget": {
-            "name": "temperature"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "top_p",
-          "name": "top_p",
-          "type": "FLOAT",
-          "widget": {
-            "name": "top_p"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "num_beams",
-          "name": "num_beams",
-          "type": "INT",
-          "widget": {
-            "name": "num_beams"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "repetition_penalty",
-          "name": "repetition_penalty",
-          "type": "FLOAT",
-          "widget": {
-            "name": "repetition_penalty"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "keep_model_loaded",
-          "name": "keep_model_loaded",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "keep_model_loaded"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "seed",
-          "name": "seed",
-          "type": "INT",
-          "widget": {
-            "name": "seed"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "keep_last_prompt",
-          "name": "keep_last_prompt",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "keep_last_prompt"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "passthrough",
-          "name": "passthrough",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "passthrough"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "frame_count",
-          "name": "frame_count",
-          "shape": 7,
-          "type": "INT",
-          "widget": {
-            "name": "frame_count"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "duration",
-          "name": "duration",
-          "shape": 7,
-          "type": "COMBO",
-          "widget": {
-            "name": "duration"
-          },
           "link": null
         }
       ],
       "outputs": [
         {
-          "localized_name": "RESPONSE",
           "name": "RESPONSE",
           "type": "STRING",
           "slot_index": 0,
@@ -722,33 +430,13 @@
       "mode": 0,
       "inputs": [
         {
-          "localized_name": "图像",
           "name": "image",
           "type": "IMAGE",
           "link": 344
-        },
-        {
-          "localized_name": "颜色",
-          "name": "colors",
-          "type": "INT",
-          "widget": {
-            "name": "colors"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "抖动",
-          "name": "dither",
-          "type": "COMBO",
-          "widget": {
-            "name": "dither"
-          },
-          "link": null
         }
       ],
       "outputs": [
         {
-          "localized_name": "图像",
           "name": "IMAGE",
           "type": "IMAGE",
           "slot_index": 0,
@@ -787,7 +475,6 @@
       "inputs": [
         {
           "label": "image",
-          "localized_name": "start_image",
           "name": "start_image",
           "shape": 7,
           "type": "IMAGE",
@@ -803,35 +490,11 @@
           "link": 322
         },
         {
-          "name": "width",
-          "type": "INT",
-          "widget": {
-            "name": "width"
-          },
-          "link": null
-        },
-        {
-          "name": "height",
-          "type": "INT",
-          "widget": {
-            "name": "height"
-          },
-          "link": null
-        },
-        {
           "label": "duration",
           "name": "value_1",
           "type": "FLOAT",
           "widget": {
             "name": "value_1"
-          },
-          "link": null
-        },
-        {
-          "name": "noise_seed",
-          "type": "INT",
-          "widget": {
-            "name": "noise_seed"
           },
           "link": null
         },
@@ -852,27 +515,10 @@
             "name": "unet_name_1"
           },
           "link": null
-        },
-        {
-          "name": "clip_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "clip_name"
-          },
-          "link": null
-        },
-        {
-          "name": "vae_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "vae_name"
-          },
-          "link": null
         }
       ],
       "outputs": [
         {
-          "localized_name": "VIDEO",
           "name": "VIDEO",
           "type": "VIDEO",
           "links": [
@@ -880,7 +526,6 @@
           ]
         },
         {
-          "localized_name": "frames",
           "name": "frames",
           "type": "IMAGE",
           "slot_index": 1,
@@ -962,33 +607,13 @@
       "mode": 0,
       "inputs": [
         {
-          "localized_name": "图像",
           "name": "image",
           "type": "IMAGE",
           "link": 330
-        },
-        {
-          "localized_name": "缩放算法",
-          "name": "upscale_method",
-          "type": "COMBO",
-          "widget": {
-            "name": "upscale_method"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "缩放系数",
-          "name": "scale_by",
-          "type": "FLOAT",
-          "widget": {
-            "name": "scale_by"
-          },
-          "link": null
         }
       ],
       "outputs": [
         {
-          "localized_name": "图像",
           "name": "IMAGE",
           "type": "IMAGE",
           "slot_index": 0,
@@ -1025,90 +650,31 @@
       "mode": 0,
       "inputs": [
         {
-          "localized_name": "images",
           "name": "images",
           "type": "IMAGE",
           "link": 345
         },
         {
-          "localized_name": "audio",
           "name": "audio",
           "shape": 7,
           "type": "AUDIO",
           "link": null
         },
         {
-          "localized_name": "meta_batch",
           "name": "meta_batch",
           "shape": 7,
           "type": "VHS_BatchManager",
           "link": null
         },
         {
-          "localized_name": "vae",
           "name": "vae",
           "shape": 7,
           "type": "VAE",
-          "link": null
-        },
-        {
-          "localized_name": "frame_rate",
-          "name": "frame_rate",
-          "type": "FLOAT",
-          "widget": {
-            "name": "frame_rate"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "loop_count",
-          "name": "loop_count",
-          "type": "INT",
-          "widget": {
-            "name": "loop_count"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "filename_prefix",
-          "name": "filename_prefix",
-          "type": "STRING",
-          "widget": {
-            "name": "filename_prefix"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "format",
-          "name": "format",
-          "type": "COMBO",
-          "widget": {
-            "name": "format"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "pingpong",
-          "name": "pingpong",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "pingpong"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "save_output",
-          "name": "save_output",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "save_output"
-          },
           "link": null
         }
       ],
       "outputs": [
         {
-          "localized_name": "Filenames",
           "name": "Filenames",
           "type": "VHS_FILENAMES",
           "slot_index": 0,
@@ -1178,52 +744,13 @@
       "mode": 0,
       "inputs": [
         {
-          "localized_name": "视频",
           "name": "video",
           "type": "VIDEO",
           "link": 323
-        },
-        {
-          "localized_name": "文件名前缀",
-          "name": "filename_prefix",
-          "type": "STRING",
-          "widget": {
-            "name": "filename_prefix"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "格式",
-          "name": "format",
-          "type": "COMFY_DYNAMICCOMBO_V3",
-          "widget": {
-            "name": "format"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "编解码器",
-          "name": "format.codec",
-          "type": "COMFY_DYNAMICCOMBO_V3",
-          "widget": {
-            "name": "format.codec"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "编码器",
-          "name": "codec",
-          "shape": 7,
-          "type": "COMFY_DYNAMICCOMBO_V3",
-          "widget": {
-            "name": "codec"
-          },
-          "link": null
         }
       ],
       "outputs": [
         {
-          "localized_name": "video",
           "name": "video",
           "type": "VIDEO",
           "links": null
@@ -1366,8 +893,8 @@
         "version": 1,
         "state": {
           "lastGroupId": 19,
-          "lastNodeId": 250,
-          "lastLinkId": 354,
+          "lastNodeId": 248,
+          "lastLinkId": 345,
           "lastRerouteId": 0
         },
         "revision": 0,
@@ -1573,17 +1100,7 @@
             "flags": {},
             "order": 0,
             "mode": 0,
-            "inputs": [
-              {
-                "localized_name": "值",
-                "name": "value",
-                "type": "STRING",
-                "widget": {
-                  "name": "value"
-                },
-                "link": null
-              }
-            ],
+            "inputs": [],
             "outputs": [
               {
                 "localized_name": "字符串",
@@ -1627,33 +1144,6 @@
                   "name": "a"
                 },
                 "link": 26
-              },
-              {
-                "localized_name": "b",
-                "name": "b",
-                "type": "STRING",
-                "widget": {
-                  "name": "b"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "操作",
-                "name": "operation",
-                "type": "COMBO",
-                "widget": {
-                  "name": "operation"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "区分大小写",
-                "name": "case_sensitive",
-                "type": "BOOLEAN",
-                "widget": {
-                  "name": "case_sensitive"
-                },
-                "link": null
               }
             ],
             "outputs": [
@@ -1725,8 +1215,7 @@
                 "name": "*",
                 "type": "*",
                 "links": [
-                  31,
-                  349
+                  31
                 ]
               }
             ],
@@ -1738,6 +1227,58 @@
             ],
             "widgets_values_named": {
               "boolean": true
+            }
+          },
+          {
+            "id": 2,
+            "type": "CLIPTextEncode",
+            "pos": [
+              423.34363454669864,
+              220.6360420769353
+            ],
+            "size": [
+              430,
+              180
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 14
+              },
+              {
+                "localized_name": "文本",
+                "name": "text",
+                "type": "STRING",
+                "widget": {
+                  "name": "text"
+                },
+                "link": 21
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "条件",
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "slot_index": 0,
+                "links": [
+                  23
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "text": ""
             }
           },
           {
@@ -1778,9 +1319,7 @@
                 "type": "CONDITIONING",
                 "slot_index": 0,
                 "links": [
-                  5,
-                  347,
-                  348
+                  5
                 ]
               }
             ],
@@ -1869,15 +1408,6 @@
                   "name": "string_b"
                 },
                 "link": 46
-              },
-              {
-                "localized_name": "分隔符",
-                "name": "delimiter",
-                "type": "STRING",
-                "widget": {
-                  "name": "delimiter"
-                },
-                "link": null
               }
             ],
             "outputs": [
@@ -1886,7 +1416,7 @@
                 "name": "STRING",
                 "type": "STRING",
                 "links": [
-                  353
+                  21
                 ]
               }
             ],
@@ -1930,24 +1460,6 @@
                 "name": "replacement_image",
                 "shape": 7,
                 "type": "IMAGE",
-                "link": null
-              },
-              {
-                "localized_name": "empty_color",
-                "name": "empty_color",
-                "type": "STRING",
-                "widget": {
-                  "name": "empty_color"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "empty_threshold",
-                "name": "empty_threshold",
-                "type": "FLOAT",
-                "widget": {
-                  "name": "empty_threshold"
-                },
                 "link": null
               }
             ],
@@ -2005,33 +1517,6 @@
                 "name": "clip",
                 "type": "CLIP",
                 "link": 13
-              },
-              {
-                "localized_name": "LoRA名称",
-                "name": "lora_name",
-                "type": "COMBO",
-                "widget": {
-                  "name": "lora_name"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "模型强度",
-                "name": "strength_model",
-                "type": "FLOAT",
-                "widget": {
-                  "name": "strength_model"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "CLIP强度",
-                "name": "strength_clip",
-                "type": "FLOAT",
-                "widget": {
-                  "name": "strength_clip"
-                },
-                "link": null
               }
             ],
             "outputs": [
@@ -2040,8 +1525,7 @@
                 "name": "MODEL",
                 "type": "MODEL",
                 "links": [
-                  17,
-                  346
+                  17
                 ]
               },
               {
@@ -2049,8 +1533,8 @@
                 "name": "CLIP",
                 "type": "CLIP",
                 "links": [
-                  15,
-                  351
+                  14,
+                  15
                 ]
               }
             ],
@@ -2119,8 +1603,7 @@
                 "slot_index": 2,
                 "links": [
                   8,
-                  35,
-                  350
+                  35
                 ]
               }
             ],
@@ -2159,7 +1642,7 @@
                 "localized_name": "正面条件",
                 "name": "positive",
                 "type": "CONDITIONING",
-                "link": 354
+                "link": 23
               },
               {
                 "localized_name": "负面条件",
@@ -2172,15 +1655,6 @@
                 "name": "latent_image",
                 "type": "LATENT",
                 "link": 31
-              },
-              {
-                "localized_name": "种子",
-                "name": "seed",
-                "type": "INT",
-                "widget": {
-                  "name": "seed"
-                },
-                "link": null
               },
               {
                 "localized_name": "步数",
@@ -2370,356 +1844,6 @@
               "height": 1024,
               "batch_size": 1
             }
-          },
-          {
-            "id": 249,
-            "type": "easy pipeIn",
-            "pos": [
-              220,
-              220
-            ],
-            "size": [
-              210,
-              210
-            ],
-            "flags": {},
-            "order": 11,
-            "mode": 0,
-            "inputs": [
-              {
-                "name": "pipe",
-                "type": "PIPE_LINE",
-                "shape": 7,
-                "link": null
-              },
-              {
-                "name": "model",
-                "type": "MODEL",
-                "shape": 7,
-                "link": 346
-              },
-              {
-                "name": "pos",
-                "type": "CONDITIONING",
-                "shape": 7,
-                "link": 347
-              },
-              {
-                "name": "neg",
-                "type": "CONDITIONING",
-                "shape": 7,
-                "link": 348
-              },
-              {
-                "name": "latent",
-                "type": "LATENT",
-                "shape": 7,
-                "link": 349
-              },
-              {
-                "name": "vae",
-                "type": "VAE",
-                "shape": 7,
-                "link": 350
-              },
-              {
-                "name": "clip",
-                "type": "CLIP",
-                "shape": 7,
-                "link": 351
-              },
-              {
-                "name": "image",
-                "type": "IMAGE",
-                "shape": 7,
-                "link": null
-              },
-              {
-                "name": "xyPlot",
-                "type": "XYPLOT",
-                "shape": 7,
-                "link": null
-              }
-            ],
-            "outputs": [
-              {
-                "name": "pipe",
-                "type": "PIPE_LINE",
-                "slot_index": 0,
-                "links": [
-                  352
-                ]
-              }
-            ],
-            "properties": {
-              "Node name for S&R": "easy pipeIn"
-            },
-            "widgets_values": []
-          },
-          {
-            "id": 250,
-            "type": "easy pipeEdit",
-            "title": "Positive Encode (A1111 BREAK)",
-            "pos": [
-              500,
-              -40
-            ],
-            "size": [
-              380,
-              560
-            ],
-            "flags": {},
-            "order": 12,
-            "mode": 0,
-            "inputs": [
-              {
-                "name": "pipe",
-                "type": "PIPE_LINE",
-                "shape": 7,
-                "link": 352
-              },
-              {
-                "name": "model",
-                "type": "MODEL",
-                "shape": 7,
-                "link": null
-              },
-              {
-                "name": "pos",
-                "type": "CONDITIONING",
-                "shape": 7,
-                "link": null
-              },
-              {
-                "name": "neg",
-                "type": "CONDITIONING",
-                "shape": 7,
-                "link": null
-              },
-              {
-                "name": "latent",
-                "type": "LATENT",
-                "shape": 7,
-                "link": null
-              },
-              {
-                "name": "vae",
-                "type": "VAE",
-                "shape": 7,
-                "link": null
-              },
-              {
-                "name": "clip",
-                "type": "CLIP",
-                "shape": 7,
-                "link": null
-              },
-              {
-                "name": "image",
-                "type": "IMAGE",
-                "shape": 7,
-                "link": null
-              },
-              {
-                "name": "clip_skip",
-                "type": "INT",
-                "widget": {
-                  "name": "clip_skip"
-                },
-                "link": null
-              },
-              {
-                "name": "optional_positive",
-                "type": "STRING",
-                "widget": {
-                  "name": "optional_positive"
-                },
-                "link": 353
-              },
-              {
-                "name": "positive_token_normalization",
-                "type": "COMBO",
-                "widget": {
-                  "name": "positive_token_normalization"
-                },
-                "link": null
-              },
-              {
-                "name": "positive_weight_interpretation",
-                "type": "COMBO",
-                "widget": {
-                  "name": "positive_weight_interpretation"
-                },
-                "link": null
-              },
-              {
-                "name": "optional_negative",
-                "type": "STRING",
-                "widget": {
-                  "name": "optional_negative"
-                },
-                "link": null
-              },
-              {
-                "name": "negative_token_normalization",
-                "type": "COMBO",
-                "widget": {
-                  "name": "negative_token_normalization"
-                },
-                "link": null
-              },
-              {
-                "name": "negative_weight_interpretation",
-                "type": "COMBO",
-                "widget": {
-                  "name": "negative_weight_interpretation"
-                },
-                "link": null
-              },
-              {
-                "name": "a1111_prompt_style",
-                "type": "BOOLEAN",
-                "widget": {
-                  "name": "a1111_prompt_style"
-                },
-                "link": null
-              },
-              {
-                "name": "conditioning_mode",
-                "type": "COMBO",
-                "widget": {
-                  "name": "conditioning_mode"
-                },
-                "link": null
-              },
-              {
-                "name": "average_strength",
-                "type": "FLOAT",
-                "widget": {
-                  "name": "average_strength"
-                },
-                "link": null
-              },
-              {
-                "name": "old_cond_start",
-                "type": "FLOAT",
-                "widget": {
-                  "name": "old_cond_start"
-                },
-                "link": null
-              },
-              {
-                "name": "old_cond_end",
-                "type": "FLOAT",
-                "widget": {
-                  "name": "old_cond_end"
-                },
-                "link": null
-              },
-              {
-                "name": "new_cond_start",
-                "type": "FLOAT",
-                "widget": {
-                  "name": "new_cond_start"
-                },
-                "link": null
-              },
-              {
-                "name": "new_cond_end",
-                "type": "FLOAT",
-                "widget": {
-                  "name": "new_cond_end"
-                },
-                "link": null
-              }
-            ],
-            "outputs": [
-              {
-                "name": "pipe",
-                "type": "PIPE_LINE",
-                "slot_index": 0,
-                "links": null
-              },
-              {
-                "name": "model",
-                "type": "MODEL",
-                "slot_index": 1,
-                "links": null
-              },
-              {
-                "name": "pos",
-                "type": "CONDITIONING",
-                "slot_index": 2,
-                "links": [
-                  354
-                ]
-              },
-              {
-                "name": "neg",
-                "type": "CONDITIONING",
-                "slot_index": 3,
-                "links": null
-              },
-              {
-                "name": "latent",
-                "type": "LATENT",
-                "slot_index": 4,
-                "links": null
-              },
-              {
-                "name": "vae",
-                "type": "VAE",
-                "slot_index": 5,
-                "links": null
-              },
-              {
-                "name": "clip",
-                "type": "CLIP",
-                "slot_index": 6,
-                "links": null
-              },
-              {
-                "name": "image",
-                "type": "IMAGE",
-                "slot_index": 7,
-                "links": null
-              }
-            ],
-            "properties": {
-              "Node name for S&R": "easy pipeEdit"
-            },
-            "widgets_values": [
-              0,
-              "",
-              "none",
-              "A1111",
-              "",
-              "none",
-              "A1111",
-              false,
-              "replace",
-              1.0,
-              0.0,
-              1.0,
-              0.0,
-              1.0
-            ],
-            "widgets_values_named": {
-              "clip_skip": 0,
-              "optional_positive": "",
-              "positive_token_normalization": "none",
-              "positive_weight_interpretation": "A1111",
-              "optional_negative": "",
-              "negative_token_normalization": "none",
-              "negative_weight_interpretation": "A1111",
-              "a1111_prompt_style": false,
-              "conditioning_mode": "replace",
-              "average_strength": 1.0,
-              "old_cond_start": 0.0,
-              "old_cond_end": 1.0,
-              "new_cond_start": 0.0,
-              "new_cond_end": 1.0
-            }
           }
         ],
         "groups": [],
@@ -2773,6 +1897,22 @@
             "type": "BOOLEAN"
           },
           {
+            "id": 14,
+            "origin_id": 13,
+            "origin_slot": 1,
+            "target_id": 2,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 21,
+            "origin_id": 17,
+            "origin_slot": 0,
+            "target_id": 2,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
             "id": 32,
             "origin_id": 5,
             "origin_slot": 0,
@@ -2795,6 +1935,14 @@
             "target_id": 5,
             "target_slot": 0,
             "type": "MODEL"
+          },
+          {
+            "id": 23,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 5,
+            "target_slot": 1,
+            "type": "CONDITIONING"
           },
           {
             "id": 5,
@@ -2881,7 +2029,7 @@
             "origin_id": -10,
             "origin_slot": 5,
             "target_id": 5,
-            "target_slot": 6,
+            "target_slot": 5,
             "type": "FLOAT"
           },
           {
@@ -2889,7 +2037,7 @@
             "origin_id": -10,
             "origin_slot": 6,
             "target_id": 5,
-            "target_slot": 7,
+            "target_slot": 6,
             "type": "COMBO"
           },
           {
@@ -2897,7 +2045,7 @@
             "origin_id": -10,
             "origin_slot": 7,
             "target_id": 5,
-            "target_slot": 8,
+            "target_slot": 7,
             "type": "COMBO"
           },
           {
@@ -2905,7 +2053,7 @@
             "origin_id": -10,
             "origin_slot": 8,
             "target_id": 5,
-            "target_slot": 9,
+            "target_slot": 8,
             "type": "FLOAT"
           },
           {
@@ -2913,7 +2061,7 @@
             "origin_id": -10,
             "origin_slot": 4,
             "target_id": 5,
-            "target_slot": 5,
+            "target_slot": 4,
             "type": "INT"
           },
           {
@@ -2947,78 +2095,6 @@
             "target_id": 4,
             "target_slot": 2,
             "type": "INT"
-          },
-          {
-            "id": 346,
-            "origin_id": 13,
-            "origin_slot": 0,
-            "target_id": 249,
-            "target_slot": 1,
-            "type": "MODEL"
-          },
-          {
-            "id": 347,
-            "origin_id": 3,
-            "origin_slot": 0,
-            "target_id": 249,
-            "target_slot": 2,
-            "type": "CONDITIONING"
-          },
-          {
-            "id": 348,
-            "origin_id": 3,
-            "origin_slot": 0,
-            "target_id": 249,
-            "target_slot": 3,
-            "type": "CONDITIONING"
-          },
-          {
-            "id": 349,
-            "origin_id": 23,
-            "origin_slot": 0,
-            "target_id": 249,
-            "target_slot": 4,
-            "type": "*"
-          },
-          {
-            "id": 350,
-            "origin_id": 1,
-            "origin_slot": 2,
-            "target_id": 249,
-            "target_slot": 5,
-            "type": "VAE"
-          },
-          {
-            "id": 351,
-            "origin_id": 13,
-            "origin_slot": 1,
-            "target_id": 249,
-            "target_slot": 6,
-            "type": "CLIP"
-          },
-          {
-            "id": 352,
-            "origin_id": 249,
-            "origin_slot": 0,
-            "target_id": 250,
-            "target_slot": 0,
-            "type": "PIPE_LINE"
-          },
-          {
-            "id": 353,
-            "origin_id": 17,
-            "origin_slot": 0,
-            "target_id": 250,
-            "target_slot": 9,
-            "type": "STRING"
-          },
-          {
-            "id": 354,
-            "origin_id": 250,
-            "origin_slot": 2,
-            "target_id": 5,
-            "target_slot": 1,
-            "type": "CONDITIONING"
           }
         ],
         "extra": {}
@@ -3236,25 +2312,6 @@
                   "name": "clip_name"
                 },
                 "link": 290
-              },
-              {
-                "localized_name": "类型",
-                "name": "type",
-                "type": "COMBO",
-                "widget": {
-                  "name": "type"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "设备",
-                "name": "device",
-                "shape": 7,
-                "type": "COMBO",
-                "widget": {
-                  "name": "device"
-                },
-                "link": null
               }
             ],
             "outputs": [
@@ -3327,15 +2384,6 @@
                   "name": "unet_name"
                 },
                 "link": 288
-              },
-              {
-                "localized_name": "数据类型",
-                "name": "weight_dtype",
-                "type": "COMBO",
-                "widget": {
-                  "name": "weight_dtype"
-                },
-                "link": null
               }
             ],
             "outputs": [
@@ -3386,15 +2434,6 @@
                   "name": "unet_name"
                 },
                 "link": 286
-              },
-              {
-                "localized_name": "数据类型",
-                "name": "weight_dtype",
-                "type": "COMBO",
-                "widget": {
-                  "name": "weight_dtype"
-                },
-                "link": null
               }
             ],
             "outputs": [
@@ -3442,15 +2481,6 @@
                 "name": "model",
                 "type": "MODEL",
                 "link": 268
-              },
-              {
-                "localized_name": "移位",
-                "name": "shift",
-                "type": "FLOAT",
-                "widget": {
-                  "name": "shift"
-                },
-                "link": null
               }
             ],
             "outputs": [
@@ -3582,46 +2612,6 @@
                   "name": "fps"
                 },
                 "link": 283
-              },
-              {
-                "localized_name": "bit_depth",
-                "name": "bit_depth",
-                "shape": 7,
-                "type": "COMBO",
-                "widget": {
-                  "name": "bit_depth"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "color_space",
-                "name": "color_space",
-                "shape": 7,
-                "type": "COMBO",
-                "widget": {
-                  "name": "color_space"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "色度子采样",
-                "name": "chroma_subsampling",
-                "shape": 7,
-                "type": "COMBO",
-                "widget": {
-                  "name": "chroma_subsampling"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "codec",
-                "name": "codec",
-                "shape": 7,
-                "type": "COMBO",
-                "widget": {
-                  "name": "codec"
-                },
-                "link": null
               }
             ],
             "outputs": [
@@ -3732,17 +2722,7 @@
             "flags": {},
             "order": 0,
             "mode": 0,
-            "inputs": [
-              {
-                "localized_name": "数值",
-                "name": "value",
-                "type": "INT",
-                "widget": {
-                  "name": "value"
-                },
-                "link": null
-              }
-            ],
+            "inputs": [],
             "outputs": [
               {
                 "localized_name": "整数",
@@ -3796,17 +2776,7 @@
             "flags": {},
             "order": 1,
             "mode": 0,
-            "inputs": [
-              {
-                "localized_name": "值",
-                "name": "value",
-                "type": "FLOAT",
-                "widget": {
-                  "name": "value"
-                },
-                "link": null
-              }
-            ],
+            "inputs": [],
             "outputs": [
               {
                 "localized_name": "浮点",
@@ -3857,17 +2827,7 @@
             "flags": {},
             "order": 2,
             "mode": 0,
-            "inputs": [
-              {
-                "localized_name": "数值",
-                "name": "value",
-                "type": "INT",
-                "widget": {
-                  "name": "value"
-                },
-                "link": null
-              }
-            ],
+            "inputs": [],
             "outputs": [
               {
                 "localized_name": "整数",
@@ -3928,15 +2888,6 @@
                 "name": "model",
                 "type": "MODEL",
                 "link": 269
-              },
-              {
-                "localized_name": "移位",
-                "name": "shift",
-                "type": "FLOAT",
-                "widget": {
-                  "name": "shift"
-                },
-                "link": null
               }
             ],
             "outputs": [
@@ -3988,17 +2939,7 @@
             "flags": {},
             "order": 3,
             "mode": 0,
-            "inputs": [
-              {
-                "localized_name": "值",
-                "name": "value",
-                "type": "FLOAT",
-                "widget": {
-                  "name": "value"
-                },
-                "link": null
-              }
-            ],
+            "inputs": [],
             "outputs": [
               {
                 "localized_name": "浮点",
@@ -4061,15 +3002,6 @@
                 "name": "values.c",
                 "shape": 7,
                 "type": "FLOAT,INT,BOOLEAN",
-                "link": null
-              },
-              {
-                "localized_name": "表达式",
-                "name": "expression",
-                "type": "STRING",
-                "widget": {
-                  "name": "expression"
-                },
                 "link": null
               }
             ],
@@ -4268,15 +3200,6 @@
                 "name": "clip",
                 "type": "CLIP",
                 "link": 178
-              },
-              {
-                "localized_name": "文本",
-                "name": "text",
-                "type": "STRING",
-                "widget": {
-                  "name": "text"
-                },
-                "link": null
               }
             ],
             "outputs": [
@@ -4404,15 +3327,6 @@
                   "name": "length"
                 },
                 "link": 333
-              },
-              {
-                "localized_name": "批量大小",
-                "name": "batch_size",
-                "type": "INT",
-                "widget": {
-                  "name": "batch_size"
-                },
-                "link": null
               }
             ],
             "outputs": [
@@ -4514,15 +3428,6 @@
                 "link": 343
               },
               {
-                "localized_name": "添加噪波",
-                "name": "add_noise",
-                "type": "COMBO",
-                "widget": {
-                  "name": "add_noise"
-                },
-                "link": null
-              },
-              {
                 "localized_name": "随机种",
                 "name": "noise_seed",
                 "type": "INT",
@@ -4550,33 +3455,6 @@
                 "link": 271
               },
               {
-                "localized_name": "采样器名称",
-                "name": "sampler_name",
-                "type": "COMBO",
-                "widget": {
-                  "name": "sampler_name"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "调度器",
-                "name": "scheduler",
-                "type": "COMBO",
-                "widget": {
-                  "name": "scheduler"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "开始步数",
-                "name": "start_at_step",
-                "type": "INT",
-                "widget": {
-                  "name": "start_at_step"
-                },
-                "link": null
-              },
-              {
                 "localized_name": "结束步数",
                 "name": "end_at_step",
                 "type": "INT",
@@ -4584,15 +3462,6 @@
                   "name": "end_at_step"
                 },
                 "link": 272
-              },
-              {
-                "localized_name": "返回剩余噪波",
-                "name": "return_with_leftover_noise",
-                "type": "COMBO",
-                "widget": {
-                  "name": "return_with_leftover_noise"
-                },
-                "link": null
               }
             ],
             "outputs": [
@@ -4687,24 +3556,6 @@
                 "link": 170
               },
               {
-                "localized_name": "添加噪波",
-                "name": "add_noise",
-                "type": "COMBO",
-                "widget": {
-                  "name": "add_noise"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "随机种",
-                "name": "noise_seed",
-                "type": "INT",
-                "widget": {
-                  "name": "noise_seed"
-                },
-                "link": null
-              },
-              {
                 "localized_name": "步数",
                 "name": "steps",
                 "type": "INT",
@@ -4723,24 +3574,6 @@
                 "link": 276
               },
               {
-                "localized_name": "采样器名称",
-                "name": "sampler_name",
-                "type": "COMBO",
-                "widget": {
-                  "name": "sampler_name"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "调度器",
-                "name": "scheduler",
-                "type": "COMBO",
-                "widget": {
-                  "name": "scheduler"
-                },
-                "link": null
-              },
-              {
                 "localized_name": "开始步数",
                 "name": "start_at_step",
                 "type": "INT",
@@ -4757,15 +3590,6 @@
                   "name": "end_at_step"
                 },
                 "link": 274
-              },
-              {
-                "localized_name": "返回剩余噪波",
-                "name": "return_with_leftover_noise",
-                "type": "COMBO",
-                "widget": {
-                  "name": "return_with_leftover_noise"
-                },
-                "link": null
               }
             ],
             "outputs": [
@@ -4961,7 +3785,7 @@
             "origin_id": 118,
             "origin_slot": 0,
             "target_id": 86,
-            "target_slot": 6,
+            "target_slot": 5,
             "type": "INT"
           },
           {
@@ -4969,7 +3793,7 @@
             "origin_id": 122,
             "origin_slot": 0,
             "target_id": 86,
-            "target_slot": 7,
+            "target_slot": 6,
             "type": "FLOAT"
           },
           {
@@ -4977,7 +3801,7 @@
             "origin_id": 124,
             "origin_slot": 0,
             "target_id": 86,
-            "target_slot": 11,
+            "target_slot": 7,
             "type": "INT"
           },
           {
@@ -4985,7 +3809,7 @@
             "origin_id": 124,
             "origin_slot": 0,
             "target_id": 85,
-            "target_slot": 10,
+            "target_slot": 6,
             "type": "INT"
           },
           {
@@ -4993,7 +3817,7 @@
             "origin_id": 118,
             "origin_slot": 0,
             "target_id": 85,
-            "target_slot": 11,
+            "target_slot": 7,
             "type": "INT"
           },
           {
@@ -5001,7 +3825,7 @@
             "origin_id": 118,
             "origin_slot": 0,
             "target_id": 85,
-            "target_slot": 6,
+            "target_slot": 4,
             "type": "INT"
           },
           {
@@ -5009,7 +3833,7 @@
             "origin_id": 122,
             "origin_slot": 0,
             "target_id": 85,
-            "target_slot": 7,
+            "target_slot": 5,
             "type": "FLOAT"
           },
           {
@@ -5033,7 +3857,7 @@
             "origin_id": -10,
             "origin_slot": 5,
             "target_id": 86,
-            "target_slot": 5,
+            "target_slot": 4,
             "type": "INT"
           },
           {
@@ -5207,12 +4031,17 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.7945666666666714,
+      "scale": 0.5969696969697006,
       "offset": [
-        -1300.4664366745192,
-        -40.530067871176975
+        101.43946591388564,
+        156.3073792112873
       ]
-    }
+    },
+    "frontendVersion": "1.58.5",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
   },
   "version": 0.4
 }

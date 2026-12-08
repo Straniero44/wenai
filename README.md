@@ -45,12 +45,12 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 
 ### 4. 生图环境
 
-本 skill 的生图流程适配 **ComfyUI** 环境，生图工作流为**二次元（anime）风格**——基于动漫系模型（WAI-SDXL / Krea2 / WAI-AM / Nova-AM）与 Danbooru 标签 / 自然语言体系，提供五个版本：
+本 skill 的生图流程适配 **ComfyUI** 环境，生图工作流为**二次元（anime）风格**——基于动漫系模型（WAI-SDXL / Krea2 / Nova-AM）与 Danbooru 标签 / 自然语言体系，提供五个版本：
 
 - **tag v1.0（`nsfw-anime-tag-v1.0.json`，旧版）**：Pony V6 XL 模型，质量前缀 `score_9, score_8_up, score_7_up`
 - **tag v2.0（`nsfw-anime-tag-v2.0.json`）**：WAI NSFW illustrious SDXL 模型，质量前缀 `masterpiece, best quality, amazing quality, absurdres`
-- **nl v1.0（`nsfw-anime-nl-v1.0.json`，旧版）**：Krea2 Anime 模型（Qwen3-VL 文本编码 + Qwen-Image VAE）；**旧版，不再维护**，自然语言请改用 nl v2.0（Nova-AM）；节点结构仅保留供回退参考，详见 workflows/WORKFLOW.md
-- **nl v2.0（`nsfw-anime-nl-v2.0.json`，当前使用）**：Nova Anime AM 模型（可选 WAI ANIMA），质量前缀 `Anime illustration, 2D anime style, clean crisp line art`
+- **nl v1.0（`nsfw-anime-nl-v1.0.json`，旧版）**：Krea2 Anime 模型（Qwen3-VL 文本编码 + Qwen-Image VAE），质量前缀 `Anime illustration, 2D anime style, clean crisp line art`
+- **nl v2.0（`nsfw-anime-nl-v2.0.json`，当前使用）**：Nova Anime AM 模型，质量前缀 `masterpiece, best quality, score_9, score_8, score_7, year 2025, newest, highres, absurdres, very aesthetic`
 - **gif v1.0（`nsfw-anime-gif-v1.0.json`，动图版）**：tag v2.0 静帧基础上接 Wan 图生视频，输出 12fps 无限循环 GIF；已内置 GIF 压缩控制体积，**流程时间明显更长**，追求速度仍用 tag v2.0，详见 workflows/WORKFLOW.md
 - tag v1.0、tag v2.0 与 gif v1.0 提示词均采用 Danbooru 标签风格；使用 nl v2.0 工作流时，需将 SKILL.md 替换为 SKILL.nl.md（自然语言版）
 - 女主固定特征标签 / 固定特征自然语言描述需与你的 LoRA / 人设保持一致，保证出图形象统一

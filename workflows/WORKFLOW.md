@@ -6,7 +6,7 @@
 
 # 生图工作流 tag v1.0（nsfw-anime-tag-v1.0.json）
 
-> **旧版（Pony 时代）**。现行版本为 nl v2.0（Nova-AM），本章保留供回退参考。
+> **旧版（Pony）**。现行版本为 nl v2.0（Nova-AM），本章保留供回退参考。
 
 适配模型：**Pony Diffusion V6 XL**
 
@@ -86,7 +86,7 @@
 
 # 生图工作流 nl v1.0（nsfw-anime-nl-v1.0.json，旧版）
 
-> **旧版（Krea2-ANIME 时代）**。自然语言提示词请改用 nl v2.0（Nova-AM）；本章保留供回退参考。
+> **旧版（Krea2-ANIME）**。自然语言提示词请改用 nl v2.0（Nova-AM）；本章保留供回退参考。
 
 适配模型：**Krea2 Anime**
 
@@ -136,7 +136,7 @@
 
 > **当前使用版本（Nova-AM）**。自然语言提示词的生图工作流（现行）。
 
-适配模型：**Nova Anime AM**（可选 WAI ANIMA）
+适配模型：**Nova Anime AM**
 
 ## 节点结构
 
@@ -162,7 +162,7 @@
 
 1. 导入 JSON 到你的 ComfyUI，确保已下载：Nova Anime AM 主模型、Qwen3-0.6B 文本编码器、Qwen-Image VAE；需要时再装 LoRA
 2. 正面提示词写入节点 **8 的 value**（会自动拼接节点 18 的画风后缀）：
-   - 固定开头：`Anime illustration, 2D anime style, clean crisp line art`
+   - 固定开头：`masterpiece, best quality, score_9, score_8, score_7, year 2025, newest, highres, absurdres, very aesthetic`
    - 接英文自然语言整段描述或 Danbooru 风格标签（如 `1girl, black hair, ...`）
 3. 可选 LoRA：节点 5 置 True 启用节点 4 的 Anima LoRA（默认关闭）
 4. 图生图（可选）：节点 20 上传参考图；保留纯黑占位图则为文生图

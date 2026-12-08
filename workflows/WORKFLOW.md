@@ -1,10 +1,10 @@
 # ComfyUI Workflow 说明
 
-本目录包含五个生图工作流版本（nsfw-anime-tag-v1.0.json = Pony 旧版 / nsfw-anime-tag-v2.0.json = WAI-SDXL 版 / nsfw-anime-nl-v1.0.json = Krea2-ANIME 版 / nsfw-anime-nl-v2.0.json = Nova-AM 现行版 / nsfw-anime-gif-v1.0.json = 动图版，WAI-SDXL 静帧 + Wan 图生视频 GIF）。
+本目录包含五个生图工作流版本（nsfw-anime-tag-v1.0.json = tag v1.0 旧版 / nsfw-anime-tag-v2.0.json = WAI-SDXL 版 / nsfw-anime-nl-v1.0.json = nl v1.0 版 / nsfw-anime-nl-v2.0.json = Nova-AM 现行版 / nsfw-anime-gif-v1.0.json = gif v1.0 动图版，WAI-SDXL 静帧 + Wan 图生视频 GIF）。
 
 ---
 
-# 生图工作流 v1.0（nsfw-anime-tag-v1.0.json）
+# 生图工作流 tag v1.0（nsfw-anime-tag-v1.0.json）
 
 > **旧版（Pony 时代）**。现行版本为 v2.2（Nova-AM），本章保留供回退参考。
 
@@ -45,11 +45,11 @@
 
 ---
 
-# 生图工作流 v2.0（nsfw-anime-tag-v2.0.json）
+# 生图工作流 tag v2.0（nsfw-anime-tag-v2.0.json）
 
-> **WAI-SDXL 版本**。旧版 1.0（Pony）保留供回退参考。
+> **WAI-SDXL 版本**。旧版 tag v1.0（Pony）保留供回退参考。
 
-适配模型：**WAI NSFW illustrious SDXL**（可选 NoobAI XL 与 Nova Anime XL）
+适配模型：**WAI NSFW illustrious SDXL**
 
 ## 节点结构
 
@@ -84,7 +84,7 @@
 
 ---
 
-# 生图工作流 v2.1（nsfw-anime-nl-v1.0.json）
+# 生图工作流 nl v1.0（nsfw-anime-nl-v1.0.json）
 
 > **Krea2-ANIME 版本**：自然语言提示词的生图工作流；不替代 v2.0（Danbooru 标签）。
 
@@ -132,7 +132,7 @@
 
 ---
 
-# 生图工作流 v2.2（nsfw-anime-nl-v2.0.json）
+# 生图工作流 nl v2.0（nsfw-anime-nl-v2.0.json）
 
 > **当前使用版本（Nova-AM）**。自然语言提示词的生图工作流，与 v2.1（Krea2）同为自然语言版本，按模型环境二选一。
 
@@ -176,7 +176,7 @@
 
 ---
 
-# 生图工作流 v3.0（nsfw-anime-gif-v1.0.json，动图版）
+# 生图工作流 gif v1.0（nsfw-anime-gif-v1.0.json，动图版）
 
 > **动图版**：在 v2.0（WAI-SDXL）静帧基础上接 Wan 图生视频，输出 12fps 无限循环 GIF。**流程时间明显更长**（静帧 + 视频采样两段），追求速度或只要静态图仍用 v2.0。
 

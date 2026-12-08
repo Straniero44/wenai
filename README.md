@@ -39,9 +39,9 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 本模板提供两份生图规则不同的 Skill 变体：
 
 - `SKILL.tag.md`：Danbooru 标签风格，适配 tag v1.0 / tag v2.0 / gif v1.0 工作流
-- `SKILL.nl.md`：自然语言描述风格，适配 nl v1.0 / nl v2.0 工作流
+- `SKILL.nl.md`：自然语言描述风格，适配 nl v2.0 工作流（nl v1.0 已废弃）
 
-当前 `SKILL.md` 与 `SKILL.tag.md` 一致；使用 nl v1.0（Krea2-ANIME）/ nl v2.0（Nova-AM）时，请将 `SKILL.md` 替换为 `SKILL.nl.md`。
+当前 `SKILL.md` 与 `SKILL.tag.md` 一致；使用 nl v2.0（Nova-AM）时，请将 `SKILL.md` 替换为 `SKILL.nl.md`。
 
 ### 4. 生图环境
 
@@ -49,10 +49,10 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 
 - **tag v1.0（`nsfw-anime-tag-v1.0.json`，旧版）**：Pony V6 XL 模型，质量前缀 `score_9, score_8_up, score_7_up`
 - **tag v2.0（`nsfw-anime-tag-v2.0.json`，当前使用）**：WAI NSFW illustrious SDXL 模型，质量前缀 `masterpiece, best quality, amazing quality, absurdres`
-- **nl v1.0（`nsfw-anime-nl-v1.0.json`）**：Krea2 Anime 模型（Qwen3-VL 文本编码 + Qwen-Image VAE），8 步 CFG 1 出图；提示词走英文自然语言整段描述，可选 LLM 自动扩写与 LoRA 开关
+- **nl v1.0（`nsfw-anime-nl-v1.0.json`，已废弃）**：Krea2 Anime 模型（Qwen3-VL 文本编码 + Qwen-Image VAE）；**已废弃，不再维护**，自然语言请改用 nl v2.0（Nova-AM）；节点结构仅保留供回退参考，详见 workflows/WORKFLOW.md
 - **nl v2.0（`nsfw-anime-nl-v2.0.json`）**：Nova Anime AM 模型（可选 WAI ANIMA），质量前缀 `Anime illustration, 2D anime style, clean crisp line art`
 - **gif v1.0（`nsfw-anime-gif-v1.0.json`，动图版）**：tag v2.0 静帧基础上接 Wan 图生视频，输出 12fps 无限循环 GIF；已内置 GIF 压缩控制体积，**流程时间明显更长**，追求速度仍用 tag v2.0，详见 workflows/WORKFLOW.md
-- tag v1.0、tag v2.0 与 gif v1.0 提示词均采用 Danbooru 标签风格；使用 nl v1.0 / nl v2.0 工作流时，需将 SKILL.md 替换为 SKILL.nl.md（自然语言版）
+- tag v1.0、tag v2.0 与 gif v1.0 提示词均采用 Danbooru 标签风格；使用 nl v2.0 工作流时，需将 SKILL.md 替换为 SKILL.nl.md（自然语言版）
 - 女主固定特征标签 / 固定特征自然语言描述需与你的 LoRA / 人设保持一致，保证出图形象统一
 - 工作流文件均位于 `workflows/` 目录：不带 `-raw` 后缀的为 **API 格式**（Agent 对接用），带 `-raw` 后缀的为 **UI 格式**（可在 ComfyUI 界面中直接导入显示），详见 `workflows/WORKFLOW.md`
 - 请将 `image_generate` 指向你的 ComfyUI 服务并加载对应工作流
@@ -63,7 +63,7 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 wenai/
 ├── SKILL.md              # 主流程：破限 → 场景 → 生图 → 落盘
 ├── SKILL.tag.md          # Danbooru 标签版（生图规则对应 tag v1.0 / tag v2.0 / gif v1.0）
-├── SKILL.nl.md           # 自然语言版（生图规则对应 nl v1.0 / nl v2.0）
+├── SKILL.nl.md           # 自然语言版（生图规则对应 nl v2.0）
 ├── HEARTBEAT.md          # 主动心动（心跳）：随机主动消息（可选，需 Agent 心跳功能）
 ├── CRON.md               # 主动心动（定时）：按节奏主动消息（可选，需 Agent 定时任务功能）
 ├── workflows/            # ComfyUI 生图工作流（详见 workflows/WORKFLOW.md）

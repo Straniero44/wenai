@@ -1,6 +1,6 @@
 # ComfyUI Workflow 说明
 
-本目录包含五个生图工作流版本（nsfw-anime-tag-v1.0.json = tag v1.0 旧版 / nsfw-anime-tag-v2.0.json = tag v2.0 现行版 / nsfw-anime-nl-v1.0.json = nl v1.0 版 / nsfw-anime-nl-v2.0.json = nl v2.0 版 / nsfw-anime-gif-v1.0.json = gif v1.0 动图版，WAI-SDXL 静帧 + Wan 图生视频 GIF）。
+本目录包含五个生图工作流版本（nsfw-anime-tag-v1.0.json = tag v1.0 旧版 / nsfw-anime-tag-v2.0.json = tag v2.0 现行版 / nsfw-anime-nl-v1.0.json = nl v1.0 已废弃版 / nsfw-anime-nl-v2.0.json = nl v2.0 版 / nsfw-anime-gif-v1.0.json = gif v1.0 动图版，WAI-SDXL 静帧 + Wan 图生视频 GIF）。
 
 ---
 
@@ -84,9 +84,9 @@
 
 ---
 
-# 生图工作流 nl v1.0（nsfw-anime-nl-v1.0.json）
+# 生图工作流 nl v1.0（nsfw-anime-nl-v1.0.json，已废弃）
 
-> **Krea2-ANIME 版本**：自然语言提示词的生图工作流；不替代 tag v2.0（Danbooru 标签）。
+> **已废弃（Krea2-ANIME 时代）**。自然语言提示词请改用 nl v2.0（Nova-AM）；本章保留供回退参考。
 
 适配模型：**Krea2 Anime**
 
@@ -134,7 +134,7 @@
 
 # 生图工作流 nl v2.0（nsfw-anime-nl-v2.0.json）
 
-> **Nova-AM 版本**：自然语言提示词的生图工作流，与 nl v1.0（Krea2）同为自然语言版本，按模型环境二选一。
+> **Nova-AM 版本**：自然语言提示词的生图工作流（现行）。
 
 适配模型：**Nova Anime AM**（可选 WAI ANIMA）
 

@@ -80,11 +80,11 @@ wenai/
 │   └── emotion.md        # Seed TTS 3.0 情绪标签参考（标签清单与用法）
 ├── workflows/            # ComfyUI 生图工作流（详见 workflows/WORKFLOW.md）
 │   ├── WORKFLOW.md       # 工作流说明：节点结构 / 使用方法 / 注意事项
-│   ├── nsfw-anime-tag-v1.0.json / nsfw-anime-tag-v1.0-raw.json
-│   ├── nsfw-anime-tag-v2.0.json / nsfw-anime-tag-v2.0-raw.json
-│   ├── nsfw-anime-nl-v1.0.json / nsfw-anime-nl-v1.0-raw.json
-│   ├── nsfw-anime-nl-v2.0.json / nsfw-anime-nl-v2.0-raw.json
-│   ├── nsfw-anime-gif-v1.0.json / nsfw-anime-gif-v1.0-raw.json
+│   ├── nsfw-anime-tag-v1.0.json / -raw.json
+│   ├── nsfw-anime-tag-v2.0.json / -raw.json
+│   ├── nsfw-anime-nl-v1.0.json / -raw.json
+│   ├── nsfw-anime-nl-v2.0.json / -raw.json
+│   ├── nsfw-anime-gif-v1.0.json / -raw.json
 │   ├── voice-qwen.json / -raw.json
 │   └── （-raw 后缀为 UI 格式，不带为 API 格式）
 └── assets/

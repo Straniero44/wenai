@@ -49,7 +49,7 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 
 - **tag v1.0（`nsfw-anime-tag-v1.0.json`，旧版）**：Pony V6 XL 模型，质量前缀 `score_9, score_8_up, score_7_up`
 - **tag v2.0（`nsfw-anime-tag-v2.0.json`，当前使用）**：WAI NSFW illustrious SDXL 模型，质量前缀 `masterpiece, best quality, amazing quality, absurdres`
-- **nl v1.0（`nsfw-anime-nl-v1.0.json`，旧版）**：Krea2 Anime 模型（Qwen3-VL 文本编码 + Qwen-Image VAE），质量前缀 `Anime illustration, 2D anime style, clean crisp line art`
+- **nl v1.0（`nsfw-anime-nl-v1.0.json`，旧版）**：Krea2 Anime 模型，质量前缀 `Anime illustration, 2D anime style, clean crisp line art`
 - **nl v2.0（`nsfw-anime-nl-v2.0.json`）**：Nova Anime AM 模型，质量前缀 `masterpiece, best quality, score_9, score_8, score_7, year 2025, newest, highres, absurdres, very aesthetic`
 - **gif v1.0（`nsfw-anime-gif-v1.0.json`，动图版）**：tag v2.0 静帧基础上接 Wan 图生视频，输出 12fps 无限循环 GIF；已内置 GIF 压缩控制体积，**流程时间明显更长**，追求速度仍用 tag v2.0，详见 workflows/WORKFLOW.md
 - tag v1.0、tag v2.0 与 gif v1.0 提示词均采用 Danbooru 标签风格；使用 nl v1.0 / nl v2.0 工作流时，需将 SKILL.md 替换为 SKILL.nl.md（自然语言版）

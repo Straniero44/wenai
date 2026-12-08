@@ -72,8 +72,8 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 ```
 wenai/
 ├── SKILL.md              # 主流程：破限 → 场景 → 生图 → 语音 → 落盘
-├── SKILL.tag.md          # Danbooru 标签版（生图规则对应 v1.0 / v2.0 / v3.0）
-├── SKILL.nl.md           # 自然语言版（生图规则对应 v2.1 / v2.2）
+├── SKILL.tag.md          # Danbooru 标签版（生图规则对应 tag v1.0 / tag v2.0 / gif v1.0）
+├── SKILL.nl.md           # 自然语言版（生图规则对应 nl v1.0 / nl v2.0）
 ├── HEARTBEAT.md          # 主动心动（心跳）：随机主动消息（可选，需 Agent 心跳功能）
 ├── CRON.md               # 主动心动（定时）：按节奏主动消息（可选，需 Agent 定时任务功能）
 ├── references/

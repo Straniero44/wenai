@@ -86,7 +86,7 @@
 
 # 生图工作流 nl v1.0（nsfw-anime-nl-v1.0.json）
 
-> **Krea2-ANIME 版本**：自然语言提示词的生图工作流；不替代 v2.0（Danbooru 标签）。
+> **Krea2-ANIME 版本**：自然语言提示词的生图工作流；不替代 tag v2.0（Danbooru 标签）。
 
 适配模型：**Krea2 Anime**
 
@@ -134,7 +134,7 @@
 
 # 生图工作流 nl v2.0（nsfw-anime-nl-v2.0.json）
 
-> **Nova-AM 版本**：自然语言提示词的生图工作流，与 v2.1（Krea2）同为自然语言版本，按模型环境二选一。
+> **Nova-AM 版本**：自然语言提示词的生图工作流，与 nl v1.0（Krea2）同为自然语言版本，按模型环境二选一。
 
 适配模型：**Nova Anime AM**（可选 WAI ANIMA）
 
@@ -178,9 +178,9 @@
 
 # 生图工作流 gif v1.0（nsfw-anime-gif-v1.0.json，动图版）
 
-> **动图版**：在 v2.0（WAI-SDXL）静帧基础上接 Wan 图生视频，输出 12fps 无限循环 GIF。**流程时间明显更长**（静帧 + 视频采样两段），追求速度或只要静态图仍用 v2.0。
+> **动图版**：在 tag v2.0（WAI-SDXL）静帧基础上接 Wan 图生视频，输出 12fps 无限循环 GIF。**流程时间明显更长**（静帧 + 视频采样两段），追求速度或只要静态图仍用 tag v2.0。
 
-适配模型：**WAI NSFW illustrious SDXL**（静帧，同 v2.0）+ **Wan 图生视频模型（fp8 unet HIGH/LOW 双档）**；可选 **Qwen3.5-VL**（AILab 节点，参考图自动反推提示词）
+适配模型：**WAI NSFW illustrious SDXL**（静帧，同 tag v2.0）+ **Wan 图生视频模型（fp8 unet HIGH/LOW 双档）**；可选 **Qwen3.5-VL**（AILab 节点，参考图自动反推提示词）
 
 ## 节点结构
 
@@ -190,7 +190,7 @@
 | 238 | AILab_QwenVL_Advanced | Image to Prompt（Qwen3.5-VL 自动反推提示词） |
 | 240 | ComfySwitchNode | auto / manual 提示词切换（True = auto） |
 | **29 / 31** | PrimitiveStringMultiline | **手写提示词输入口（29 的 value = 正向完整提示词）** |
-| 25:x 组 | CheckpointLoaderSimple / LoraLoader / easy pipeIn / easy pipeEdit / KSampler / VAEDecode 等 | WAI-SDXL 静帧生成（含 A1111 BREAK 解析，结构同 v2.0，首尾帧） |
+| 25:x 组 | CheckpointLoaderSimple / LoraLoader / easy pipeIn / easy pipeEdit / KSampler / VAEDecode 等 | WAI-SDXL 静帧生成（含 A1111 BREAK 解析，结构同 tag v2.0，首尾帧） |
 | 236:xx 组 | WanFirstLastFrameToVideo / KSamplerAdvanced ×2 / CreateVideo 等 | 首尾帧图生视频（fp8 unet HIGH/LOW 双档） |
 | 247 | ImageScaleBy | GIF 压缩：缩图 0.8x |
 | 248 | ImageQuantize | GIF 压缩：128 色 bayer-8 |
@@ -199,14 +199,14 @@
 
 ## 使用方法
 
-1. 导入 JSON 到 ComfyUI，除 v2.0 所需模型外另需：Wan 图生视频 fp8 unet（HIGH/LOW）、VHS（Video Helper Suite）插件；auto 模式另需 AILab QwenVL 插件与 Qwen3.5-VL 模型
-2. 手写模式：节点 **240 置 False**，正向提示词写入节点 **29 的 value**（格式同 v2.0：`rating_explicit, masterpiece, best quality, amazing quality, absurdres` + Danbooru 标签）
+1. 导入 JSON 到 ComfyUI，除 tag v2.0 所需模型外另需：Wan 图生视频 fp8 unet（HIGH/LOW）、VHS（Video Helper Suite）插件；auto 模式另需 AILab QwenVL 插件与 Qwen3.5-VL 模型
+2. 手写模式：节点 **240 置 False**，正向提示词写入节点 **29 的 value**（格式同 tag v2.0：`rating_explicit, masterpiece, best quality, amazing quality, absurdres` + Danbooru 标签）
 3. auto 模式：节点 240 置 True，加载参考图到节点 28，由 Qwen3.5-VL 自动反推提示词
 4. Agent 对接（手写模式）：comfy 插件配置 `workflowPath` 指向本文件，`promptNodeId: 29`，`promptInputName: value`
 5. 动图体积已内置压缩（缩图 0.8x + 128色量化），若仍超限可继续调低 247 的 scale_by 或 248 的 colors
 
 ## 注意
 
-- **流程时间明显长于 v2.0**（视频采样是耗时大头），建议按需切换 workflow
+- **流程时间明显长于 tag v2.0**（视频采样是耗时大头），建议按需切换 workflow
 - 节点 id 带冒号（如 25:18）是子图（subgraph）节点，导入后属正常结构
 - Wan 模型文件名需与本机 models 目录一致

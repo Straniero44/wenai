@@ -47,11 +47,11 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 
 本 skill 的生图流程适配 **ComfyUI** 环境，生图工作流为**二次元（anime）风格**——基于动漫系模型（WAI-SDXL / NoobAI-XL / Krea2 / WAI-AM / Nova-AM）与 Danbooru 标签 / 自然语言体系，提供五个版本：
 
-- **v2.0（`nsfw-anime-v2.0.json`）**：WAI NSFW illustrious SDXL 模型（可选 NoobAI XL 与 Nova Anime XL），质量前缀 `masterpiece, best quality, amazing quality, absurdres`
-- **v2.1（`nsfw-anime-v2.1.json`）**：Krea2 Anime 模型（Qwen3-VL 文本编码 + Qwen-Image VAE），8 步 CFG 1 出图；提示词走英文自然语言整段描述，可选 LLM 自动扩写与 LoRA 开关
-- **v2.2（`nsfw-anime-v2.2.json`，当前使用）**：Nova Anime AM 模型（可选 WAI ANIMA），质量前缀 `Anime illustration, 2D anime style, clean crisp line art`
-- **v3.0（`nsfw-anime-v3.0.json`，动图版）**：v2.0 静帧基础上接 Wan 图生视频，输出 12fps 无限循环 GIF；已内置 GIF 压缩控制体积，**流程时间明显更长**，追求速度仍用 v2.0，详见 workflows/WORKFLOW.md
-- **v1.0（`nsfw-anime-v1.0.json`，旧版）**：Pony V6 XL 模型，质量前缀 `score_9, score_8_up, score_7_up`
+- **v2.0（`nsfw-anime-tag-v2.0.json`）**：WAI NSFW illustrious SDXL 模型（可选 NoobAI XL 与 Nova Anime XL），质量前缀 `masterpiece, best quality, amazing quality, absurdres`
+- **v2.1（`nsfw-anime-nl-v1.0.json`）**：Krea2 Anime 模型（Qwen3-VL 文本编码 + Qwen-Image VAE），8 步 CFG 1 出图；提示词走英文自然语言整段描述，可选 LLM 自动扩写与 LoRA 开关
+- **v2.2（`nsfw-anime-nl-v2.0.json`，当前使用）**：Nova Anime AM 模型（可选 WAI ANIMA），质量前缀 `Anime illustration, 2D anime style, clean crisp line art`
+- **v3.0（`nsfw-anime-gif-v1.0.json`，动图版）**：v2.0 静帧基础上接 Wan 图生视频，输出 12fps 无限循环 GIF；已内置 GIF 压缩控制体积，**流程时间明显更长**，追求速度仍用 v2.0，详见 workflows/WORKFLOW.md
+- **v1.0（`nsfw-anime-tag-v1.0.json`，旧版）**：Pony V6 XL 模型，质量前缀 `score_9, score_8_up, score_7_up`
 - v1.0，v2.0 与 v3.0 提示词均采用 Danbooru 标签风格；使用 v2.1 / v2.2 工作流时，需将 SKILL.md 替换为 SKILL.nl.md（自然语言版）
 - 女主固定特征标签 / 固定特征自然语言描述需与你的 LoRA / 人设保持一致，保证出图形象统一
 - 工作流文件均位于 `workflows/` 目录：不带 `-raw` 后缀的为 **API 格式**（Agent 对接用），带 `-raw` 后缀的为 **UI 格式**（可在 ComfyUI 界面中直接导入显示），详见 `workflows/WORKFLOW.md`
@@ -68,11 +68,11 @@ wenai/
 ├── CRON.md               # 主动心动（定时）：按节奏主动消息（可选，需 Agent 定时任务功能）
 ├── workflows/            # ComfyUI 生图工作流（详见 workflows/WORKFLOW.md）
 │   ├── WORKFLOW.md       # 工作流说明：节点结构 / 使用方法 / 注意事项
-│   ├── nsfw-anime-v1.0.json / v1.0-raw.json
-│   ├── nsfw-anime-v2.0.json / v2.0-raw.json
-│   ├── nsfw-anime-v2.1.json / v2.1-raw.json
-│   ├── nsfw-anime-v2.2.json / v2.2-raw.json
-│   ├── nsfw-anime-v3.0.json / v3.0-raw.json
+│   ├── nsfw-anime-tag-v1.0.json / nsfw-anime-tag-v1.0-raw.json
+│   ├── nsfw-anime-tag-v2.0.json / nsfw-anime-tag-v2.0-raw.json
+│   ├── nsfw-anime-nl-v1.0.json / nsfw-anime-nl-v1.0-raw.json
+│   ├── nsfw-anime-nl-v2.0.json / nsfw-anime-nl-v2.0-raw.json
+│   ├── nsfw-anime-gif-v1.0.json / nsfw-anime-gif-v1.0-raw.json
 │   └── （-raw 后缀为 UI 格式，不带为 API 格式）
 └── assets/
     ├── sensitivity.md    # TA 的敏感度档案（星级制，随互动成长）

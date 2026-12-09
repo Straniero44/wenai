@@ -8,7 +8,7 @@
 
 > **当前使用版本（二次元 3D 标签版）**。
 
-适配模型：**Nova Anime3D XL**（Nova3DCGILV9.safetensors）
+适配模型：**Nova Anime3D XL**
 
 ## 节点结构
 

@@ -142,7 +142,7 @@
 
 | 节点 | 类型 | 作用 |
 |---|---|---|
-| 1 | UNETLoader | 加载 Nova Anime AM 主模型（NovaAnimeAMV8029B） |
+| 1 | UNETLoader | 加载 Nova Anime AM 主模型 |
 | 2 | CLIPLoader | 加载 Anima 文本编码器 Qwen3-0.6B（type stable_diffusion） |
 | 3 | VAELoader | 加载 Anima 专用 16 通道 VAE（qwen_image_vae） |
 | 4 / 5 / 6 / 7 | LoraLoader / PrimitiveBoolean / ComfySwitchNode ×2 | 可选 Anima LoRA 及模型/CLIP 开关（默认关闭） |

@@ -1,0 +1,1065 @@
+{
+  "id": "97ffec02-640e-42d2-b2b4-c81eda375813",
+  "revision": 0,
+  "last_node_id": 174,
+  "last_link_id": 435,
+  "nodes": [
+    {
+      "id": 21,
+      "type": "ImageBatchFilter",
+      "pos": [
+        389.32583407361307,
+        -628.779873966751
+      ],
+      "size": [
+        312.0234375,
+        102
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageBatchFilter"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 25
+        },
+        {
+          "name": "replacement_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "removed_indices",
+          "type": "STRING",
+          "links": [
+            26
+          ]
+        }
+      ],
+      "widgets_values": [
+        "0, 0, 0",
+        0
+      ],
+      "widgets_values_named": {
+        "empty_color": "0, 0, 0",
+        "empty_threshold": 0
+      }
+    },
+    {
+      "id": 6,
+      "type": "VAEDecode",
+      "pos": [
+        1421.8274111675132,
+        301.8458839490439
+      ],
+      "size": [
+        210,
+        50
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 32
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            422
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "type": "PrimitiveString",
+      "pos": [
+        -499.9124265926065,
+        -101.42142100191836
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveString"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            22
+          ]
+        }
+      ],
+      "widgets_values": [
+        "@asanagi, 3D, rendered"
+      ],
+      "widgets_values_named": {
+        "value": "@asanagi, 3D, rendered"
+      }
+    },
+    {
+      "id": 5,
+      "type": "KSampler",
+      "pos": [
+        1026.1375454707681,
+        302.7688047992618
+      ],
+      "size": [
+        320,
+        262
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 432
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 431
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 5
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 31
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            32
+          ]
+        }
+      ],
+      "widgets_values": [
+        469022836363855,
+        "randomize",
+        25,
+        4,
+        "euler_ancestral",
+        "normal",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 469022836363855,
+        "control_after_generate": "randomize",
+        "steps": 25,
+        "cfg": 4,
+        "sampler_name": "euler_ancestral",
+        "scheduler": "normal",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 20,
+      "type": "VAEEncode",
+      "pos": [
+        391.93304526888556,
+        -277.95837667494334
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 24
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 35
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            28
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        -515.9463668946777,
+        405.43850835533334
+      ],
+      "size": [
+        320,
+        100
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            432,
+            433
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 1,
+          "links": [
+            434,
+            435
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 2,
+          "links": [
+            8,
+            35,
+            427
+          ]
+        }
+      ],
+      "widgets_values": [
+        "Nova3DCGILV9.safetensors"
+      ],
+      "widgets_values_named": {
+        "ckpt_name": "Nova3DCGILV9.safetensors"
+      }
+    },
+    {
+      "id": 23,
+      "type": "easy ifElse",
+      "pos": [
+        1130.6202666533948,
+        -281.34556970782177
+      ],
+      "size": [
+        270,
+        78
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "easy ifElse"
+      },
+      "inputs": [
+        {
+          "name": "boolean",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "boolean"
+          },
+          "link": 36
+        },
+        {
+          "name": "on_true",
+          "type": "*",
+          "link": 28
+        },
+        {
+          "name": "on_false",
+          "type": "*",
+          "link": 33
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": [
+            31,
+            426
+          ]
+        }
+      ],
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "boolean": true
+      }
+    },
+    {
+      "id": 22,
+      "type": "easy mathString",
+      "pos": [
+        788.2114346437764,
+        -630.2150377877005
+      ],
+      "size": [
+        270,
+        130
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "easy mathString"
+      },
+      "inputs": [
+        {
+          "name": "a",
+          "type": "STRING",
+          "widget": {
+            "name": "a"
+          },
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            36
+          ]
+        }
+      ],
+      "widgets_values": [
+        "",
+        "",
+        "a == b",
+        true
+      ],
+      "widgets_values_named": {
+        "a": "",
+        "b": "",
+        "operation": "a == b",
+        "case_sensitive": true
+      }
+    },
+    {
+      "id": 3,
+      "type": "CLIPTextEncode",
+      "pos": [
+        433.3502538071066,
+        634.8222668642926
+      ],
+      "size": [
+        430,
+        180
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 434
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            5,
+            424,
+            425
+          ]
+        }
+      ],
+      "widgets_values": [
+        "modern, recent, old, oldest, cartoon, graphic, text, painting, crayon, graphite, abstract, glitch, deformed, mutated, ugly, disfigured, long body, lowres, bad anatomy, bad hands, missing fingers, extra digits, fewer digits, cropped, very displeasing, (worst quality, bad quality:1.2), sketch, jpeg artifacts, signature, watermark, username, simple background, conjoined, bad ai-generated, futanari, futa, dickgirl, shemale, hermaphrodite, intersex, girl with penis, female with penis"
+      ],
+      "widgets_values_named": {
+        "text": "modern, recent, old, oldest, cartoon, graphic, text, painting, crayon, graphite, abstract, glitch, deformed, mutated, ugly, disfigured, long body, lowres, bad anatomy, bad hands, missing fingers, extra digits, fewer digits, cropped, very displeasing, (worst quality, bad quality:1.2), sketch, jpeg artifacts, signature, watermark, username, simple background, conjoined, bad ai-generated, futanari, futa, dickgirl, shemale, hermaphrodite, intersex, girl with penis, female with penis"
+      }
+    },
+    {
+      "id": 17,
+      "type": "StringConcatenate",
+      "pos": [
+        -114.39644838118258,
+        -122.25583765034025
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "inputs": [
+        {
+          "name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            430
+          ]
+        }
+      ],
+      "widgets_values": [
+        "",
+        "masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered, 1girl, black hair, short hair, petite, small breasts, purple eyes, heart pupils, pregnant, pregnant belly, ahegao， 1boy, black hair, short hair, black eyes, muscular, correct anatomy, four limbs visible, collar, reverse cowgirl position, girl on top, sitting on lap, facing viewer, vaginal, sex, cum, cum in pussy, cum drip, hand on stomach, peeing, yellow urine",
+        ""
+      ],
+      "widgets_values_named": {
+        "string_a": "",
+        "string_b": "masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered, 1girl, black hair, short hair, petite, small breasts, purple eyes, heart pupils, pregnant, pregnant belly, ahegao， 1boy, black hair, short hair, black eyes, muscular, correct anatomy, four limbs visible, collar, reverse cowgirl position, girl on top, sitting on lap, facing viewer, vaginal, sex, cum, cum in pussy, cum drip, hand on stomach, peeing, yellow urine",
+        "delimiter": ""
+      }
+    },
+    {
+      "id": 19,
+      "type": "LoadImage",
+      "pos": [
+        -29.67749844028434,
+        -629.7304799075581
+      ],
+      "size": [
+        270,
+        314
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            24,
+            25
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "Hbybs.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "Hbybs.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 4,
+      "type": "EmptyLatentImage",
+      "pos": [
+        443.40101522842633,
+        937.2081218274113
+      ],
+      "size": [
+        320,
+        110
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            33
+          ]
+        }
+      ],
+      "widgets_values": [
+        1280,
+        1024,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 1280,
+        "height": 1024,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 7,
+      "type": "SaveImage",
+      "pos": [
+        1781.2278627124451,
+        299.9999999999999
+      ],
+      "size": [
+        420,
+        420
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 422
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "nsfw-anime/nsfw-img"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "nsfw-anime/nsfw-img"
+      }
+    },
+    {
+      "id": 173,
+      "type": "easy pipeIn",
+      "pos": [
+        220,
+        220
+      ],
+      "size": [
+        210,
+        210
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "easy pipeIn"
+      },
+      "inputs": [
+        {
+          "name": "pipe",
+          "shape": 7,
+          "type": "PIPE_LINE",
+          "link": null
+        },
+        {
+          "name": "model",
+          "shape": 7,
+          "type": "MODEL",
+          "link": 433
+        },
+        {
+          "name": "pos",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": 424
+        },
+        {
+          "name": "neg",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": 425
+        },
+        {
+          "name": "latent",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 426
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 427
+        },
+        {
+          "name": "clip",
+          "shape": 7,
+          "type": "CLIP",
+          "link": 435
+        },
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "xyPlot",
+          "shape": 7,
+          "type": "XYPLOT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pipe",
+          "type": "PIPE_LINE",
+          "slot_index": 0,
+          "links": [
+            429
+          ]
+        }
+      ]
+    },
+    {
+      "id": 174,
+      "type": "easy pipeEdit",
+      "pos": [
+        500,
+        -40
+      ],
+      "size": [
+        380,
+        560
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "easy pipeEdit"
+      },
+      "inputs": [
+        {
+          "name": "optional_positive",
+          "type": "STRING",
+          "widget": {
+            "name": "optional_positive"
+          },
+          "link": 430
+        },
+        {
+          "name": "pipe",
+          "shape": 7,
+          "type": "PIPE_LINE",
+          "link": 429
+        },
+        {
+          "name": "model",
+          "shape": 7,
+          "type": "MODEL",
+          "link": null
+        },
+        {
+          "name": "pos",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "name": "neg",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "name": "latent",
+          "shape": 7,
+          "type": "LATENT",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "name": "clip",
+          "shape": 7,
+          "type": "CLIP",
+          "link": null
+        },
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pipe",
+          "type": "PIPE_LINE",
+          "slot_index": 0,
+          "links": null
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "slot_index": 1,
+          "links": null
+        },
+        {
+          "name": "pos",
+          "type": "CONDITIONING",
+          "slot_index": 2,
+          "links": [
+            431
+          ]
+        },
+        {
+          "name": "neg",
+          "type": "CONDITIONING",
+          "slot_index": 3,
+          "links": null
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "slot_index": 4,
+          "links": null
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "slot_index": 5,
+          "links": null
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "slot_index": 6,
+          "links": null
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "slot_index": 7,
+          "links": null
+        }
+      ],
+      "title": "Positive Encode (A1111 BREAK)",
+      "widgets_values": [
+        0,
+        "",
+        "none",
+        "A1111",
+        "",
+        "none",
+        "A1111",
+        false,
+        "replace",
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "widgets_values_named": {
+        "clip_skip": 0,
+        "optional_positive": "",
+        "positive_token_normalization": "none",
+        "positive_weight_interpretation": "A1111",
+        "optional_negative": "",
+        "negative_token_normalization": "none",
+        "negative_weight_interpretation": "A1111",
+        "a1111_prompt_style": false,
+        "conditioning_mode": "replace",
+        "average_strength": 1,
+        "old_cond_start": 0,
+        "old_cond_end": 1,
+        "new_cond_start": 0,
+        "new_cond_end": 1
+      }
+    }
+  ],
+  "links": [
+    [
+      8,
+      1,
+      2,
+      6,
+      1,
+      "VAE"
+    ],
+    [
+      22,
+      18,
+      0,
+      17,
+      0,
+      "STRING"
+    ],
+    [
+      24,
+      19,
+      0,
+      20,
+      0,
+      "IMAGE"
+    ],
+    [
+      25,
+      19,
+      0,
+      21,
+      0,
+      "IMAGE"
+    ],
+    [
+      26,
+      21,
+      1,
+      22,
+      0,
+      "STRING"
+    ],
+    [
+      32,
+      5,
+      0,
+      6,
+      0,
+      "LATENT"
+    ],
+    [
+      35,
+      1,
+      2,
+      20,
+      1,
+      "VAE"
+    ],
+    [
+      422,
+      6,
+      0,
+      7,
+      0,
+      "IMAGE"
+    ],
+    [
+      424,
+      3,
+      0,
+      173,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      425,
+      3,
+      0,
+      173,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      426,
+      23,
+      0,
+      173,
+      4,
+      "*"
+    ],
+    [
+      427,
+      1,
+      2,
+      173,
+      5,
+      "VAE"
+    ],
+    [
+      431,
+      174,
+      2,
+      5,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      5,
+      3,
+      0,
+      5,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      31,
+      23,
+      0,
+      5,
+      3,
+      "LATENT"
+    ],
+    [
+      28,
+      20,
+      0,
+      23,
+      1,
+      "LATENT"
+    ],
+    [
+      33,
+      4,
+      0,
+      23,
+      2,
+      "LATENT"
+    ],
+    [
+      36,
+      22,
+      0,
+      23,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      429,
+      173,
+      0,
+      174,
+      1,
+      "PIPE_LINE"
+    ],
+    [
+      430,
+      17,
+      0,
+      174,
+      0,
+      "STRING"
+    ],
+    [
+      432,
+      1,
+      0,
+      5,
+      0,
+      "MODEL"
+    ],
+    [
+      433,
+      1,
+      0,
+      173,
+      1,
+      "MODEL"
+    ],
+    [
+      434,
+      1,
+      1,
+      3,
+      0,
+      "CLIP"
+    ],
+    [
+      435,
+      1,
+      1,
+      173,
+      6,
+      "CLIP"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1.0575682333333385,
+      "offset": [
+        71.9703028854126,
+        108.62211459358576
+      ]
+    },
+    "frontendVersion": "1.61.16",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}

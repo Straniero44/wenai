@@ -1,7 +1,7 @@
 {
   "1": {
     "inputs": {
-      "ckpt_name": "WAI-Nsfw-Illustrious-17.safetensors"
+      "ckpt_name": "Nova3DCGILV9.safetensors"
     },
     "class_type": "CheckpointLoaderSimple",
     "_meta": {
@@ -10,9 +10,9 @@
   },
   "3": {
     "inputs": {
-      "text": "3d, realistic, photorealistic, photo, photograph, cgi, unreal engine, octane render, 3d render, hyperrealistic, realism, real skin, detailed skin texture, pores, skin imperfections, real face, monochrome, grayscale, black and white, bad anatomy, bad hands, missing fingers, extra digits, extra limbs, bad proportions, deformed, disfigured, malformed, mutated, mutation, extra arms, extra legs, fused fingers, too many fingers, cloned face, long neck, mutilated, robotic, cyborg, mechanical parts, text, watermark, signature, logo, cropped, out of frame, low quality, worst quality, jpeg artifacts, blurry, error, duplicate, morbid, ugly, blurry eyes, asymmetrical eyes, poorly drawn face, poorly drawn hands, fusion, oversaturated, futanari, futa, dickgirl, shemale, hermaphrodite, intersex, girl with penis, female with penis",
+      "text": "modern, recent, old, oldest, cartoon, graphic, text, painting, crayon, graphite, abstract, glitch, deformed, mutated, ugly, disfigured, long body, lowres, bad anatomy, bad hands, missing fingers, extra digits, fewer digits, cropped, very displeasing, (worst quality, bad quality:1.2), sketch, jpeg artifacts, signature, watermark, username, simple background, conjoined, bad ai-generated, futanari, futa, dickgirl, shemale, hermaphrodite, intersex, girl with penis, female with penis",
       "clip": [
-        "13",
+        "1",
         1
       ]
     },
@@ -34,14 +34,14 @@
   },
   "5": {
     "inputs": {
-      "seed": 42,
-      "steps": 28,
-      "cfg": 5.5,
+      "seed": 469022836363855,
+      "steps": 25,
+      "cfg": 4,
       "sampler_name": "euler_ancestral",
       "scheduler": "normal",
       "denoise": 1,
       "model": [
-        "13",
+        "1",
         0
       ],
       "positive": [
@@ -91,33 +91,14 @@
       "title": "保存图像"
     }
   },
-  "13": {
-    "inputs": {
-      "lora_name": "asanagi.safetensors",
-      "strength_model": 0.5,
-      "strength_clip": 0.5,
-      "model": [
-        "1",
-        0
-      ],
-      "clip": [
-        "1",
-        1
-      ]
-    },
-    "class_type": "LoraLoader",
-    "_meta": {
-      "title": "加载LoRA"
-    }
-  },
   "17": {
     "inputs": {
       "string_a": [
         "18",
         0
       ],
-      "string_b": "rating_explicit, masterpiece, best quality, amazing quality, absurdres, 1girl, black hair, short hair, petite, small breasts, purple eyes, heart pupils, pregnant, pregnant belly, 1boy, black hair, short hair, black eyes, muscular, correct anatomy, four limbs visible, collar, reverse cowgirl position, girl on top, sitting on lap, facing viewer, vaginal, sex, cum, cum in pussy, cum drip, hand on stomach, peeing, yellow urine",
-      "delimiter": ", "
+      "string_b": "masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered, 1girl, black hair, short hair, petite, small breasts, purple eyes, heart pupils, pregnant, pregnant belly, ahegao， 1boy, black hair, short hair, black eyes, muscular, correct anatomy, four limbs visible, collar, reverse cowgirl position, girl on top, sitting on lap, facing viewer, vaginal, sex, cum, cum in pussy, cum drip, hand on stomach, peeing, yellow urine",
+      "delimiter": ""
     },
     "class_type": "StringConcatenate",
     "_meta": {
@@ -126,7 +107,7 @@
   },
   "18": {
     "inputs": {
-      "value": "asanagi style"
+      "value": "@asanagi, 3D, rendered"
     },
     "class_type": "PrimitiveString",
     "_meta": {
@@ -210,7 +191,7 @@
   "173": {
     "inputs": {
       "model": [
-        "13",
+        "1",
         0
       ],
       "pos": [
@@ -230,13 +211,13 @@
         2
       ],
       "clip": [
-        "13",
+        "1",
         1
       ]
     },
     "class_type": "easy pipeIn",
     "_meta": {
-      "title": "Pipe In"
+      "title": "节点束输入"
     }
   },
   "174": {
@@ -253,11 +234,11 @@
       "negative_weight_interpretation": "A1111",
       "a1111_prompt_style": false,
       "conditioning_mode": "replace",
-      "average_strength": 1.0,
-      "old_cond_start": 0.0,
-      "old_cond_end": 1.0,
-      "new_cond_start": 0.0,
-      "new_cond_end": 1.0,
+      "average_strength": 1,
+      "old_cond_start": 0,
+      "old_cond_end": 1,
+      "new_cond_start": 0,
+      "new_cond_end": 1,
       "pipe": [
         "173",
         0

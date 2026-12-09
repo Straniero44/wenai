@@ -1,7 +1,7 @@
 {
   "id": "9fd13d6d-c7df-439d-b6b5-491f4d24ce65",
   "revision": 0,
-  "last_node_id": 24,
+  "last_node_id": 25,
   "last_link_id": 32,
   "nodes": [
     {
@@ -18,6 +18,16 @@
       "flags": {},
       "order": 0,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "UNETLoader",
+        "models": [
+          {
+            "name": "NovaAnimeAMV70.safetensors",
+            "url": "https://civitai.com/models/2604424/nova-anime-am",
+            "directory": "diffusion_models"
+          }
+        ]
+      },
       "inputs": [],
       "outputs": [
         {
@@ -30,22 +40,12 @@
         }
       ],
       "title": "Nova Anime AM 主模型 (UNET)",
-      "properties": {
-        "Node name for S&R": "UNETLoader",
-        "models": [
-          {
-            "name": "NovaAnimeAMV70.safetensors",
-            "url": "https://civitai.com/models/2604424/nova-anime-am",
-            "directory": "diffusion_models"
-          }
-        ]
-      },
       "widgets_values": [
-        "NovaAnimeAMV70.safetensors",
+        "NovaAnimeAMV8029B.safetensors",
         "default"
       ],
       "widgets_values_named": {
-        "unet_name": "NovaAnimeAMV70.safetensors",
+        "unet_name": "NovaAnimeAMV8029B.safetensors",
         "weight_dtype": "default"
       }
     },
@@ -63,6 +63,16 @@
       "flags": {},
       "order": 1,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "models": [
+          {
+            "name": "qwen_3_06b_base.safetensors",
+            "url": "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/text_encoders/qwen_3_06b_base.safetensors",
+            "directory": "text_encoders"
+          }
+        ]
+      },
       "inputs": [],
       "outputs": [
         {
@@ -75,16 +85,6 @@
         }
       ],
       "title": "Anima 文本编码器 (Qwen3-0.6B)",
-      "properties": {
-        "Node name for S&R": "CLIPLoader",
-        "models": [
-          {
-            "name": "qwen_3_06b_base.safetensors",
-            "url": "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/text_encoders/qwen_3_06b_base.safetensors",
-            "directory": "text_encoders"
-          }
-        ]
-      },
       "widgets_values": [
         "qwen_3_06b_base.safetensors",
         "stable_diffusion",
@@ -110,6 +110,16 @@
       "flags": {},
       "order": 2,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "name": "qwen_image_vae.safetensors",
+            "url": "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/vae/qwen_image_vae.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
       "inputs": [],
       "outputs": [
         {
@@ -122,16 +132,6 @@
         }
       ],
       "title": "Anima 专用 16通道 VAE",
-      "properties": {
-        "Node name for S&R": "VAELoader",
-        "models": [
-          {
-            "name": "qwen_image_vae.safetensors",
-            "url": "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/vae/qwen_image_vae.safetensors",
-            "directory": "vae"
-          }
-        ]
-      },
       "widgets_values": [
         "qwen_image_vae.safetensors"
       ],
@@ -153,6 +153,9 @@
       "flags": {},
       "order": 10,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoraLoader"
+      },
       "inputs": [
         {
           "name": "model",
@@ -182,9 +185,6 @@
         }
       ],
       "title": "可选 Anima LoRA (仅限 Anima 生态)",
-      "properties": {
-        "Node name for S&R": "LoraLoader"
-      },
       "widgets_values": [
         "Asanagi_Anima V2.safetensors",
         1,
@@ -210,6 +210,9 @@
       "flags": {},
       "order": 3,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean"
+      },
       "inputs": [],
       "outputs": [
         {
@@ -222,9 +225,6 @@
         }
       ],
       "title": "启用 LoRA 开关 (Enable LoRA)",
-      "properties": {
-        "Node name for S&R": "PrimitiveBoolean"
-      },
       "widgets_values": [
         false
       ],
@@ -244,9 +244,20 @@
         110
       ],
       "flags": {},
-      "order": 15,
+      "order": 14,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
       "inputs": [
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 5
+        },
         {
           "name": "on_false",
           "shape": 7,
@@ -258,14 +269,6 @@
           "shape": 7,
           "type": "MODEL",
           "link": 4
-        },
-        {
-          "name": "switch",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "switch"
-          },
-          "link": 5
         }
       ],
       "outputs": [
@@ -279,9 +282,6 @@
         }
       ],
       "title": "Model 开关 (Off=原模型 / On=LoRA)",
-      "properties": {
-        "Node name for S&R": "ComfySwitchNode"
-      },
       "widgets_values": [
         false
       ],
@@ -301,9 +301,20 @@
         110
       ],
       "flags": {},
-      "order": 16,
+      "order": 15,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
       "inputs": [
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 8
+        },
         {
           "name": "on_false",
           "shape": 7,
@@ -315,14 +326,6 @@
           "shape": 7,
           "type": "CLIP",
           "link": 7
-        },
-        {
-          "name": "switch",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "switch"
-          },
-          "link": 8
         }
       ],
       "outputs": [
@@ -337,9 +340,6 @@
         }
       ],
       "title": "CLIP 开关 (Off=原CLIP / On=LoRA)",
-      "properties": {
-        "Node name for S&R": "ComfySwitchNode"
-      },
       "widgets_values": [
         false
       ],
@@ -361,6 +361,9 @@
       "flags": {},
       "order": 4,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
       "inputs": [],
       "outputs": [
         {
@@ -372,14 +375,11 @@
         }
       ],
       "title": "正面提示词 (Positive Prompt)",
-      "properties": {
-        "Node name for S&R": "PrimitiveStringMultiline"
-      },
       "widgets_values": [
-        "Explicit, highly detailed 2D anime illustration, clean crisp line art. Seen from a side-angle medium-wide shot on a messy bed in a dimly lit bedroom, with both full bodies clearly in frame from head to toe. Two nude young women are in a head-to-toe 69 position, facing opposite directions. Lying on her back with her head on the left, a petite young woman with medium-length blonde hair, brown eyes, and medium breasts spreads her thighs wide while looking up and licking the vulva positioned above her face. Positioned on top facing the opposite way with her head on the right, a tall young woman with long straight black hair, black eyes, and large breasts lowers her face between the blonde woman's thighs to lick her wet vulva. Sweat glistens on their flushed skin, with visible saliva strands and soft warm bedroom lighting."
+        "masterpiece, best quality, score_9, score_8, score_7, year 2025, newest, highres, absurdres, very aesthetic, explicit anime illustration seen from a front low angle in a brightly lit tiled bathroom. A muscular adult man stands behind a naked adult woman with long black hair and violet eyes, lifting her off the floor with her back pressed against his chest and her body facing the viewer. He hooks both arms under her bent knees, spreading her thighs wide into an open M-legged position while thrusting upward in deep anal penetration. Clearly visible between her lifted spread legs, his shaft penetrates her stretched anus as brown feces leak out around the insertion point, while at the same time a glistening stream of yellow urine sprays downward from her vulva. Her head tilts back against his shoulder in an intense ahegao expression, eyes rolled upward with heart pupils, heavy tears streaming down her flushed cheeks, mouth wide open with tongue sticking out and thick saliva drooling across her chin and chest, sweat glistening over her skin, crisp overhead bathroom lighting, full body and face in sharp focus."
       ],
       "widgets_values_named": {
-        "value": "Explicit, highly detailed 2D anime illustration, clean crisp line art. Seen from a side-angle medium-wide shot on a messy bed in a dimly lit bedroom, with both full bodies clearly in frame from head to toe. Two nude young women are in a head-to-toe 69 position, facing opposite directions. Lying on her back with her head on the left, a petite young woman with medium-length blonde hair, brown eyes, and medium breasts spreads her thighs wide while looking up and licking the vulva positioned above her face. Positioned on top facing the opposite way with her head on the right, a tall young woman with long straight black hair, black eyes, and large breasts lowers her face between the blonde woman's thighs to lick her wet vulva. Sweat glistens on their flushed skin, with visible saliva strands and soft warm bedroom lighting."
+        "value": "masterpiece, best quality, score_9, score_8, score_7, year 2025, newest, highres, absurdres, very aesthetic, explicit anime illustration seen from a front low angle in a brightly lit tiled bathroom. A muscular adult man stands behind a naked adult woman with long black hair and violet eyes, lifting her off the floor with her back pressed against his chest and her body facing the viewer. He hooks both arms under her bent knees, spreading her thighs wide into an open M-legged position while thrusting upward in deep anal penetration. Clearly visible between her lifted spread legs, his shaft penetrates her stretched anus as brown feces leak out around the insertion point, while at the same time a glistening stream of yellow urine sprays downward from her vulva. Her head tilts back against his shoulder in an intense ahegao expression, eyes rolled upward with heart pupils, heavy tears streaming down her flushed cheeks, mouth wide open with tongue sticking out and thick saliva drooling across her chin and chest, sweat glistening over her skin, crisp overhead bathroom lighting, full body and face in sharp focus."
       }
     },
     {
@@ -396,6 +396,9 @@
       "flags": {},
       "order": 5,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
       "inputs": [],
       "outputs": [
         {
@@ -407,60 +410,11 @@
         }
       ],
       "title": "负面提示词 (Negative Prompt)",
-      "properties": {
-        "Node name for S&R": "PrimitiveStringMultiline"
-      },
       "widgets_values": [
         "worst quality, low quality, early, old, score_1, score_2, score_3, cartoon, graphic, painting, crayon, graphite, abstract, glitch, deformed, mutated, ugly, disfigured, long body, bad anatomy, bad hands, missing fingers, extra fingers, extra digits, fewer digits, cropped, very displeasing, artist name, blurry, jpeg artifacts, lowres, censor"
       ],
       "widgets_values_named": {
-        "value": "Low quality, blurry, outdated illustration with jpeg artifacts, cropped framing, watermarks, signatures, text, and logos. Realistic photograph, 3D rendering, western cartoon, rough sketch, crayon, or traditional painting style. Bad anatomy, deformed or mutated bodies, elongated torsos, poorly drawn hands with extra or missing fingers, extra legs, and fused limbs. Censorship, mosaic blur, and black censor bars. Futanari, intersex anatomy, hermaphrodites, and female characters with penises or testicles."
-      }
-    },
-    {
-      "id": 10,
-      "type": "ResolutionSelector",
-      "pos": [
-        600,
-        885
-      ],
-      "size": [
-        340,
-        180
-      ],
-      "flags": {},
-      "order": 6,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "width",
-          "type": "INT",
-          "links": [
-            9
-          ]
-        },
-        {
-          "name": "height",
-          "type": "INT",
-          "links": [
-            10
-          ]
-        }
-      ],
-      "title": "分辨率选择 (推荐 1.0 MP / 16倍数)",
-      "properties": {
-        "Node name for S&R": "ResolutionSelector"
-      },
-      "widgets_values": [
-        "4:3 (Standard)",
-        1,
-        16
-      ],
-      "widgets_values_named": {
-        "aspect_ratio": "4:3 (Standard)",
-        "megapixels": 1,
-        "multiple": 16
+        "value": "worst quality, low quality, early, old, score_1, score_2, score_3, cartoon, graphic, painting, crayon, graphite, abstract, glitch, deformed, mutated, ugly, disfigured, long body, bad anatomy, bad hands, missing fingers, extra fingers, extra digits, fewer digits, cropped, very displeasing, artist name, blurry, jpeg artifacts, lowres, censor"
       }
     },
     {
@@ -475,26 +429,12 @@
         125
       ],
       "flags": {},
-      "order": 11,
+      "order": 6,
       "mode": 0,
-      "inputs": [
-        {
-          "name": "width",
-          "type": "INT",
-          "widget": {
-            "name": "width"
-          },
-          "link": 9
-        },
-        {
-          "name": "height",
-          "type": "INT",
-          "widget": {
-            "name": "height"
-          },
-          "link": 10
-        }
-      ],
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "inputs": [],
       "outputs": [
         {
           "name": "LATENT",
@@ -506,17 +446,14 @@
         }
       ],
       "title": "空 Latent 图像 (Empty Latent)",
-      "properties": {
-        "Node name for S&R": "EmptyLatentImage"
-      },
       "widgets_values": [
-        880,
-        1168,
+        1280,
+        1024,
         1
       ],
       "widgets_values_named": {
-        "width": 880,
-        "height": 1168,
+        "width": 1280,
+        "height": 1024,
         "batch_size": 1
       }
     },
@@ -532,14 +469,12 @@
         160
       ],
       "flags": {},
-      "order": 18,
+      "order": 17,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
       "inputs": [
-        {
-          "name": "clip",
-          "type": "CLIP",
-          "link": 11
-        },
         {
           "name": "text",
           "type": "STRING",
@@ -547,6 +482,11 @@
             "name": "text"
           },
           "link": 24
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 11
         }
       ],
       "outputs": [
@@ -560,9 +500,6 @@
         }
       ],
       "title": "CLIP 编码 - 正面 (Positive)",
-      "properties": {
-        "Node name for S&R": "CLIPTextEncode"
-      },
       "widgets_values": [
         ""
       ],
@@ -582,14 +519,12 @@
         160
       ],
       "flags": {},
-      "order": 19,
+      "order": 18,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
       "inputs": [
-        {
-          "name": "clip",
-          "type": "CLIP",
-          "link": 13
-        },
         {
           "name": "text",
           "type": "STRING",
@@ -597,6 +532,11 @@
             "name": "text"
           },
           "link": 14
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 13
         }
       ],
       "outputs": [
@@ -610,9 +550,6 @@
         }
       ],
       "title": "CLIP 编码 - 负面 (Negative)",
-      "properties": {
-        "Node name for S&R": "CLIPTextEncode"
-      },
       "widgets_values": [
         ""
       ],
@@ -632,8 +569,11 @@
         270
       ],
       "flags": {},
-      "order": 21,
+      "order": 20,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
       "inputs": [
         {
           "name": "model",
@@ -667,12 +607,9 @@
         }
       ],
       "title": "KSampler (Nova Anime AM: CFG 4-6)",
-      "properties": {
-        "Node name for S&R": "KSampler"
-      },
       "widgets_values": [
         874577453613813,
-        "fixed",
+        "randomize",
         28,
         4.5,
         "euler_ancestral",
@@ -680,10 +617,10 @@
         1
       ],
       "widgets_values_named": {
-        "seed": 151023363430301,
+        "seed": 874577453613813,
         "control_after_generate": "randomize",
         "steps": 28,
-        "cfg": 5.5,
+        "cfg": 4.5,
         "sampler_name": "euler_ancestral",
         "scheduler": "normal",
         "denoise": 1
@@ -701,8 +638,11 @@
         70
       ],
       "flags": {},
-      "order": 22,
+      "order": 21,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
       "inputs": [
         {
           "name": "samples",
@@ -725,10 +665,7 @@
           ]
         }
       ],
-      "title": "VAE 解码",
-      "properties": {
-        "Node name for S&R": "VAEDecode"
-      }
+      "title": "VAE 解码"
     },
     {
       "id": 16,
@@ -742,8 +679,11 @@
         480
       ],
       "flags": {},
-      "order": 23,
+      "order": 22,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
       "inputs": [
         {
           "name": "images",
@@ -759,9 +699,6 @@
         }
       ],
       "title": "保存图片 (Save Image)",
-      "properties": {
-        "Node name for S&R": "SaveImage"
-      },
       "widgets_values": [
         "nsfw-anime/nsfw-img"
       ],
@@ -783,10 +720,10 @@
       "flags": {},
       "order": 7,
       "mode": 0,
+      "properties": {},
       "inputs": [],
       "outputs": [],
       "title": "Nova Anime AM 模型与使用说明",
-      "properties": {},
       "widgets_values": [
         "## Nova Anime AM (Anima 架构) 专用工作流说明\n\n`Nova Anime AM` 基于 **Anima (Cosmos + Qwen3-0.6B + 16通道 VAE)** 分离式架构，**不能使用 SDXL 的 `CheckpointLoaderSimple`**，需分三部分加载：\n\n1. **主模型 (`models/diffusion_models/` 或 `models/unet/`)**：\n   - 下载 [Nova Anime AM (Civitai)](https://civitai.com/models/2604424/nova-anime-am) `.safetensors` 放入后在左侧 `UNET` 节点选择。\n2. **文本编码器 (`models/text_encoders/`)**：\n   - 需下载专用 [qwen_3_06b_base.safetensors (1.11 GB)](https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/text_encoders/qwen_3_06b_base.safetensors)，`type` 保持 `stable_diffusion`。\n3. **专用 VAE (`models/vae/`)**：\n   - `qwen_image_vae.safetensors`。\n\n### 推荐采样与提示词要点\n- **参数**：`euler_ancestral` + `normal`（或 `er_sde` / `euler` + `simple`），`Steps 25-30`，**`CFG 4.0-5.0`**（Anima 架构 CFG 宜低不宜高）。\n- **提示词**：同时支持 **Danbooru 标签** 与 **自然语言短句混写**；LoRA 仅兼容 **Anima 专用 LoRA**（与 SDXL/Illustrious/Pony LoRA 不通用）。\n"
       ],
@@ -810,6 +747,9 @@
       "flags": {},
       "order": 8,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
       "inputs": [],
       "outputs": [
         {
@@ -821,14 +761,11 @@
         }
       ],
       "title": "补充提示词 B (Prompt B)",
-      "properties": {
-        "Node name for S&R": "PrimitiveStringMultiline"
-      },
       "widgets_values": [
-        "@asanagi"
+        "\n@asanagi"
       ],
       "widgets_values_named": {
-        "value": "\n@naidong \\(artist\\)"
+        "value": "\n@asanagi"
       }
     },
     {
@@ -843,8 +780,11 @@
         185
       ],
       "flags": {},
-      "order": 12,
+      "order": 11,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
       "inputs": [
         {
           "name": "string_a",
@@ -873,9 +813,6 @@
         }
       ],
       "title": "拼接正面提示词 (A + B)",
-      "properties": {
-        "Node name for S&R": "StringConcatenate"
-      },
       "widgets_values": [
         "",
         "",
@@ -901,6 +838,9 @@
       "flags": {},
       "order": 9,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
       "inputs": [],
       "outputs": [
         {
@@ -918,9 +858,6 @@
         }
       ],
       "title": "参考图 (纯黑图=文生图 / 上传图=图生图)",
-      "properties": {
-        "Node name for S&R": "LoadImage"
-      },
       "widgets_values": [
         "Hbybs.png",
         "image"
@@ -942,8 +879,11 @@
         115
       ],
       "flags": {},
-      "order": 14,
+      "order": 13,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageBatchFilter"
+      },
       "inputs": [
         {
           "name": "images",
@@ -972,9 +912,6 @@
         }
       ],
       "title": "检测纯黑占位图 (ImageBatchFilter)",
-      "properties": {
-        "Node name for S&R": "ImageBatchFilter"
-      },
       "widgets_values": [
         "0, 0, 0",
         0
@@ -996,8 +933,11 @@
         75
       ],
       "flags": {},
-      "order": 13,
+      "order": 12,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
       "inputs": [
         {
           "name": "pixels",
@@ -1019,10 +959,7 @@
           ]
         }
       ],
-      "title": "VAE 编码 (参考图)",
-      "properties": {
-        "Node name for S&R": "VAEEncode"
-      }
+      "title": "VAE 编码 (参考图)"
     },
     {
       "id": 23,
@@ -1036,8 +973,11 @@
         140
       ],
       "flags": {},
-      "order": 17,
+      "order": 16,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "easy mathString"
+      },
       "inputs": [
         {
           "name": "a",
@@ -1058,9 +998,6 @@
         }
       ],
       "title": "判断是否有有效参考图 (a == '')",
-      "properties": {
-        "Node name for S&R": "easy mathString"
-      },
       "widgets_values": [
         "",
         "",
@@ -1086,9 +1023,20 @@
         100
       ],
       "flags": {},
-      "order": 20,
+      "order": 19,
       "mode": 0,
+      "properties": {
+        "Node name for S&R": "easy ifElse"
+      },
       "inputs": [
+        {
+          "name": "boolean",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "boolean"
+          },
+          "link": 31
+        },
         {
           "name": "on_true",
           "type": "*",
@@ -1098,14 +1046,6 @@
           "name": "on_false",
           "type": "*",
           "link": 30
-        },
-        {
-          "name": "boolean",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "boolean"
-          },
-          "link": 31
         }
       ],
       "outputs": [
@@ -1118,9 +1058,6 @@
         }
       ],
       "title": "Latent 切换 (真=参考图 / 假=空Latent)",
-      "properties": {
-        "Node name for S&R": "easy ifElse"
-      },
       "widgets_values": [
         true
       ],
@@ -1147,116 +1084,12 @@
       "CLIP"
     ],
     [
-      3,
-      1,
-      0,
-      6,
-      0,
-      "MODEL"
-    ],
-    [
-      4,
-      4,
-      0,
-      6,
-      1,
-      "MODEL"
-    ],
-    [
-      5,
-      5,
-      0,
-      6,
-      2,
-      "BOOLEAN"
-    ],
-    [
-      6,
-      2,
-      0,
-      7,
-      0,
-      "CLIP"
-    ],
-    [
-      7,
-      4,
-      1,
-      7,
-      1,
-      "CLIP"
-    ],
-    [
-      8,
-      5,
-      0,
-      7,
-      2,
-      "BOOLEAN"
-    ],
-    [
-      9,
-      10,
-      0,
-      11,
-      0,
-      "INT"
-    ],
-    [
-      10,
-      10,
-      1,
-      11,
-      1,
-      "INT"
-    ],
-    [
-      11,
-      7,
-      0,
-      12,
-      0,
-      "CLIP"
-    ],
-    [
-      13,
-      7,
-      0,
-      13,
-      0,
-      "CLIP"
-    ],
-    [
-      14,
-      9,
-      0,
-      13,
-      1,
-      "STRING"
-    ],
-    [
       15,
       6,
       0,
       14,
       0,
       "MODEL"
-    ],
-    [
-      16,
-      12,
-      0,
-      14,
-      1,
-      "CONDITIONING"
-    ],
-    [
-      17,
-      13,
-      0,
-      14,
-      2,
-      "CONDITIONING"
     ],
     [
       19,
@@ -1299,14 +1132,6 @@
       "STRING"
     ],
     [
-      24,
-      19,
-      0,
-      12,
-      1,
-      "STRING"
-    ],
-    [
       25,
       20,
       0,
@@ -1339,28 +1164,100 @@
       "STRING"
     ],
     [
-      29,
-      22,
-      0,
-      24,
-      0,
-      "LATENT"
-    ],
-    [
-      30,
-      11,
-      0,
-      24,
+      3,
       1,
-      "LATENT"
+      0,
+      6,
+      1,
+      "MODEL"
     ],
     [
-      31,
-      23,
+      4,
+      4,
       0,
-      24,
+      6,
       2,
+      "MODEL"
+    ],
+    [
+      5,
+      5,
+      0,
+      6,
+      0,
       "BOOLEAN"
+    ],
+    [
+      6,
+      2,
+      0,
+      7,
+      1,
+      "CLIP"
+    ],
+    [
+      7,
+      4,
+      1,
+      7,
+      2,
+      "CLIP"
+    ],
+    [
+      8,
+      5,
+      0,
+      7,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      11,
+      7,
+      0,
+      12,
+      1,
+      "CLIP"
+    ],
+    [
+      24,
+      19,
+      0,
+      12,
+      0,
+      "STRING"
+    ],
+    [
+      13,
+      7,
+      0,
+      13,
+      1,
+      "CLIP"
+    ],
+    [
+      14,
+      9,
+      0,
+      13,
+      0,
+      "STRING"
+    ],
+    [
+      16,
+      12,
+      0,
+      14,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      17,
+      13,
+      0,
+      14,
+      2,
+      "CONDITIONING"
     ],
     [
       32,
@@ -1369,6 +1266,30 @@
       14,
       3,
       "LATENT"
+    ],
+    [
+      29,
+      22,
+      0,
+      24,
+      1,
+      "LATENT"
+    ],
+    [
+      30,
+      11,
+      0,
+      24,
+      2,
+      "LATENT"
+    ],
+    [
+      31,
+      23,
+      0,
+      24,
+      0,
+      "BOOLEAN"
     ]
   ],
   "groups": [
@@ -1436,13 +1357,13 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.7865000000000006,
+      "scale": 0.7150000000000005,
       "offset": [
-        66.17224485392707,
-        331.36623188313365
+        -465.1630411032765,
+        425.63472235426235
       ]
     },
-    "frontendVersion": "1.58.5",
+    "frontendVersion": "1.61.16",
     "VHS_latentpreview": false,
     "VHS_latentpreviewrate": 0,
     "VHS_MetadataImage": true,

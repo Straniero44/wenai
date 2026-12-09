@@ -108,7 +108,7 @@
   },
   "9": {
     "inputs": {
-      "value": "Low quality, blurry, outdated illustration with jpeg artifacts, cropped framing, watermarks, signatures, text, and logos. Realistic photograph, 3D rendering, western cartoon, rough sketch, crayon, or traditional painting style. Bad anatomy, deformed or mutated bodies, elongated torsos, poorly drawn hands with extra or missing fingers, extra legs, and fused limbs. Censorship, mosaic blur, and black censor bars. Futanari, intersex anatomy, hermaphrodites, and female characters with penises or testicles."
+      "value": "worst quality, low quality, early, old, score_1, score_2, score_3, cartoon, graphic, painting, crayon, graphite, abstract, glitch, deformed, mutated, ugly, disfigured, long body, bad anatomy, bad hands, missing fingers, extra fingers, extra digits, fewer digits, cropped, very displeasing, artist name, blurry, jpeg artifacts, lowres, censor"
     },
     "class_type": "PrimitiveStringMultiline",
     "_meta": {
@@ -177,9 +177,9 @@
   },
   "14": {
     "inputs": {
-      "seed": 151023363430301,
+      "seed": 874577453613813,
       "steps": 28,
-      "cfg": 5.5,
+      "cfg": 4.5,
       "sampler_name": "euler_ancestral",
       "scheduler": "normal",
       "denoise": 1,
@@ -236,7 +236,7 @@
   },
   "18": {
     "inputs": {
-      "value": "\n@naidong \\(artist\\)"
+      "value": "@asanagi"
     },
     "class_type": "PrimitiveStringMultiline",
     "_meta": {

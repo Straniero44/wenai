@@ -1,6 +1,6 @@
 # ComfyUI Workflow 说明
 
-本目录为二次元 3D 生图工作流，包含两个版本（`nsfw-3dA-tag-v1.0.json` = 标签版 / `nsfw-3dA-nl-v1.0.json` = 自然语言版；nl 版暂以 `nsfw-anime-nl-v2.0.json` 为底稿，待替换为 3D 专用工作流后更名）。
+本目录为二次元 3D 生图工作流，包含两个版本（`nsfw-3dA-tag-v1.0.json` = 标签版 / `nsfw-3dA-nl-v1.0.json` = 自然语言版）。
 
 ---
 
@@ -14,7 +14,7 @@
 
 | 节点 | 类型 | 作用 |
 |---|---|---|
-| 1 | CheckpointLoaderSimple | 加载 Nova3DCGILV9 主模型 |
+| 1 | CheckpointLoaderSimple | 加载 Nova 3DCG XL 主模型 |
 | 18 | PrimitiveString | 画风前缀（`@asanagi, 3D, rendered`） |
 | **17** | StringConcatenate | **正面提示词拼接（string_b 为提示词输入口）** |
 | 173 / 174 | easy pipeIn / easy pipeEdit | 正向条件编码（A1111 BREAK 分段解析） |
@@ -27,7 +27,7 @@
 
 ## 使用方法
 
-1. 导入 JSON 到你的 ComfyUI，确保已下载：Nova3DCGILV9 主模型，并已安装 `comfyui-easy-use` 插件（用于 `easy pipeIn` / `easy pipeEdit` 的 `BREAK` 分段解析）
+1. 导入 JSON 到你的 ComfyUI，确保已下载：Nova 3DCG XL 主模型，并已安装 `comfyui-easy-use` 插件（用于 `easy pipeIn` / `easy pipeEdit` 的 `BREAK` 分段解析）
 2. 正面提示词写入节点 **17 的 string_b**（会自动拼接节点 18 的画风前缀）：
    - 固定开头：`masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered`
    - 接 Danbooru 风格标签（如 `1girl, black hair, ...`）；多人场景支持大写 `BREAK` 分块防特征混淆
@@ -46,13 +46,13 @@
 
 > **自然语言版（二次元 3D）**。
 
-适配模型：**Nova 3DCG AM**（Nova-3DCG-AM）
+适配模型：**Nova 3DCG AM**
 
 ## 节点结构
 
 | 节点 | 类型 | 作用 |
 |---|---|---|
-| 1 | UNETLoader | 加载 Nova 3DCG AM 主模型（Nova3DCGAMV30） |
+| 1 | UNETLoader | 加载 Nova 3DCG AM 主模型 |
 | 2 | CLIPLoader | 加载 Anima 文本编码器 Qwen3-0.6B（type stable_diffusion） |
 | 3 | VAELoader | 加载 Anima 专用 16 通道 VAE（qwen_image_vae） |
 | 4 / 5 / 6 / 7 | LoraLoader / PrimitiveBoolean / ComfySwitchNode ×2 | 可选 Anima LoRA 及模型/CLIP 开关（默认关闭） |

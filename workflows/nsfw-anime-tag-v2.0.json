@@ -10,7 +10,7 @@
   },
   "3": {
     "inputs": {
-      "text": "3d, realistic, photorealistic, photo, photograph, cgi, unreal engine, octane render, 3d render, hyperrealistic, realism, real skin, detailed skin texture, pores, skin imperfections, real face, monochrome, grayscale, black and white, bad anatomy, bad hands, missing fingers, extra digits, extra limbs, bad proportions, deformed, disfigured, malformed, mutated, mutation, extra arms, extra legs, fused fingers, too many fingers, cloned face, long neck, mutilated, robotic, cyborg, mechanical parts, text, watermark, signature, logo, cropped, out of frame, low quality, worst quality, jpeg artifacts, blurry, error, duplicate, morbid, ugly, blurry eyes, asymmetrical eyes, poorly drawn face, poorly drawn hands, fusion, oversaturated",
+      "text": "worst quality, low quality, early, old, score_1, score_2, score_3, cartoon, graphic, painting, crayon, graphite, abstract, glitch, deformed, mutated, ugly, disfigured, long body, bad anatomy, bad hands, missing fingers, extra fingers, extra digits, fewer digits, cropped, very displeasing, artist name, blurry, jpeg artifacts, lowres, censor",
       "clip": [
         "13",
         1
@@ -34,9 +34,9 @@
   },
   "5": {
     "inputs": {
-      "seed": 42,
+      "seed": 874577453613813,
       "steps": 28,
-      "cfg": 5.5,
+      "cfg": 4.5,
       "sampler_name": "euler_ancestral",
       "scheduler": "normal",
       "denoise": 1,
@@ -126,7 +126,7 @@
   },
   "18": {
     "inputs": {
-      "value": "asanagi style"
+      "value": "@asanagi"
     },
     "class_type": "PrimitiveString",
     "_meta": {

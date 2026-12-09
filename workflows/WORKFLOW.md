@@ -147,14 +147,14 @@
 | 3 | VAELoader | 加载 Anima 专用 16 通道 VAE（qwen_image_vae） |
 | 4 / 5 / 6 / 7 | LoraLoader / PrimitiveBoolean / ComfySwitchNode ×2 | 可选 Anima LoRA 及模型/CLIP 开关（默认关闭） |
 | 8 | PrimitiveStringMultiline | **正面提示词输入口** |
-| 9 | PrimitiveStringMultiline | 负面提示词 |
-| 18 | PrimitiveStringMultiline | 画风后缀（默认 LoRA 触发词） |
+| 9 | PrimitiveStringMultiline | 负面提示词（质量/结构/画风负面词，已内置） |
+| 18 | PrimitiveStringMultiline | 画风后缀（`@asanagi`） |
 | 19 | StringConcatenate | 拼接正面提示词（A + B） |
 | 20 / 21 / 22 / 23 / 24 | LoadImage / ImageBatchFilter / VAEEncode / easy mathString / easy ifElse | 参考图检测与 Latent 切换（纯黑占位图=文生图，上传图=图生图） |
 | 10 | ResolutionSelector | 分辨率：4:3 / 1MP / 16 对齐 |
 | 11 | EmptyLatentImage | 空 Latent 画布 |
 | 12 / 13 | CLIPTextEncode | 正 / 负条件编码 |
-| 14 | KSampler | 采样：euler_ancestral / normal，28 步，CFG 5.5 |
+| 14 | KSampler | 采样：euler_ancestral / normal，28 步，CFG 4.5 |
 | 15 | VAEDecode | 解码 |
 | 16 | SaveImage | 输出（前缀 nsfw-anime/nsfw-img） |
 

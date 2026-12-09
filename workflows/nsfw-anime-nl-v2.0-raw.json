@@ -411,7 +411,7 @@
         "Node name for S&R": "PrimitiveStringMultiline"
       },
       "widgets_values": [
-        "Low quality, blurry, outdated illustration with jpeg artifacts, cropped framing, watermarks, signatures, text, and logos. Realistic photograph, 3D rendering, western cartoon, rough sketch, crayon, or traditional painting style. Bad anatomy, deformed or mutated bodies, elongated torsos, poorly drawn hands with extra or missing fingers, extra legs, and fused limbs. Censorship, mosaic blur, and black censor bars. Futanari, intersex anatomy, hermaphrodites, and female characters with penises or testicles."
+        "worst quality, low quality, early, old, score_1, score_2, score_3, cartoon, graphic, painting, crayon, graphite, abstract, glitch, deformed, mutated, ugly, disfigured, long body, bad anatomy, bad hands, missing fingers, extra fingers, extra digits, fewer digits, cropped, very displeasing, artist name, blurry, jpeg artifacts, lowres, censor"
       ],
       "widgets_values_named": {
         "value": "Low quality, blurry, outdated illustration with jpeg artifacts, cropped framing, watermarks, signatures, text, and logos. Realistic photograph, 3D rendering, western cartoon, rough sketch, crayon, or traditional painting style. Bad anatomy, deformed or mutated bodies, elongated torsos, poorly drawn hands with extra or missing fingers, extra legs, and fused limbs. Censorship, mosaic blur, and black censor bars. Futanari, intersex anatomy, hermaphrodites, and female characters with penises or testicles."
@@ -671,10 +671,10 @@
         "Node name for S&R": "KSampler"
       },
       "widgets_values": [
-        151023363430301,
-        "randomize",
+        874577453613813,
+        "fixed",
         28,
-        5.5,
+        4.5,
         "euler_ancestral",
         "normal",
         1
@@ -825,7 +825,7 @@
         "Node name for S&R": "PrimitiveStringMultiline"
       },
       "widgets_values": [
-        "\n@naidong \\(artist\\)"
+        "@asanagi"
       ],
       "widgets_values_named": {
         "value": "\n@naidong \\(artist\\)"

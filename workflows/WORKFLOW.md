@@ -142,17 +142,16 @@
 
 | 节点 | 类型 | 作用 |
 |---|---|---|
-| 1 | UNETLoader | 加载 Nova Anime AM 主模型 |
+| 1 | UNETLoader | 加载 Nova Anime AM 主模型（NovaAnimeAMV8029B） |
 | 2 | CLIPLoader | 加载 Anima 文本编码器 Qwen3-0.6B（type stable_diffusion） |
 | 3 | VAELoader | 加载 Anima 专用 16 通道 VAE（qwen_image_vae） |
 | 4 / 5 / 6 / 7 | LoraLoader / PrimitiveBoolean / ComfySwitchNode ×2 | 可选 Anima LoRA 及模型/CLIP 开关（默认关闭） |
-| 8 | PrimitiveStringMultiline | **正面提示词输入口** |
+| 8 | PrimitiveStringMultiline | **正面提示词输入口**（默认示例描述，可整段替换） |
 | 9 | PrimitiveStringMultiline | 负面提示词（质量/结构/画风负面词，已内置） |
 | 18 | PrimitiveStringMultiline | 画风后缀（`@asanagi`） |
 | 19 | StringConcatenate | 拼接正面提示词（A + B） |
 | 20 / 21 / 22 / 23 / 24 | LoadImage / ImageBatchFilter / VAEEncode / easy mathString / easy ifElse | 参考图检测与 Latent 切换（纯黑占位图=文生图，上传图=图生图） |
-| 10 | ResolutionSelector | 分辨率：4:3 / 1MP / 16 对齐 |
-| 11 | EmptyLatentImage | 空 Latent 画布 |
+| 11 | EmptyLatentImage | 空 Latent 画布：1280×1024 |
 | 12 / 13 | CLIPTextEncode | 正 / 负条件编码 |
 | 14 | KSampler | 采样：euler_ancestral / normal，28 步，CFG 4.5 |
 | 15 | VAEDecode | 解码 |
@@ -172,7 +171,7 @@
 
 - Nova-AM 走自然语言提示词，或 Danbooru 标签与自然语言混合
 - 参考图节点 20 默认是纯黑占位图，用于区分文生图 / 图生图
-- 分辨率由节点 10 控制（默认 4:3 / 1MP / 16 对齐），改画幅请改这里
+- 分辨率由节点 11 固定为 1280×1024，改画幅请改这里
 
 ---
 

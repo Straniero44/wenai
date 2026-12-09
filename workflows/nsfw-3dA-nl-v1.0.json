@@ -1,12 +1,12 @@
 {
   "1": {
     "inputs": {
-      "unet_name": "NovaAnimeAMV8029B.safetensors",
+      "unet_name": "Nova3DCGAMV30.safetensors",
       "weight_dtype": "default"
     },
     "class_type": "UNETLoader",
     "_meta": {
-      "title": "Nova Anime AM 主模型 (UNET)"
+      "title": "Nova 3DCG AM 主模型 (UNET)"
     }
   },
   "2": {
@@ -99,7 +99,7 @@
   },
   "8": {
     "inputs": {
-      "value": "masterpiece, best quality, score_9, score_8, score_7, year 2025, newest, highres, absurdres, very aesthetic, explicit anime illustration seen from a front low angle in a brightly lit tiled bathroom. A muscular adult man stands behind a naked adult woman with long black hair and violet eyes, lifting her off the floor with her back pressed against his chest and her body facing the viewer. He hooks both arms under her bent knees, spreading her thighs wide into an open M-legged position while thrusting upward in deep anal penetration. Clearly visible between her lifted spread legs, his shaft penetrates her stretched anus as brown feces leak out around the insertion point, while at the same time a glistening stream of yellow urine sprays downward from her vulva. Her head tilts back against his shoulder in an intense ahegao expression, eyes rolled upward with heart pupils, heavy tears streaming down her flushed cheeks, mouth wide open with tongue sticking out and thick saliva drooling across her chin and chest, sweat glistening over her skin, crisp overhead bathroom lighting, full body and face in sharp focus."
+      "value": "masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered, explicit anime illustration seen from a front low angle in a brightly lit tiled bathroom. A muscular adult man stands behind a naked adult woman with long black hair and violet eyes, lifting her off the floor with her back pressed against his chest and her body facing the viewer. He hooks both arms under her bent knees, spreading her thighs wide into an open M-legged position while thrusting upward in deep anal penetration. Clearly visible between her lifted spread legs, his shaft penetrates her stretched anus as brown feces leak out around the insertion point, while at the same time a glistening stream of yellow urine sprays downward from her vulva. Her head tilts back against his shoulder in an intense ahegao expression, eyes rolled upward with heart pupils, heavy tears streaming down her flushed cheeks, mouth wide open with tongue sticking out and thick saliva drooling across her chin and chest, sweat glistening over her skin, crisp overhead bathroom lighting, full body and face in sharp focus."
     },
     "class_type": "PrimitiveStringMultiline",
     "_meta": {
@@ -161,11 +161,11 @@
   "14": {
     "inputs": {
       "seed": 874577453613813,
-      "steps": 28,
-      "cfg": 4.5,
+      "steps": 25,
+      "cfg": 5,
       "sampler_name": "euler_ancestral",
       "scheduler": "normal",
-      "denoise": 1,
+      "denoise": 0.8,
       "model": [
         "6",
         0
@@ -185,7 +185,7 @@
     },
     "class_type": "KSampler",
     "_meta": {
-      "title": "KSampler (Nova Anime AM: CFG 4-6)"
+      "title": "KSampler (Nova 3DCG AM: CFG 4-6)"
     }
   },
   "15": {
@@ -219,7 +219,7 @@
   },
   "18": {
     "inputs": {
-      "value": "\n@asanagi"
+      "value": "\n@asanagi, 3D, rendered"
     },
     "class_type": "PrimitiveStringMultiline",
     "_meta": {

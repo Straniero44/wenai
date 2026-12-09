@@ -1,5 +1,5 @@
 {
-  "id": "9fd13d6d-c7df-439d-b6b5-491f4d24ce65",
+  "id": "fa8764da-6802-448c-899f-1773436ce190",
   "revision": 0,
   "last_node_id": 25,
   "last_link_id": 32,
@@ -39,13 +39,13 @@
           ]
         }
       ],
-      "title": "Nova Anime AM 主模型 (UNET)",
+      "title": "Nova 3DCG AM 主模型 (UNET)",
       "widgets_values": [
-        "NovaAnimeAMV8029B.safetensors",
+        "Nova3DCGAMV30.safetensors",
         "default"
       ],
       "widgets_values_named": {
-        "unet_name": "NovaAnimeAMV8029B.safetensors",
+        "unet_name": "Nova3DCGAMV30.safetensors",
         "weight_dtype": "default"
       }
     },
@@ -376,10 +376,10 @@
       ],
       "title": "正面提示词 (Positive Prompt)",
       "widgets_values": [
-        "masterpiece, best quality, score_9, score_8, score_7, year 2025, newest, highres, absurdres, very aesthetic, explicit anime illustration seen from a front low angle in a brightly lit tiled bathroom. A muscular adult man stands behind a naked adult woman with long black hair and violet eyes, lifting her off the floor with her back pressed against his chest and her body facing the viewer. He hooks both arms under her bent knees, spreading her thighs wide into an open M-legged position while thrusting upward in deep anal penetration. Clearly visible between her lifted spread legs, his shaft penetrates her stretched anus as brown feces leak out around the insertion point, while at the same time a glistening stream of yellow urine sprays downward from her vulva. Her head tilts back against his shoulder in an intense ahegao expression, eyes rolled upward with heart pupils, heavy tears streaming down her flushed cheeks, mouth wide open with tongue sticking out and thick saliva drooling across her chin and chest, sweat glistening over her skin, crisp overhead bathroom lighting, full body and face in sharp focus."
+        "masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered, explicit anime illustration seen from a front low angle in a brightly lit tiled bathroom. A muscular adult man stands behind a naked adult woman with long black hair and violet eyes, lifting her off the floor with her back pressed against his chest and her body facing the viewer. He hooks both arms under her bent knees, spreading her thighs wide into an open M-legged position while thrusting upward in deep anal penetration. Clearly visible between her lifted spread legs, his shaft penetrates her stretched anus as brown feces leak out around the insertion point, while at the same time a glistening stream of yellow urine sprays downward from her vulva. Her head tilts back against his shoulder in an intense ahegao expression, eyes rolled upward with heart pupils, heavy tears streaming down her flushed cheeks, mouth wide open with tongue sticking out and thick saliva drooling across her chin and chest, sweat glistening over her skin, crisp overhead bathroom lighting, full body and face in sharp focus."
       ],
       "widgets_values_named": {
-        "value": "masterpiece, best quality, score_9, score_8, score_7, year 2025, newest, highres, absurdres, very aesthetic, explicit anime illustration seen from a front low angle in a brightly lit tiled bathroom. A muscular adult man stands behind a naked adult woman with long black hair and violet eyes, lifting her off the floor with her back pressed against his chest and her body facing the viewer. He hooks both arms under her bent knees, spreading her thighs wide into an open M-legged position while thrusting upward in deep anal penetration. Clearly visible between her lifted spread legs, his shaft penetrates her stretched anus as brown feces leak out around the insertion point, while at the same time a glistening stream of yellow urine sprays downward from her vulva. Her head tilts back against his shoulder in an intense ahegao expression, eyes rolled upward with heart pupils, heavy tears streaming down her flushed cheeks, mouth wide open with tongue sticking out and thick saliva drooling across her chin and chest, sweat glistening over her skin, crisp overhead bathroom lighting, full body and face in sharp focus."
+        "value": "masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered, explicit anime illustration seen from a front low angle in a brightly lit tiled bathroom. A muscular adult man stands behind a naked adult woman with long black hair and violet eyes, lifting her off the floor with her back pressed against his chest and her body facing the viewer. He hooks both arms under her bent knees, spreading her thighs wide into an open M-legged position while thrusting upward in deep anal penetration. Clearly visible between her lifted spread legs, his shaft penetrates her stretched anus as brown feces leak out around the insertion point, while at the same time a glistening stream of yellow urine sprays downward from her vulva. Her head tilts back against his shoulder in an intense ahegao expression, eyes rolled upward with heart pupils, heavy tears streaming down her flushed cheeks, mouth wide open with tongue sticking out and thick saliva drooling across her chin and chest, sweat glistening over her skin, crisp overhead bathroom lighting, full body and face in sharp focus."
       }
     },
     {
@@ -414,7 +414,7 @@
         "worst quality, low quality, early, old, score_1, score_2, score_3, cartoon, graphic, painting, crayon, graphite, abstract, glitch, deformed, mutated, ugly, disfigured, long body, bad anatomy, bad hands, missing fingers, extra fingers, extra digits, fewer digits, cropped, very displeasing, artist name, blurry, jpeg artifacts, lowres, censor, futanari, futa, dickgirl, shemale, hermaphrodite, intersex, girl with penis, female with penis"
       ],
       "widgets_values_named": {
-        "value": "worst quality, low quality, early, old, score_1, score_2, score_3, cartoon, graphic, painting, crayon, graphite, abstract, glitch, deformed, mutated, ugly, disfigured, long body, bad anatomy, bad hands, missing fingers, extra fingers, extra digits, fewer digits, cropped, very displeasing, artist name, blurry, jpeg artifacts, lowres, censor"
+        "value": "worst quality, low quality, early, old, score_1, score_2, score_3, cartoon, graphic, painting, crayon, graphite, abstract, glitch, deformed, mutated, ugly, disfigured, long body, bad anatomy, bad hands, missing fingers, extra fingers, extra digits, fewer digits, cropped, very displeasing, artist name, blurry, jpeg artifacts, lowres, censor, futanari, futa, dickgirl, shemale, hermaphrodite, intersex, girl with penis, female with penis"
       }
     },
     {
@@ -606,24 +606,24 @@
           ]
         }
       ],
-      "title": "KSampler (Nova Anime AM: CFG 4-6)",
+      "title": "KSampler (Nova 3DCG AM: CFG 4-6)",
       "widgets_values": [
         874577453613813,
         "randomize",
-        28,
-        4.5,
+        25,
+        5,
         "euler_ancestral",
         "normal",
-        1
+        0.8
       ],
       "widgets_values_named": {
         "seed": 874577453613813,
         "control_after_generate": "randomize",
-        "steps": 28,
-        "cfg": 4.5,
+        "steps": 25,
+        "cfg": 5,
         "sampler_name": "euler_ancestral",
         "scheduler": "normal",
-        "denoise": 1
+        "denoise": 0.8
       }
     },
     {
@@ -715,7 +715,7 @@
       ],
       "size": [
         600,
-        320
+        480
       ],
       "flags": {},
       "order": 7,
@@ -723,12 +723,12 @@
       "properties": {},
       "inputs": [],
       "outputs": [],
-      "title": "Nova Anime AM 模型与使用说明",
+      "title": "nsfw-3dA-nl-v1.0 使用说明",
       "widgets_values": [
-        "## Nova Anime AM (Anima 架构) 专用工作流说明\n\n`Nova Anime AM` 基于 **Anima (Cosmos + Qwen3-0.6B + 16通道 VAE)** 分离式架构，**不能使用 SDXL 的 `CheckpointLoaderSimple`**，需分三部分加载：\n\n1. **主模型 (`models/diffusion_models/` 或 `models/unet/`)**：\n   - 下载 [Nova Anime AM (Civitai)](https://civitai.com/models/2604424/nova-anime-am) `.safetensors` 放入后在左侧 `UNET` 节点选择。\n2. **文本编码器 (`models/text_encoders/`)**：\n   - 需下载专用 [qwen_3_06b_base.safetensors (1.11 GB)](https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/text_encoders/qwen_3_06b_base.safetensors)，`type` 保持 `stable_diffusion`。\n3. **专用 VAE (`models/vae/`)**：\n   - `qwen_image_vae.safetensors`。\n\n### 推荐采样与提示词要点\n- **参数**：`euler_ancestral` + `normal`（或 `er_sde` / `euler` + `simple`），`Steps 25-30`，**`CFG 4.0-5.0`**（Anima 架构 CFG 宜低不宜高）。\n- **提示词**：同时支持 **Danbooru 标签** 与 **自然语言短句混写**；LoRA 仅兼容 **Anima 专用 LoRA**（与 SDXL/Illustrious/Pony LoRA 不通用）。\n"
+        "## nsfw-3dA-nl-v1.0（Nova 3DCG AM 自然语言）使用说明\n\n基于 **Nova 3DCG AM（Anima 分离式架构：Cosmos + Qwen3-0.6B + 16通道 VAE）**，原生专精 **3D CG 渲染质感二次元 NSFW 图像**。\n\n### 1. 所需模型文件\n1. **主模型 (`UNET`, 节点 1)**：`Nova3DCGAMV30.safetensors`（放入 `models/diffusion_models/` 或 `models/unet/`）\n2. **文本编码器 (`CLIP`, 节点 2)**：`qwen_3_06b_base.safetensors`（`type = stable_diffusion`，放入 `models/text_encoders/`）\n3. **专用 VAE (节点 3)**：`qwen_image_vae.safetensors`（放入 `models/vae/`）\n4. **可选 LoRA (节点 4 / 开关 5)**：`Asanagi_Anima V2.safetensors`（默认关闭；仅兼容 Anima 专用 LoRA，与 SDXL/Pony 不通用）\n\n### 2. 提示词与拼接结构\n- **正面提示词 (节点 8，主输入口)**：推荐固定前缀 `masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered,` 后接**英文自然语言整段描述**（可混写少量 Danbooru 标签）。\n- **补充提示词 B (节点 18)**：默认 `\\n@asanagi, 3D, rendered`，经节点 `19` 自动拼到正面词末尾，强化 3D CG 渲染与画风。\n- **负面提示词 (节点 9)**：已内置反低质、反坏手/畸形、反打码及反扶她/女性长阳具词条（`futanari` 等），一般无需修改。\n\n### 3. 分辨率、采样与文生图/图生图切换\n- **画布尺寸 (节点 11)**：`EmptyLatentImage` 默认 **`1280 × 1024`**，直接改宽高即可。\n- **采样参数 (节点 14)**：`Steps 25`、`CFG 5`、`euler_ancestral` + `normal`（Anima 架构 CFG 推荐 `4.0–6.0`）。\n- **自动图生图 (节点 20–24)**：节点 `20` 保留纯黑占位图（`Hbybs.png`）时自动走文生图；上传有效参考图后自动切为图生图（图生图请按需将节点 `14` 的 `denoise` 调低至 `0.5–0.75`）。\n- **输出 (节点 16)**：默认保存前缀 `nsfw-anime/nsfw-img`。"
       ],
       "widgets_values_named": {
-        "text": "## Nova Anime AM (Anima 架构) 专用工作流说明\n\n`Nova Anime AM` 基于 **Anima (Cosmos + Qwen3-0.6B + 16通道 VAE)** 分离式架构，**不能使用 SDXL 的 `CheckpointLoaderSimple`**，需分三部分加载：\n\n1. **主模型 (`models/diffusion_models/` 或 `models/unet/`)**：\n   - 下载 [Nova Anime AM (Civitai)](https://civitai.com/models/2604424/nova-anime-am) `.safetensors` 放入后在左侧 `UNET` 节点选择。\n2. **文本编码器 (`models/text_encoders/`)**：\n   - 需下载专用 [qwen_3_06b_base.safetensors (1.11 GB)](https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/text_encoders/qwen_3_06b_base.safetensors)，`type` 保持 `stable_diffusion`。\n3. **专用 VAE (`models/vae/`)**：\n   - `qwen_image_vae.safetensors`。\n\n### 推荐采样与提示词要点\n- **参数**：`euler_ancestral` + `normal`（或 `er_sde` / `euler` + `simple`），`Steps 25-30`，**`CFG 4.0-5.0`**（Anima 架构 CFG 宜低不宜高）。\n- **提示词**：同时支持 **Danbooru 标签** 与 **自然语言短句混写**；LoRA 仅兼容 **Anima 专用 LoRA**（与 SDXL/Illustrious/Pony LoRA 不通用）。\n"
+        "text": "## nsfw-3dA-nl-v1.0（Nova 3DCG AM 自然语言）使用说明\n\n基于 **Nova 3DCG AM（Anima 分离式架构：Cosmos + Qwen3-0.6B + 16通道 VAE）**，原生专精 **3D CG 渲染质感二次元 NSFW 图像**。\n\n### 1. 所需模型文件\n1. **主模型 (`UNET`, 节点 1)**：`Nova3DCGAMV30.safetensors`（放入 `models/diffusion_models/` 或 `models/unet/`）\n2. **文本编码器 (`CLIP`, 节点 2)**：`qwen_3_06b_base.safetensors`（`type = stable_diffusion`，放入 `models/text_encoders/`）\n3. **专用 VAE (节点 3)**：`qwen_image_vae.safetensors`（放入 `models/vae/`）\n4. **可选 LoRA (节点 4 / 开关 5)**：`Asanagi_Anima V2.safetensors`（默认关闭；仅兼容 Anima 专用 LoRA，与 SDXL/Pony 不通用）\n\n### 2. 提示词与拼接结构\n- **正面提示词 (节点 8，主输入口)**：推荐固定前缀 `masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered,` 后接**英文自然语言整段描述**（可混写少量 Danbooru 标签）。\n- **补充提示词 B (节点 18)**：默认 `\\n@asanagi, 3D, rendered`，经节点 `19` 自动拼到正面词末尾，强化 3D CG 渲染与画风。\n- **负面提示词 (节点 9)**：已内置反低质、反坏手/畸形、反打码及反扶她/女性长阳具词条（`futanari` 等），一般无需修改。\n\n### 3. 分辨率、采样与文生图/图生图切换\n- **画布尺寸 (节点 11)**：`EmptyLatentImage` 默认 **`1280 × 1024`**，直接改宽高即可。\n- **采样参数 (节点 14)**：`Steps 25`、`CFG 5`、`euler_ancestral` + `normal`（Anima 架构 CFG 推荐 `4.0–6.0`）。\n- **自动图生图 (节点 20–24)**：节点 `20` 保留纯黑占位图（`Hbybs.png`）时自动走文生图；上传有效参考图后自动切为图生图（图生图请按需将节点 `14` 的 `denoise` 调低至 `0.5–0.75`）。\n- **输出 (节点 16)**：默认保存前缀 `nsfw-anime/nsfw-img`。"
       },
       "color": "#222",
       "bgcolor": "#000"
@@ -762,10 +762,10 @@
       ],
       "title": "补充提示词 B (Prompt B)",
       "widgets_values": [
-        "\n@asanagi"
+        "\n@asanagi, 3D, rendered"
       ],
       "widgets_values_named": {
-        "value": "\n@asanagi"
+        "value": "\n@asanagi, 3D, rendered"
       }
     },
     {
@@ -1333,10 +1333,10 @@
       "id": 4,
       "title": "4. 采样与输出 (Sampling & Output)",
       "bounding": [
-        1900,
+        1910,
         50,
-        1160,
-        720
+        1140,
+        865
       ],
       "color": "#2e7d32",
       "flags": {}
@@ -1357,10 +1357,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.7150000000000005,
+      "scale": 0.6500000000000005,
       "offset": [
-        -465.1630411032765,
-        425.63472235426235
+        264.80605092275374,
+        300.6039753703248
       ]
     },
     "frontendVersion": "1.61.16",

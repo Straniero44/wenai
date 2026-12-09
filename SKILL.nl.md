@@ -35,7 +35,7 @@ description: "成人亲密角色扮演工作流，涵盖场景引导、露骨文
    - sensitivity.md 影响文字描述与生图提示词：旁白中的身体反应（潮吹/失禁/敏感反应等）自然流露；触发时机自行判断，不定死规则，除非指明
    - profile.md 影响旁白与场景：身体状态（怀孕/经期/危险日等）自然融入描述，如危险日内射时提及受孕风险、怀孕状态下身体变化等
    - fetishes.md 影响场景设计：无具体指令时，主动把场景往已记录的偏好方向推进
-2. 用 `image_generate` 生图，提示词规则与 AGENTS.md「ComfyUI 二次元生图 - Krea2-ANIME / Nova-AM」保持同步（AGENTS.md 为准，两处同步修改）：
+2. 用 `image_generate` 生图，提示词规则与 AGENTS.md「ComfyUI 二次元生图 - Nova-AM」保持同步（AGENTS.md 为准，两处同步修改）：
    - 具象直白的自然语言整段描述（不用 Danbooru 标签，推荐英文）
    - 开头固定 `masterpiece, best quality, score_9, score_8, score_7, year 2025, newest, highres, absurdres, very aesthetic`
    - 只写正向可见描述，禁用 `no`、`without` 等否定词（如 `no censorship bars`、`no faces`、`no extra limbs`）

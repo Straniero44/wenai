@@ -57,12 +57,12 @@
 |---|---|---|
 | 1 | CheckpointLoaderSimple | 加载 WAI-Nsfw-Illustrious-17 主模型 |
 | 13 | LoraLoader | 画风 LoRA（asanagi，强度 0.5） |
-| 18 | PrimitiveString | 画风前缀（`@asanagi`） |
+| 18 | PrimitiveString | 画风前缀（`asanagi style`） |
 | **17** | StringConcatenate | **正面提示词拼接（string_b 为提示词输入口）** |
 | 173 / 174 | easy pipeIn / easy pipeEdit | 正向条件编码（A1111 BREAK 分段解析） |
-| 3 | CLIPTextEncode | 负向条件编码（内置质量/结构/画风负面词） |
+| 3 | CLIPTextEncode | 负向条件编码（内置反 3D/写实负面词） |
 | 4 | EmptyLatentImage | 画布：1280×1024 |
-| 5 | KSampler | 采样：euler_ancestral / normal，28 步，CFG 4.5 |
+| 5 | KSampler | 采样：euler_ancestral / normal，28 步，CFG 5.5 |
 | 6 | VAEDecode | 解码 |
 | 7 | SaveImage | 输出（前缀 nsfw-anime/nsfw-img） |
 | 19~23 | 图像输入组 | 图生图入口（不连入时走文生图） |
@@ -73,7 +73,7 @@
 2. 正面提示词写入节点 **17 的 string_b**（会自动拼接节点 18 的画风前缀）：
    - 固定开头：`rating_explicit, masterpiece, best quality, amazing quality, absurdres`
    - 接 Danbooru 风格标签（如 `1girl, black hair, ...`）；多人场景支持大写 `BREAK` 分块防特征混淆
-3. 负面提示词已内置在节点 3（worst/low quality、低分、cartoon/painting 等画风词、解剖与手指错误、模糊/低清/打码），一般无需修改
+3. 负面提示词已内置在节点 3，一般无需修改（含防写实/防 3D 渲染负面词）
 4. Agent 对接：comfy 插件配置 `workflowPath` 指向本文件，`promptNodeId: 17`，`promptInputName: string_b`
 
 ## 注意

@@ -4,7 +4,7 @@
 
 ---
 
-# 生图工作流 v1.0（nsfw-real-v1.0.json）
+# 生图工作流 real v1.0（nsfw-real-v1.0.json）
 
 > **当前使用版本（real 写实管线）**。两段式：第一段 MOSS-Image 生成写实场景，第二段 Krea2 身份编辑把女主正脸（`assets/face-real.jpg`）换到画面人物上。
 

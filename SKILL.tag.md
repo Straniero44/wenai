@@ -67,7 +67,7 @@ description: "成人百合亲密角色扮演工作流，涵盖场景引导、露
 - **用户高潮计数（user_orgasm）**：用户（女性）的每次高潮 +1
 
 ### 3.1 角色被使用方式
-- 阴蒂刺激（clitoral stimulation：手指/舌头/磨豆/振动棒等所有阴蒂玩法）
+- 阴蒂刺激（clitoral stimulation：手指/舌头/磨豆腐/剪刀位贴磨阴部/振动棒等所有阴蒂玩法）
 - 阴道手指（vaginal fingering）
 - 玩具插入（strap-on / dildo）
 - 乳头玩弄（nipple play：舔/吸/夹/拧等）

@@ -1,7 +1,7 @@
 {
   "1": {
     "inputs": {
-      "ckpt_name": "Nova3DCGILV9.safetensors"
+      "ckpt_name": "NovaAnime3DILV7.safetensors"
     },
     "class_type": "CheckpointLoaderSimple",
     "_meta": {
@@ -10,7 +10,7 @@
   },
   "3": {
     "inputs": {
-      "text": "modern, recent, old, oldest, cartoon, graphic, text, painting, crayon, graphite, abstract, glitch, deformed, mutated, ugly, disfigured, long body, lowres, bad anatomy, bad hands, missing fingers, extra digits, fewer digits, cropped, very displeasing, (worst quality, bad quality:1.2), sketch, jpeg artifacts, signature, watermark, username, simple background, conjoined, bad ai-generated, futanari, futa, dickgirl, shemale, hermaphrodite, intersex, girl with penis, female with penis",
+      "text": "modern, recent, old, oldest, cartoon, graphic, text, painting, crayon, graphite, abstract, glitch, deformed, mutated, ugly, disfigured, long body, lowres, bad anatomy, bad hands, missing fingers, extra digits, fewer digits, cropped, very displeasing, (worst quality, bad quality:1.2), bad anatomy, sketch, jpeg artifacts, signature, watermark, username, simple background, conjoined, bad ai-generated, futanari, futa, dickgirl, shemale, hermaphrodite, intersex, girl with penis, female with penis",
       "clip": [
         "1",
         1
@@ -34,7 +34,7 @@
   },
   "5": {
     "inputs": {
-      "seed": 469022836363855,
+      "seed": 1115789741155955,
       "steps": 25,
       "cfg": 4,
       "sampler_name": "euler_ancestral",
@@ -97,7 +97,7 @@
         "18",
         0
       ],
-      "string_b": "masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered, 1girl, black hair, short hair, petite, small breasts, purple eyes, heart pupils, pregnant, pregnant belly, ahegao， 1boy, black hair, short hair, black eyes, muscular, correct anatomy, four limbs visible, collar, reverse cowgirl position, girl on top, sitting on lap, facing viewer, vaginal, sex, cum, cum in pussy, cum drip, hand on stomach, peeing, yellow urine",
+      "string_b": "masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered, rating_explicit, 1girl, 1boy, heterosexual, nude, correct anatomy, four limbs visible, black hair, long hair, purple eyes, muscular male, standing sex, reverse suspended congress, facing viewer, holding legs, m legs, spread legs, from below, low angle, anal, anal penetration, deep penetration, scat, feces, peeing, yellow urine, head back, ahegao, rolling eyes, heart-shaped pupils, tears, crying, blush, open mouth, tongue out, saliva, drooling, sweat, bathroom, tiles, bright lighting, full body",
       "delimiter": ""
     },
     "class_type": "StringConcatenate",

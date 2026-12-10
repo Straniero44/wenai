@@ -181,7 +181,7 @@
         }
       ],
       "widgets_values": [
-        469022836363855,
+        1115789741155955,
         "randomize",
         25,
         4,
@@ -190,7 +190,7 @@
         1
       ],
       "widgets_values_named": {
-        "seed": 469022836363855,
+        "seed": 1115789741155955,
         "control_after_generate": "randomize",
         "steps": 25,
         "cfg": 4,
@@ -287,10 +287,10 @@
         }
       ],
       "widgets_values": [
-        "Nova3DCGILV9.safetensors"
+        "NovaAnime3DILV7.safetensors"
       ],
       "widgets_values_named": {
-        "ckpt_name": "Nova3DCGILV9.safetensors"
+        "ckpt_name": "NovaAnime3DILV7.safetensors"
       }
     },
     {
@@ -433,10 +433,10 @@
         }
       ],
       "widgets_values": [
-        "modern, recent, old, oldest, cartoon, graphic, text, painting, crayon, graphite, abstract, glitch, deformed, mutated, ugly, disfigured, long body, lowres, bad anatomy, bad hands, missing fingers, extra digits, fewer digits, cropped, very displeasing, (worst quality, bad quality:1.2), sketch, jpeg artifacts, signature, watermark, username, simple background, conjoined, bad ai-generated, futanari, futa, dickgirl, shemale, hermaphrodite, intersex, girl with penis, female with penis"
+        "modern, recent, old, oldest, cartoon, graphic, text, painting, crayon, graphite, abstract, glitch, deformed, mutated, ugly, disfigured, long body, lowres, bad anatomy, bad hands, missing fingers, extra digits, fewer digits, cropped, very displeasing, (worst quality, bad quality:1.2), bad anatomy, sketch, jpeg artifacts, signature, watermark, username, simple background, conjoined, bad ai-generated, futanari, futa, dickgirl, shemale, hermaphrodite, intersex, girl with penis, female with penis"
       ],
       "widgets_values_named": {
-        "text": "modern, recent, old, oldest, cartoon, graphic, text, painting, crayon, graphite, abstract, glitch, deformed, mutated, ugly, disfigured, long body, lowres, bad anatomy, bad hands, missing fingers, extra digits, fewer digits, cropped, very displeasing, (worst quality, bad quality:1.2), sketch, jpeg artifacts, signature, watermark, username, simple background, conjoined, bad ai-generated, futanari, futa, dickgirl, shemale, hermaphrodite, intersex, girl with penis, female with penis"
+        "text": "modern, recent, old, oldest, cartoon, graphic, text, painting, crayon, graphite, abstract, glitch, deformed, mutated, ugly, disfigured, long body, lowres, bad anatomy, bad hands, missing fingers, extra digits, fewer digits, cropped, very displeasing, (worst quality, bad quality:1.2), bad anatomy, sketch, jpeg artifacts, signature, watermark, username, simple background, conjoined, bad ai-generated, futanari, futa, dickgirl, shemale, hermaphrodite, intersex, girl with penis, female with penis"
       }
     },
     {
@@ -477,12 +477,12 @@
       ],
       "widgets_values": [
         "",
-        "masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered, 1girl, black hair, short hair, petite, small breasts, purple eyes, heart pupils, pregnant, pregnant belly, ahegao， 1boy, black hair, short hair, black eyes, muscular, correct anatomy, four limbs visible, collar, reverse cowgirl position, girl on top, sitting on lap, facing viewer, vaginal, sex, cum, cum in pussy, cum drip, hand on stomach, peeing, yellow urine",
+        "masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered, rating_explicit, 1girl, 1boy, heterosexual, nude, correct anatomy, four limbs visible, black hair, long hair, purple eyes, muscular male, standing sex, reverse suspended congress, facing viewer, holding legs, m legs, spread legs, from below, low angle, anal, anal penetration, deep penetration, scat, feces, peeing, yellow urine, head back, ahegao, rolling eyes, heart-shaped pupils, tears, crying, blush, open mouth, tongue out, saliva, drooling, sweat, bathroom, tiles, bright lighting, full body",
         ""
       ],
       "widgets_values_named": {
         "string_a": "",
-        "string_b": "masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered, 1girl, black hair, short hair, petite, small breasts, purple eyes, heart pupils, pregnant, pregnant belly, ahegao， 1boy, black hair, short hair, black eyes, muscular, correct anatomy, four limbs visible, collar, reverse cowgirl position, girl on top, sitting on lap, facing viewer, vaginal, sex, cum, cum in pussy, cum drip, hand on stomach, peeing, yellow urine",
+        "string_b": "masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered, rating_explicit, 1girl, 1boy, heterosexual, nude, correct anatomy, four limbs visible, black hair, long hair, purple eyes, muscular male, standing sex, reverse suspended congress, facing viewer, holding legs, m legs, spread legs, from below, low angle, anal, anal penetration, deep penetration, scat, feces, peeing, yellow urine, head back, ahegao, rolling eyes, heart-shaped pupils, tears, crying, blush, open mouth, tongue out, saliva, drooling, sweat, bathroom, tiles, bright lighting, full body",
         "delimiter": ""
       }
     },
@@ -1049,10 +1049,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 1.0575682333333385,
+      "scale": 0.7945666666666716,
       "offset": [
-        71.9703028854126,
-        108.62211459358576
+        847.7108625794615,
+        428.10110801869763
       ]
     },
     "frontendVersion": "1.61.16",

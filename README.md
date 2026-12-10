@@ -45,9 +45,9 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 
 ### 4. 生图环境
 
-本 skill 的生图流程适配 **ComfyUI** 环境，生图工作流为**二次元 3D（anime 3D）风格**——基于 Nova 3DCG XL / Nova 3DCG AM 模型与 Danbooru 标签 / 自然语言体系，提供两个版本：
+本 skill 的生图流程适配 **ComfyUI** 环境，生图工作流为**二次元 3D（anime 3D）风格**——基于 Nova Anime3D XL / Nova 3DCG AM 模型与 Danbooru 标签 / 自然语言体系，提供两个版本：
 
-- **3dA tag v1.0（`nsfw-3dA-tag-v1.0.json`，当前使用）**：Nova 3DCG XL 模型，质量前缀 `masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered`
+- **3dA tag v1.0（`nsfw-3dA-tag-v1.0.json`，当前使用）**：Nova Anime3D XL 模型，质量前缀 `masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered`
 - **3dA nl v1.0（`nsfw-3dA-nl-v1.0.json`，自然语言版）**：Nova 3DCG AM 模型，质量前缀 `masterpiece, best quality, score_9, score_8, score_7, year 2025, newest, highres, absurdres, very aesthetic, 3d, rendered, cgi`
 - 3dA tag v1.0 提示词采用 Danbooru 标签风格；使用 3dA nl v1.0 时，需将 SKILL.md 替换为 SKILL.3dA.nl.md（自然语言版）
 - 女主固定特征标签 / 固定特征自然语言描述需与你的 LoRA / 人设保持一致，保证出图形象统一

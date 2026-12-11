@@ -52,6 +52,10 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 - 3dA tag v1.0 提示词采用 Danbooru 标签风格；使用 3dA nl v1.0 时，需将 SKILL.md 替换为 SKILL.3dA.nl.md（自然语言版）
 - 女主固定特征标签 / 固定特征自然语言描述需与你的 LoRA / 人设保持一致，保证出图形象统一
 - 工作流文件均位于 `workflows/` 目录：不带 `-raw` 后缀的为 **API 格式**（Agent 对接用），带 `-raw` 后缀的为 **UI 格式**（可在 ComfyUI 界面中直接导入显示），详见 `workflows/WORKFLOW.md`
+- 另有两条**二次元转 3D 工具流**：`nsfw-aTo3D-tag-v1.0.json` 与 `nsfw-aTo3D-nl-v1.0.json`
+  - ⚠️ 它们**不适用于本分支的 `SKILL.*.md`**：skill 的生图规则只对应 3dA tag / 3dA nl
+  - 用途是**直接适配二次元基础图**：输入一张 2D 图，先按对应风格生成/重绘二次元底图，再用 Qwen-Image 2.1 Turbo 转换为 3D 渲染图，一次输出 `2d-raw` 与 `3d-*` 两张
+  - 适合已有二次元图需要转 3D 时作为独立工具流单独调用，不参与 skill 的自动生图流程，详见 `workflows/WORKFLOW.md`
 - 请将 `image_generate` 指向你的 ComfyUI 服务并加载对应工作流
 
 ## 📁 目录结构
@@ -67,6 +71,8 @@ wenai/
 │   ├── WORKFLOW.md       # 工作流说明：节点结构 / 使用方法 / 注意事项
 │   ├── nsfw-3dA-tag-v1.0.json / -raw.json
 │   ├── nsfw-3dA-nl-v1.0.json / -raw.json
+│   ├── nsfw-aTo3D-tag-v1.0.json / -raw.json   # 二次元转 3D 工具流（非 skill 用）
+│   ├── nsfw-aTo3D-nl-v1.0.json / -raw.json    # 二次元转 3D 工具流（非 skill 用）
 │   └── （-raw 后缀为 UI 格式，不带为 API 格式）
 └── assets/
     ├── sensitivity.md    # TA 的敏感度档案（星级制，随互动成长）

@@ -1,0 +1,449 @@
+{
+  "1": {
+    "inputs": {
+      "ckpt_name": "WAI-Nsfw-Illustrious-17.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "Checkpoint加载器（简易）"
+    }
+  },
+  "3": {
+    "inputs": {
+      "text": "3d, realistic, photorealistic, photo, photograph, cgi, unreal engine, octane render, 3d render, hyperrealistic, realism, real skin, detailed skin texture, pores, skin imperfections, real face, monochrome, grayscale, black and white, bad anatomy, bad hands, missing fingers, extra digits, extra limbs, bad proportions, deformed, disfigured, malformed, mutated, mutation, extra arms, extra legs, fused fingers, too many fingers, cloned face, long neck, mutilated, robotic, cyborg, mechanical parts, text, watermark, signature, logo, cropped, out of frame, low quality, worst quality, jpeg artifacts, blurry, error, duplicate, morbid, ugly, blurry eyes, asymmetrical eyes, poorly drawn face, poorly drawn hands, fusion, oversaturated, futanari, futa, dickgirl, shemale, hermaphrodite, intersex, girl with penis, female with penis",
+      "clip": [
+        "13",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP文本编码"
+    }
+  },
+  "4": {
+    "inputs": {
+      "width": 1280,
+      "height": 1024,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "空Latent图像"
+    }
+  },
+  "5": {
+    "inputs": {
+      "seed": 42,
+      "steps": 28,
+      "cfg": 5.5,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "denoise": 1,
+      "model": [
+        "13",
+        0
+      ],
+      "positive": [
+        "174",
+        2
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "23",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "K采样器"
+    }
+  },
+  "6": {
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE解码"
+    }
+  },
+  "7": {
+    "inputs": {
+      "filename_prefix": "nsfw-aTo3D/2d-raw",
+      "images": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "保存 2D 原图"
+    }
+  },
+  "13": {
+    "inputs": {
+      "lora_name": "asanagi.safetensors",
+      "strength_model": 0.5,
+      "strength_clip": 0.5,
+      "model": [
+        "1",
+        0
+      ],
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "class_type": "LoraLoader",
+    "_meta": {
+      "title": "加载LoRA"
+    }
+  },
+  "17": {
+    "inputs": {
+      "string_a": [
+        "18",
+        0
+      ],
+      "string_b": "rating_explicit, masterpiece, best quality, amazing quality, absurdres, 1girl, black hair, short hair, petite, small breasts, purple eyes, heart pupils, pregnant, pregnant belly, 1boy, black hair, short hair, black eyes, muscular, correct anatomy, four limbs visible, collar, reverse cowgirl position, girl on top, sitting on lap, facing viewer, vaginal, sex, cum, cum in pussy, cum drip, hand on stomach, peeing, yellow urine",
+      "delimiter": ""
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "连接"
+    }
+  },
+  "18": {
+    "inputs": {
+      "value": "asanagi style"
+    },
+    "class_type": "PrimitiveString",
+    "_meta": {
+      "title": "字符串"
+    }
+  },
+  "19": {
+    "inputs": {
+      "image": "Hbybs.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "加载图像"
+    }
+  },
+  "20": {
+    "inputs": {
+      "pixels": [
+        "19",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE编码"
+    }
+  },
+  "21": {
+    "inputs": {
+      "empty_color": "0, 0, 0",
+      "empty_threshold": 0,
+      "images": [
+        "19",
+        0
+      ]
+    },
+    "class_type": "ImageBatchFilter",
+    "_meta": {
+      "title": "Image Batch Filter"
+    }
+  },
+  "22": {
+    "inputs": {
+      "a": [
+        "21",
+        1
+      ],
+      "b": "",
+      "operation": "a == b",
+      "case_sensitive": true
+    },
+    "class_type": "easy mathString",
+    "_meta": {
+      "title": "字符串比较"
+    }
+  },
+  "23": {
+    "inputs": {
+      "boolean": [
+        "22",
+        0
+      ],
+      "on_true": [
+        "20",
+        0
+      ],
+      "on_false": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "easy ifElse",
+    "_meta": {
+      "title": "是否判断"
+    }
+  },
+  "173": {
+    "inputs": {
+      "model": [
+        "13",
+        0
+      ],
+      "pos": [
+        "3",
+        0
+      ],
+      "neg": [
+        "3",
+        0
+      ],
+      "latent": [
+        "23",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "clip": [
+        "13",
+        1
+      ]
+    },
+    "class_type": "easy pipeIn",
+    "_meta": {
+      "title": "节点束输入"
+    }
+  },
+  "174": {
+    "inputs": {
+      "clip_skip": 0,
+      "optional_positive": [
+        "17",
+        0
+      ],
+      "positive_token_normalization": "none",
+      "positive_weight_interpretation": "A1111",
+      "optional_negative": "",
+      "negative_token_normalization": "none",
+      "negative_weight_interpretation": "A1111",
+      "a1111_prompt_style": false,
+      "conditioning_mode": "replace",
+      "average_strength": 1,
+      "old_cond_start": 0,
+      "old_cond_end": 1,
+      "new_cond_start": 0,
+      "new_cond_end": 1,
+      "pipe": [
+        "173",
+        0
+      ]
+    },
+    "class_type": "easy pipeEdit",
+    "_meta": {
+      "title": "Positive Encode (A1111 BREAK)"
+    }
+  },
+  "175": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 1,
+      "resolution_steps": 32,
+      "image": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "ImageScaleToTotalPixels",
+    "_meta": {
+      "title": "缩放至 1MP (32对齐)"
+    }
+  },
+  "176": {
+    "inputs": {
+      "image": [
+        "175",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "获取图像尺寸"
+    }
+  },
+  "177": {
+    "inputs": {
+      "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Qwen2.1 UNET (REDQW21 解锁版)"
+    }
+  },
+  "178": {
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Qwen2.1 CLIP (Qwen3VL-8B)"
+    }
+  },
+  "179": {
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Qwen2.1 VAE"
+    }
+  },
+  "180": {
+    "inputs": {
+      "prompt": "Convert this image into a high-end 3D anime CGI render in Blender and Unreal Engine 5 style. Keep the exact same composition, camera angle, character poses, anatomy, hair colors, hairstyles, eye colors, breast sizes, facial expressions, fluids, and background completely unchanged. Re-render all characters and surfaces with dreamy smooth polished 3D skin, soft subsurface scattering, subtle wet oily skin highlights, sculpted 3D hair strands, and rich cinematic 3D lighting.",
+      "negative_prompt": "",
+      "resolution": 1024,
+      "clip": [
+        "178",
+        0
+      ],
+      "images.image_1": [
+        "175",
+        0
+      ],
+      "vae": [
+        "179",
+        0
+      ]
+    },
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "Qwen2.1 转 3D 编码 (Prompt)"
+    }
+  },
+  "181": {
+    "inputs": {
+      "width": [
+        "176",
+        0
+      ],
+      "height": [
+        "176",
+        1
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "Qwen2.1 空 Latent"
+    }
+  },
+  "182": {
+    "inputs": {
+      "seed": 918361385926385,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "177",
+        0
+      ],
+      "positive": [
+        "180",
+        0
+      ],
+      "negative": [
+        "180",
+        1
+      ],
+      "latent_image": [
+        "181",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "Qwen2.1 转 3D 采样 (25步/CFG 1)"
+    }
+  },
+  "183": {
+    "inputs": {
+      "samples": [
+        "182",
+        0
+      ],
+      "vae": [
+        "179",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "Qwen2.1 VAE 解码"
+    }
+  },
+  "184": {
+    "inputs": {
+      "compare_view": {
+        "__value__": [
+          "",
+          ""
+        ]
+      },
+      "image_a": [
+        "6",
+        0
+      ],
+      "image_b": [
+        "183",
+        0
+      ]
+    },
+    "class_type": "ImageCompare",
+    "_meta": {
+      "title": "2D 原图 vs 3D 成品对比"
+    }
+  },
+  "185": {
+    "inputs": {
+      "filename_prefix": "nsfw-aTo3D/3d-tag",
+      "images": [
+        "183",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "保存 3D 成品图"
+    }
+  }
+}

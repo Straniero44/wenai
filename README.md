@@ -74,9 +74,9 @@ wenai/
 │   ├── WORKFLOW.md       # 工作流说明：节点结构 / 使用方法 / 注意事项
 │   ├── nsfw-3dA-tag-v1.0.json / -raw.json
 │   ├── nsfw-3dA-nl-v1.0.json / -raw.json
+│   ├── nsfw-3dR-v1.0.json / -raw.json
 │   ├── nsfw-aTo3D-tag-v1.0.json / -raw.json
 │   ├── nsfw-aTo3D-nl-v1.0.json / -raw.json
-│   ├── nsfw-3dR-v1.0.json / -raw.json
 │   └── （-raw 后缀为 UI 格式，不带为 API 格式）
 └── assets/
     ├── sensitivity.md    # TA 的敏感度档案（星级制，随互动成长）

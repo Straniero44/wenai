@@ -36,22 +36,22 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 
 ### 3. Skill 版本选择
 
-本模板提供三份生图规则不同的 Skill 变体：
+本模板提供三份生图规则不同的 Skill 变体，覆盖二次元 3D 与三次元 3D 两种风格：
 
-- `SKILL.3dA.tag.md`：Danbooru 标签风格，适配 3dA tag v1.0 工作流
-- `SKILL.3dA.nl.md`：自然语言描述风格，适配 3dA nl v1.0 工作流
+- `SKILL.3dA.tag.md`：二次元 3D · Danbooru 标签风格，适配 3dA tag v1.0 工作流
+- `SKILL.3dA.nl.md`：二次元 3D · 自然语言描述风格，适配 3dA nl v1.0 工作流
 - `SKILL.3dR.md`：三次元 3D 版，适配 3dR v1.0 工作流
 
 当前 `SKILL.md` 与 `SKILL.3dA.tag.md` 一致；使用 3dA nl v1.0 时，请将 `SKILL.md` 替换为 `SKILL.3dA.nl.md`；**使用三次元 3D 时，请将 `SKILL.md` 替换为 `SKILL.3dR.md`**。
 
 ### 4. 生图环境
 
-本 skill 的生图流程适配 **ComfyUI** 环境，生图工作流涵盖**二次元 3D（anime 3D）**与**三次元 3D**两种风格——基于 Nova Anime3D XL / Nova 3DCG AM / MOSS Image 模型与 Danbooru 标签 / 自然语言体系，提供三个版本：
+本 skill 的生图流程适配 **ComfyUI** 环境，生图工作流涵盖**二次元 3D（anime 3D）** 与 **三次元 3D** 两种风格——基于 Nova Anime3D XL / Nova 3DCG AM / MOSS Image 模型与 Danbooru 标签 / 自然语言体系，提供三个版本：
 
 - **3dA tag v1.0（`nsfw-3dA-tag-v1.0.json`，当前使用）**：Nova Anime3D XL 模型，质量前缀 `masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered`
 - **3dA nl v1.0（`nsfw-3dA-nl-v1.0.json`，自然语言版）**：Nova 3DCG AM 模型，质量前缀 `masterpiece, best quality, score_9, score_8, score_7, year 2025, newest, highres, absurdres, very aesthetic, 3d, rendered, cgi`
 - **3dR v1.0（`nsfw-3dR-v1.0.json`，三次元 3D）**：MOSS Image 生成真人底图并叠加 Blender3D 渲染 LoRA，输出 `nsfw-real/image-mt-3d`；使用三次元 3D 时 skill 用 `SKILL.3dR.md`
-- 3dA tag v1.0 提示词采用 Danbooru 标签风格；使用 3dA nl v1.0 时，需将 SKILL.md 替换为 SKILL.3dA.nl.md（自然语言版）
+- 3dA tag v1.0 提示词采用 Danbooru 标签风格（二次元 3D）；3dA nl v1.0 采用自然语言描述（二次元 3D），使用时需将 `SKILL.md` 替换为 `SKILL.3dA.nl.md`；3dR v1.0 为三次元 3D，使用时需将 `SKILL.md` 替换为 `SKILL.3dR.md`
 - 女主固定特征标签 / 固定特征自然语言描述需与你的 LoRA / 人设保持一致，保证出图形象统一
 - 工作流文件均位于 `workflows/` 目录：不带 `-raw` 后缀的为 **API 格式**（Agent 对接用），带 `-raw` 后缀的为 **UI 格式**（可在 ComfyUI 界面中直接导入显示），详见 `workflows/WORKFLOW.md`
 - 另有两条**二次元转 3D 工具流**：`nsfw-aTo3D-tag-v1.0.json` 与 `nsfw-aTo3D-nl-v1.0.json`

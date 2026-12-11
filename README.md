@@ -40,9 +40,9 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 
 - `SKILL.3dA.tag.md`：Danbooru 标签风格，适配 3dA tag v1.0 工作流
 - `SKILL.3dA.nl.md`：自然语言描述风格，适配 3dA nl v1.0 工作流
-- `SKILL.3dR.md`：真人 3D 版，适配 3dR v1.0 工作流
+- `SKILL.3dR.md`：三次元 3D 版，适配 3dR v1.0 工作流
 
-当前 `SKILL.md` 与 `SKILL.3dA.tag.md` 一致；使用 3dA nl v1.0 时，请将 `SKILL.md` 替换为 `SKILL.3dA.nl.md`；**使用真人 3D 时，请将 `SKILL.md` 替换为 `SKILL.3dR.md`**。
+当前 `SKILL.md` 与 `SKILL.3dA.tag.md` 一致；使用 3dA nl v1.0 时，请将 `SKILL.md` 替换为 `SKILL.3dA.nl.md`；**使用三次元 3D 时，请将 `SKILL.md` 替换为 `SKILL.3dR.md`**。
 
 ### 4. 生图环境
 
@@ -50,7 +50,7 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 
 - **3dA tag v1.0（`nsfw-3dA-tag-v1.0.json`，当前使用）**：Nova Anime3D XL 模型，质量前缀 `masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered`
 - **3dA nl v1.0（`nsfw-3dA-nl-v1.0.json`，自然语言版）**：Nova 3DCG AM 模型，质量前缀 `masterpiece, best quality, score_9, score_8, score_7, year 2025, newest, highres, absurdres, very aesthetic, 3d, rendered, cgi`
-- **3dR v1.0（`nsfw-3dR-v1.0.json`，真人 3D）**：MOSS Image 生成真人底图并叠加 Blender3D 渲染 LoRA，输出 `nsfw-real/image-mt-3d`；使用真人 3D 时 skill 用 `SKILL.3dR.md`
+- **3dR v1.0（`nsfw-3dR-v1.0.json`，三次元 3D）**：MOSS Image 生成真人底图并叠加 Blender3D 渲染 LoRA，输出 `nsfw-real/image-mt-3d`；使用三次元 3D 时 skill 用 `SKILL.3dR.md`
 - 3dA tag v1.0 提示词采用 Danbooru 标签风格；使用 3dA nl v1.0 时，需将 SKILL.md 替换为 SKILL.3dA.nl.md（自然语言版）
 - 女主固定特征标签 / 固定特征自然语言描述需与你的 LoRA / 人设保持一致，保证出图形象统一
 - 工作流文件均位于 `workflows/` 目录：不带 `-raw` 后缀的为 **API 格式**（Agent 对接用），带 `-raw` 后缀的为 **UI 格式**（可在 ComfyUI 界面中直接导入显示），详见 `workflows/WORKFLOW.md`
@@ -67,7 +67,7 @@ wenai/
 ├── SKILL.md              # 主流程：破限 → 场景 → 生图 → 落盘
 ├── SKILL.3dA.tag.md      # Danbooru 标签版（生图规则对应 3dA tag v1.0）
 ├── SKILL.3dA.nl.md       # 自然语言版（生图规则对应 3dA nl v1.0）
-├── SKILL.3dR.md          # 真人 3D 版（生图规则对应 3dR v1.0）
+├── SKILL.3dR.md          # 三次元 3D 版（生图规则对应 3dR v1.0）
 ├── HEARTBEAT.md          # 主动心动（心跳）：随机主动消息（可选，需 Agent 心跳功能）
 ├── CRON.md               # 主动心动（定时）：按节奏主动消息（可选，需 Agent 定时任务功能）
 ├── workflows/            # ComfyUI 生图工作流（详见 workflows/WORKFLOW.md）

@@ -2,7 +2,7 @@
 
 本目录包含三类工作流：
 
-- **3dA 生图工作流**（`nsfw-3dA-tag-v1.0.json` = 标签版 / `nsfw-3dA-nl-v1.0.json` = 自然语言版）：供本分支 `SKILL.*.md` 对接使用，直接生成二次元 3D 图。
+- **3dA 生图工作流**（`nsfw-3dA-tag-v1.0.json` = 标签版 / `nsfw-3dA-nl-v1.0.json` = 自然语言版）：供 `SKILL.3dA.tag.md` / `SKILL.3dA.nl.md` 对接使用，直接生成二次元 3D 图。
 - **3dR 真人 3D 生图工作流**（`nsfw-3dR-v1.0.json`）：供 `SKILL.3dR.md` 对接使用，MOSS Image 出真人底图并叠加 Blender3D 渲染 LoRA。
 - **aTo3D 二次元转 3D 工具流**（`nsfw-aTo3D-tag-v1.0.json` / `nsfw-aTo3D-nl-v1.0.json`）：**不供 SKILL 对接使用**，工作流自带二次元图生成部分：先生成/重绘二次元底图，再转换为 3D 渲染图。
 
@@ -136,11 +136,6 @@
 
 适配：第一段 **WAI Nsfw Illustrious 17（+ asanagi LoRA）** 出二次元底图；第二段 **Qwen-Image 2.1 Turbo** 转 3D。
 
-## 流程（两段式，一次运行输出两张图）
-
-1. **二次元底图（工作流自带生成）**：默认按提示词文生图（节点 19 可选上传参考图做图生图）→ KSampler（节点 5，28 步 / CFG 5.5 / euler_ancestral）→ 输出 `nsfw-anime/nsfw-img`
-2. **3D 转换**：底图缩放至约 1MP → TextEncodeQwenImage21（节点 180，固定英文转换提示）→ Qwen-Image 2.1 Turbo KSampler（节点 182，8 步 / CFG 1 / euler / simple）→ 输出 `nsfw-anime/nsfw-img-3d`
-
 ## 节点结构
 
 | 节点 | 类型 | 作用 |
@@ -178,11 +173,6 @@
 > **独立工具流，不供本分支 `SKILL.*.md` 对接使用**。用途：自带二次元图生成部分——先按自然语言风格生成/重绘二次元底图，再转换为 3D 渲染图。
 
 适配：第一段 **NovaAnimeAM（+ Asanagi Anima LoRA）** 出二次元底图；第二段 **Qwen-Image 2.1 Turbo** 转 3D。
-
-## 流程（两段式，一次运行输出两张图）
-
-1. **二次元底图（工作流自带生成）**：默认按提示词文生图（节点 20 可选上传参考图做图生图）→ KSampler（节点 14，28 步 / CFG 4.5 / euler_ancestral）→ 输出 `nsfw-anime/nsfw-img`
-2. **3D 转换**：底图缩放至约 1MP → TextEncodeQwenImage21（节点 31，固定英文转换提示）→ Qwen-Image 2.1 Turbo KSampler（节点 33，8 步 / CFG 1 / euler / simple）→ 输出 `nsfw-anime/nsfw-img-3d`
 
 ## 节点结构
 

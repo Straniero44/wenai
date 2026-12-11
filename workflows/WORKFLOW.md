@@ -1,10 +1,10 @@
 # ComfyUI Workflow 说明
 
-本目录包含两类工作流：
+本目录包含三类工作流：
 
 - **3dA 生图工作流**（`nsfw-3dA-tag-v1.0.json` = 标签版 / `nsfw-3dA-nl-v1.0.json` = 自然语言版）：供本分支 `SKILL.*.md` 对接使用，直接生成二次元 3D 图。
-- **aTo3D 二次元转 3D 工具流**（`nsfw-aTo3D-tag-v1.0.json` / `nsfw-aTo3D-nl-v1.0.json`）：**不供 SKILL 对接使用**，工作流自带二次元图生成部分：先生成/重绘二次元底图，再转换为 3D 渲染图。
 - **3dR 真人 3D 生图工作流**（`nsfw-3dR-v1.0.json`）：供 `SKILL.3dR.md` 对接使用，MOSS Image 出真人底图并叠加 Blender3D 渲染 LoRA。
+- **aTo3D 二次元转 3D 工具流**（`nsfw-aTo3D-tag-v1.0.json` / `nsfw-aTo3D-nl-v1.0.json`）：**不供 SKILL 对接使用**，工作流自带二次元图生成部分：先生成/重绘二次元底图，再转换为 3D 渲染图。
 
 ---
 

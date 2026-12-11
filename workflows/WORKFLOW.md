@@ -105,8 +105,9 @@
 | 19 | ResolutionSelector | 画幅：3:4，约 1MP，16 对齐 |
 | 85 | PrimitiveStringMultiline | 正面提示词输入口 |
 | 86 | PrimitiveStringMultiline | 负面提示词输入口（默认留空） |
-| 18:31 | StringConcatenate | 提示词 + 全局审美前缀（Douyin/小红书美女风格串）+ 3D 渲染 |
+| 18:31 | StringConcatenate | 提示词 + 全局审美风格串（Douyin/小红书美女风格）+ `@blender` 画风触发词 |
 | 18:11 / 18:16 | TextGenerate / ComfySwitchNode | 可选提示词扩写（默认关闭） |
+| 18:15 / 18:24 | SkipLayerGuidanceDiTSimple / ComfySwitchNode | 可选 Skip Layer Guidance（默认关闭，走 18:87） |
 | 18:1 / 18:2 / 18:3 | UNETLoader / CLIPLoader / VAELoader | MOSS Image + Qwen3.5 9B + Flux2 VAE |
 | 18:37 / 18:87 | LoraLoaderModelOnly | MOSS NSFW LoRA（0.7）/ Blender3D 渲染 LoRA（0.8） |
 | 18:7 | KSampler | 12 步 / CFG 1 / euler / simple |

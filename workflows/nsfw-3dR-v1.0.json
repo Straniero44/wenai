@@ -34,7 +34,7 @@
   },
   "86": {
     "inputs": {
-      "value": "@blender"
+      "value": ""
     },
     "class_type": "PrimitiveStringMultiline",
     "_meta": {
@@ -287,7 +287,7 @@
         "18:13",
         0
       ],
-      "string_b": "\nGlobal character aesthetic:\nBreathtakingly beautiful young Chinese women, Douyin and Xiaohongshu beauty aesthetic, ulzzang, every woman has an attractive and well-proportioned feminine figure, golden body proportions, small head-to-body ratio, long leg-to-body ratio, long slender legs, graceful swan neck, elegant posture, and alluring body curves. Every woman has flawless milky-white porcelain skin from head to toe, pale snow-white skin tone across the entire body, smooth airbrushed skin texture, dewy glass skin makeup with soft highlighter glow on cheeks and nose tip.\nStrikingly handsome young Chinese men, refined East Asian male model aesthetic, every man has a very tall, towering stature and a solid, well-built muscular masculine frame, small head-to-body ratio, very long strong legs, broad well-muscled shoulders, firm sculpted chest, strong toned arms, well-defined V-tapered torso, and a confident, upright posture. Every man has sharp chiseled facial features, a defined jawline, deep expressive eyes, neat stylish hair, and clear healthy skin with natural masculine skin texture across the entire body.",
+      "string_b": "\nGlobal character aesthetic:\nBreathtakingly beautiful young Chinese women, Douyin and Xiaohongshu beauty aesthetic, ulzzang, every woman has an attractive and well-proportioned feminine figure, golden body proportions, small head-to-body ratio, long leg-to-body ratio, long slender legs, graceful swan neck, elegant posture, and alluring body curves. Every woman has flawless milky-white porcelain skin from head to toe, pale snow-white skin tone across the entire body, smooth airbrushed skin texture, dewy glass skin makeup with soft highlighter glow on cheeks and nose tip.\nStrikingly handsome young Chinese men, refined East Asian male model aesthetic, every man has a very tall, towering stature and a solid, well-built muscular masculine frame, small head-to-body ratio, very long strong legs, broad well-muscled shoulders, firm sculpted chest, strong toned arms, well-defined V-tapered torso, and a confident, upright posture. Every man has sharp chiseled facial features, a defined jawline, deep expressive eyes, neat stylish hair, and clear healthy skin with natural masculine skin texture across the entire body.\n\n@blender",
       "delimiter": ""
     },
     "class_type": "StringConcatenate",

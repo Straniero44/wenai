@@ -108,7 +108,8 @@ LoadImage 已移除，纯文生图：正面提示词（节点 85）→ 可选 Te
 |---|---|---|
 | 19 | ResolutionSelector | 画幅：3:4，约 1MP，16 对齐 |
 | 85 | PrimitiveStringMultiline | 正面提示词输入口 |
-| 86 | PrimitiveStringMultiline | 负向提示词（`@blender`） |
+| 86 | PrimitiveStringMultiline | 负向提示词（已清空，`@blender` 已移到节点 18:31） |
+| 18:31 | StringConcatenate | 固定通用提示词串；末尾紧跟 `@blender`（与上文空一行） |
 | 18:11 / 18:16 | TextGenerate / ComfySwitchNode | 可选提示词扩写（默认关闭） |
 | 18:1 / 18:2 / 18:3 | UNETLoader / CLIPLoader / VAELoader | MOSS Image + Qwen3.5 9B + Flux2 VAE |
 | 18:37 / 18:87 | LoraLoaderModelOnly | MOSS NSFW LoRA（0.7）/ Blender3D 渲染 LoRA（0.8） |
@@ -119,7 +120,7 @@ LoadImage 已移除，纯文生图：正面提示词（节点 85）→ 可选 Te
 ## 使用方法
 
 1. 导入 JSON，确认模型：MOSS Image、Qwen3.5 9B、Flux2 VAE、MOSS NSFW LoRA、Blender3D 渲染 LoRA
-2. 节点 85 写真人写实提示词；节点 86 为负向（`@blender`）
+2. 节点 85 写真人写实提示词；节点 86 负向已清空，`@blender` 已并入节点 18:31 的固定串末尾（空一行）
 3. 画幅在节点 19 调整（默认 3:4 / 约 1MP）
 4. Agent 对接：comfy 插件配置 `workflowPath` 指向本文件，`promptNodeId: 85`，`promptInputName: value`（使用真人 3D 时 skill 用 `SKILL.3dR.md`）
 

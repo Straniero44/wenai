@@ -8,7 +8,7 @@
 
 ---
 
-# 生图工作流 3dA tag v1.0（nsfw-3dA-tag-v1.0.json）
+# 二次元生图工作流 3dA tag v1.0（nsfw-3dA-tag-v1.0.json）
 
 > **当前使用版本（二次元 3D 标签版）**。
 
@@ -46,7 +46,7 @@
 
 ---
 
-# 生图工作流 3dA nl v1.0（nsfw-3dA-nl-v1.0.json）
+# 二次元生图工作流 3dA nl v1.0（nsfw-3dA-nl-v1.0.json）
 
 > **自然语言版（二次元 3D）**。
 

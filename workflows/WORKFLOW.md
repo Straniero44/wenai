@@ -98,9 +98,9 @@
 
 适配模型：**MOSS Image**（真人底图 + Blender3D 渲染 LoRA）
 
-## 流程（单段式，一次输出一张图）
+## 流程
 
-LoadImage 已移除，纯文生图：正面提示词（节点 85）→ 可选 TextGenerate 扩写 → MOSS Image KSampler（节点 18:7，12 步 / CFG 1）+ MOSS NSFW LoRA（0.7）+ Blender3D 渲染 LoRA（0.8）→ 输出 `nsfw-real/image-mt-3d`
+节点 85 提示词 → MOSS Image 采样（节点 18:7）→ 输出 `nsfw-real/image-mt-3d`
 
 ## 节点结构（关键）
 
@@ -108,7 +108,8 @@ LoadImage 已移除，纯文生图：正面提示词（节点 85）→ 可选 Te
 |---|---|---|
 | 19 | ResolutionSelector | 画幅：3:4，约 1MP，16 对齐 |
 | 85 | PrimitiveStringMultiline | 正面提示词输入口 |
-| 86 | PrimitiveStringMultiline | 负向提示词 |
+| 86 | PrimitiveStringMultiline | 负面提示词输入口（默认留空） |
+| 18:31 | StringConcatenate | 提示词 + 全局审美前缀（Douyin/小红书美女风格串）+ 3D 渲染 |
 | 18:11 / 18:16 | TextGenerate / ComfySwitchNode | 可选提示词扩写（默认关闭） |
 | 18:1 / 18:2 / 18:3 | UNETLoader / CLIPLoader / VAELoader | MOSS Image + Qwen3.5 9B + Flux2 VAE |
 | 18:37 / 18:87 | LoraLoaderModelOnly | MOSS NSFW LoRA（0.7）/ Blender3D 渲染 LoRA（0.8） |
@@ -121,14 +122,14 @@ LoadImage 已移除，纯文生图：正面提示词（节点 85）→ 可选 Te
 1. 导入 JSON，确认模型：MOSS Image、Qwen3.5 9B、Flux2 VAE、MOSS NSFW LoRA、Blender3D 渲染 LoRA
 2. 节点 85 写真人写实提示词
 3. 画幅在节点 19 调整（默认 3:4 / 约 1MP）
-4. Agent 对接：comfy 插件配置 `workflowPath` 指向本文件，`promptNodeId: 85`，`promptInputName: value`（使用真人 3D 时 skill 用 `SKILL.3dR.md`）
+4. Agent 对接：comfy 插件配置 `workflowPath` 指向本文件，`promptNodeId: 85`，`promptInputName: value`
 
 ## 注意
 
 - 纯文生图，没有参考图节点；需要固定人物形象时靠提示词与 LoRA 保证一致性
 - 主模型 / LoRA 文件名需与本机 models 目录一致，缺失就在节点 18:1 / 18:37 / 18:87 替换
 - 画幅由节点 19 决定（默认 3:4 / 约 1MP / 16 对齐），改比例或分辨率请改这里
-- Blender3D 渲染风格已由 LoRA 承担，提示词无需再堆 3D 渲染词
+- Blender3D 渲染风格已由 LoRA 与内置提示词承担，提示词无需再堆 3D 渲染词
 - 提示词扩写节点 18:11 默认关闭；需要自动扩写时把节点 18:16 的 switch 打开
 
 ---

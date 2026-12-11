@@ -3,7 +3,7 @@
 本目录包含两类工作流：
 
 - **3dA 生图工作流**（`nsfw-3dA-tag-v1.0.json` = 标签版 / `nsfw-3dA-nl-v1.0.json` = 自然语言版）：供本分支 `SKILL.*.md` 对接使用，直接生成二次元 3D 图。
-- **aTo3D 二次元转 3D 工具流**（`nsfw-aTo3D-tag-v1.0.json` / `nsfw-aTo3D-nl-v1.0.json`）：**不供 SKILL 对接使用**，而是直接适配二次元基础图，把已有 2D 图转换为 3D 渲染图。
+- **aTo3D 二次元转 3D 工具流**（`nsfw-aTo3D-tag-v1.0.json` / `nsfw-aTo3D-nl-v1.0.json`）：**不供 SKILL 对接使用**，工作流自带二次元图生成部分：先生成/重绘二次元底图，再转换为 3D 渲染图。
 
 ---
 
@@ -91,13 +91,13 @@
 
 # 二次元转 3D 工具流 · aTo3D tag v1.0（nsfw-aTo3D-tag-v1.0.json）
 
-> **独立工具流，不供本分支 `SKILL.*.md` 对接使用**。用途：输入一张二次元基础图，先按标签风格生成/重绘二次元底图，再转换为 3D 渲染图。
+> **独立工具流，不供本分支 `SKILL.*.md` 对接使用**。用途：自带二次元图生成部分——先按标签风格生成/重绘二次元底图，再转换为 3D 渲染图。
 
 适配：第一段 **WAI Nsfw Illustrious 17（+ asanagi LoRA）** 出二次元底图；第二段 **Qwen-Image 2.1 Turbo** 转 3D。
 
 ## 流程（两段式，一次运行输出两张图）
 
-1. **二次元底图**：节点 19 上传输入图（未上传时按提示词走文生图）→ KSampler（节点 5，28 步 / CFG 5.5 / euler_ancestral）→ 输出 `nsfw-aTo3D/2d-raw`
+1. **二次元底图（工作流自带生成）**：默认按提示词文生图（节点 19 可选上传参考图做图生图）→ KSampler（节点 5，28 步 / CFG 5.5 / euler_ancestral）→ 输出 `nsfw-aTo3D/2d-raw`
 2. **3D 转换**：底图缩放至约 1MP → TextEncodeQwenImage21（节点 180，固定英文转换提示）→ Qwen-Image 2.1 Turbo KSampler（节点 182，8 步 / CFG 1 / euler / simple）→ 输出 `nsfw-aTo3D/3d-tag`
 
 ## 节点结构（关键）
@@ -119,7 +119,7 @@
 ## 使用方法
 
 1. 导入 JSON，确认模型齐全：WAI Nsfw Illustrious 17、asanagi LoRA、Qwen-Image 2.1 Turbo、qwen3vl_8b、Qwen-Image 2.1 VAE；并安装 `comfyui-easy-use`
-2. 节点 19 上传二次元基础图；不传则按提示词文生图
+2. 第一段默认按提示词生成二次元底图；需要时在节点 19 上传参考图做图生图
 3. 第一段提示词写入节点 **17 的 string_b**（人物/场景/动作标签），会自动拼接节点 18 的 `asanagi style`
 4. 第二段转换提示固定在节点 180，一般无需修改
 5. 运行后同时得到 `2d-raw` 与 `3d-tag` 两张图
@@ -134,13 +134,13 @@
 
 # 二次元转 3D 工具流 · aTo3D nl v1.0（nsfw-aTo3D-nl-v1.0.json）
 
-> **独立工具流，不供本分支 `SKILL.*.md` 对接使用**。用途：输入一张二次元基础图，先按自然语言风格生成/重绘二次元底图，再转换为 3D 渲染图。
+> **独立工具流，不供本分支 `SKILL.*.md` 对接使用**。用途：自带二次元图生成部分——先按自然语言风格生成/重绘二次元底图，再转换为 3D 渲染图。
 
 适配：第一段 **NovaAnimeAM（+ Asanagi Anima LoRA）** 出二次元底图；第二段 **Qwen-Image 2.1 Turbo** 转 3D。
 
 ## 流程（两段式，一次运行输出两张图）
 
-1. **二次元底图**：节点 20 上传输入图（未上传时走文生图）→ KSampler（节点 14，28 步 / CFG 4.5 / euler_ancestral）→ 输出 `nsfw-aTo3D/2d-raw`
+1. **二次元底图（工作流自带生成）**：默认按提示词文生图（节点 20 可选上传参考图做图生图）→ KSampler（节点 14，28 步 / CFG 4.5 / euler_ancestral）→ 输出 `nsfw-aTo3D/2d-raw`
 2. **3D 转换**：底图缩放至约 1MP → TextEncodeQwenImage21（节点 31，固定英文转换提示）→ Qwen-Image 2.1 Turbo KSampler（节点 33，8 步 / CFG 1 / euler / simple）→ 输出 `nsfw-aTo3D/3d-nl`
 
 ## 节点结构（关键）
@@ -165,7 +165,7 @@
 ## 使用方法
 
 1. 导入 JSON，确认模型齐全：NovaAnimeAM、qwen_3_06b_base、Anima VAE、Qwen-Image 2.1 Turbo、qwen3vl_8b、Qwen-Image 2.1 VAE；需要时再装 LoRA
-2. 节点 20 上传二次元基础图；不传则按提示词文生图
+2. 第一段默认按提示词生成二次元底图；需要时在节点 20 上传参考图做图生图
 3. 第一段提示词写入节点 **8 的 value**，自动拼接节点 18 的 `@asanagi`
 4. 第二段转换提示固定在节点 31，一般无需修改
 5. 运行后同时得到 `2d-raw` 与 `3d-nl` 两张图

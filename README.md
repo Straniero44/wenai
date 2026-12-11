@@ -54,8 +54,8 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 - 工作流文件均位于 `workflows/` 目录：不带 `-raw` 后缀的为 **API 格式**（Agent 对接用），带 `-raw` 后缀的为 **UI 格式**（可在 ComfyUI 界面中直接导入显示），详见 `workflows/WORKFLOW.md`
 - 另有两条**二次元转 3D 工具流**：`nsfw-aTo3D-tag-v1.0.json` 与 `nsfw-aTo3D-nl-v1.0.json`
   - ⚠️ 它们**不适用于本分支的 `SKILL.*.md`**：skill 的生图规则只对应 3dA tag / 3dA nl
-  - 用途是**直接适配二次元基础图**：输入一张 2D 图，先按对应风格生成/重绘二次元底图，再用 Qwen-Image 2.1 Turbo 转换为 3D 渲染图，一次输出 `2d-raw` 与 `3d-*` 两张
-  - 适合已有二次元图需要转 3D 时作为独立工具流单独调用，不参与 skill 的自动生图流程，详见 `workflows/WORKFLOW.md`
+  - 工作流**自带二次元图生成部分**：先按对应风格生成/重绘二次元底图，再用 Qwen-Image 2.1 Turbo 转换为 3D 渲染图，一次输出 `2d-raw` 与 `3d-*` 两张
+  - 适合需要「从二次元到 3D」完整出图时作为独立工具流单独调用，不参与 skill 的自动生图流程，详见 `workflows/WORKFLOW.md`
 - 请将 `image_generate` 指向你的 ComfyUI 服务并加载对应工作流
 
 ## 📁 目录结构

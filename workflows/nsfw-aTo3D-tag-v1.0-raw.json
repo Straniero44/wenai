@@ -1318,7 +1318,7 @@
           ]
         }
       ],
-      "title": "Qwen2.1 转 3D 采样 (25步/CFG 1)",
+      "title": "Qwen2.1 转 3D 采样 (8步/CFG 1)",
       "widgets_values": [
         918361385926385,
         "randomize",
@@ -1450,10 +1450,10 @@
       ],
       "title": "保存 3D 成品图",
       "widgets_values": [
-        "nsfw-aTo3D/3d-tag"
+        "nsfw-anime/nsfw-img-3d"
       ],
       "widgets_values_named": {
-        "filename_prefix": "nsfw-aTo3D/3d-tag"
+        "filename_prefix": "nsfw-anime/nsfw-img-3d"
       }
     }
   ],
@@ -1755,6 +1755,22 @@
       "IMAGE"
     ],
     [
+      445,
+      6,
+      0,
+      184,
+      0,
+      "IMAGE"
+    ],
+    [
+      446,
+      183,
+      0,
+      184,
+      1,
+      "IMAGE"
+    ],
+    [
       434,
       178,
       0,
@@ -1777,22 +1793,6 @@
       180,
       4,
       "VAE"
-    ],
-    [
-      445,
-      6,
-      0,
-      184,
-      0,
-      "IMAGE"
-    ],
-    [
-      446,
-      183,
-      0,
-      184,
-      1,
-      "IMAGE"
     ]
   ],
   "groups": [
@@ -1814,8 +1814,8 @@
     "ds": {
       "scale": 0.7223333333333357,
       "offset": [
-        -1802.581258969945,
-        344.6483516197123
+        -2551.08168686385,
+        281.88882545982506
       ]
     },
     "frontendVersion": "1.61.16",

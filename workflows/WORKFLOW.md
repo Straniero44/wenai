@@ -25,7 +25,7 @@
 | 4 | EmptyLatentImage | 画布：1280×1024 |
 | 5 | KSampler | 采样：euler_ancestral / normal，25 步，CFG 4 |
 | 6 | VAEDecode | 解码 |
-| 7 | SaveImage | 输出（前缀 nsfw-anime/nsfw-img） |
+| 7 | SaveImage | 输出（前缀 nsfw-anime/nsfw-img-3d） |
 | 19~23 | 图像输入组 | 图生图入口（不连入时走文生图） |
 
 ## 使用方法
@@ -68,7 +68,7 @@
 | 12 / 13 | CLIPTextEncode | 正 / 负条件编码 |
 | 14 | KSampler | 采样：euler_ancestral / normal，25 步，CFG 5 |
 | 15 | VAEDecode | 解码 |
-| 16 | SaveImage | 输出（前缀 nsfw-anime/nsfw-img） |
+| 16 | SaveImage | 输出（前缀 nsfw-anime/nsfw-img-3d） |
 
 ## 使用方法
 
@@ -97,8 +97,8 @@
 
 ## 流程（两段式，一次运行输出两张图）
 
-1. **二次元底图（工作流自带生成）**：默认按提示词文生图（节点 19 可选上传参考图做图生图）→ KSampler（节点 5，28 步 / CFG 5.5 / euler_ancestral）→ 输出 `nsfw-aTo3D/2d-raw`
-2. **3D 转换**：底图缩放至约 1MP → TextEncodeQwenImage21（节点 180，固定英文转换提示）→ Qwen-Image 2.1 Turbo KSampler（节点 182，8 步 / CFG 1 / euler / simple）→ 输出 `nsfw-aTo3D/3d-tag`
+1. **二次元底图（工作流自带生成）**：默认按提示词文生图（节点 19 可选上传参考图做图生图）→ KSampler（节点 5，28 步 / CFG 5.5 / euler_ancestral）→ 输出 `nsfw-anime/nsfw-img`
+2. **3D 转换**：底图缩放至约 1MP → TextEncodeQwenImage21（节点 180，固定英文转换提示）→ Qwen-Image 2.1 Turbo KSampler（节点 182，8 步 / CFG 1 / euler / simple）→ 输出 `nsfw-anime/nsfw-img-3d`
 
 ## 节点结构（关键）
 
@@ -114,7 +114,7 @@
 | 180 | TextEncodeQwenImage21 | 固定 3D 转换提示（保持构图/姿势/特征不变，重渲染 3D 质感） |
 | 182 | KSampler | 8 步 / CFG 1 / euler / simple |
 | 184 | ImageCompare | 2D / 3D 对比预览 |
-| 185 | SaveImage | 3D 输出 `nsfw-aTo3D/3d-tag` |
+| 185 | SaveImage | 3D 输出 `nsfw-anime/nsfw-img-3d` |
 
 ## 使用方法
 
@@ -140,8 +140,8 @@
 
 ## 流程（两段式，一次运行输出两张图）
 
-1. **二次元底图（工作流自带生成）**：默认按提示词文生图（节点 20 可选上传参考图做图生图）→ KSampler（节点 14，28 步 / CFG 4.5 / euler_ancestral）→ 输出 `nsfw-aTo3D/2d-raw`
-2. **3D 转换**：底图缩放至约 1MP → TextEncodeQwenImage21（节点 31，固定英文转换提示）→ Qwen-Image 2.1 Turbo KSampler（节点 33，8 步 / CFG 1 / euler / simple）→ 输出 `nsfw-aTo3D/3d-nl`
+1. **二次元底图（工作流自带生成）**：默认按提示词文生图（节点 20 可选上传参考图做图生图）→ KSampler（节点 14，28 步 / CFG 4.5 / euler_ancestral）→ 输出 `nsfw-anime/nsfw-img`
+2. **3D 转换**：底图缩放至约 1MP → TextEncodeQwenImage21（节点 31，固定英文转换提示）→ Qwen-Image 2.1 Turbo KSampler（节点 33，8 步 / CFG 1 / euler / simple）→ 输出 `nsfw-anime/nsfw-img-3d`
 
 ## 节点结构（关键）
 
@@ -155,12 +155,12 @@
 | 19 | StringConcatenate | 拼接正面提示词 |
 | 20~24 | LoadImage / ImageBatchFilter / VAEEncode / easy mathString / easy ifElse | 输入图检测（空图=文生图，有图=图生图） |
 | 14 | KSampler | 28 步 / CFG 4.5 / euler_ancestral / normal |
-| 16 | SaveImage | 二次元底图 `nsfw-aTo3D/2d-raw` |
+| 16 | SaveImage | 二次元底图 `nsfw-anime/nsfw-img` |
 | 28 / 29 / 30 | UNETLoader / CLIPLoader / VAELoader | Qwen-Image 2.1 Turbo + qwen3vl_8b + Qwen-Image 2.1 VAE |
 | 31 | TextEncodeQwenImage21 | 固定 3D 转换提示（保持构图/姿势/特征不变） |
 | 33 | KSampler | 8 步 / CFG 1 / euler / simple |
 | 35 | ImageCompare | 2D / 3D 对比预览 |
-| 36 | SaveImage | 3D 输出 `nsfw-aTo3D/3d-nl` |
+| 36 | SaveImage | 3D 输出 `nsfw-anime/nsfw-img-3d` |
 
 ## 使用方法
 

@@ -392,7 +392,7 @@
     },
     "class_type": "KSampler",
     "_meta": {
-      "title": "Qwen2.1 转 3D 采样 (25步/CFG 1)"
+      "title": "Qwen2.1 转 3D 采样 (8步/CFG 1)"
     }
   },
   "183": {
@@ -435,7 +435,7 @@
   },
   "185": {
     "inputs": {
-      "filename_prefix": "nsfw-aTo3D/3d-tag",
+      "filename_prefix": "nsfw-anime/nsfw-img-3d",
       "images": [
         "183",
         0

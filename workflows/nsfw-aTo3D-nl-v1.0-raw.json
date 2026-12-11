@@ -702,10 +702,10 @@
       ],
       "title": "保存 2D 原图",
       "widgets_values": [
-        "nsfw-aTo3D/2d-raw"
+        "nsfw-anime/nsfw-img"
       ],
       "widgets_values_named": {
-        "filename_prefix": "nsfw-aTo3D/2d-raw"
+        "filename_prefix": "nsfw-anime/nsfw-img"
       }
     },
     {
@@ -1476,7 +1476,7 @@
           ]
         }
       ],
-      "title": "Qwen2.1 转 3D 采样 (25步/CFG 1)",
+      "title": "Qwen2.1 转 3D 采样 (8步/CFG 1)",
       "widgets_values": [
         42822864060177,
         "randomize",
@@ -1608,10 +1608,10 @@
       ],
       "title": "保存 3D 成品图",
       "widgets_values": [
-        "nsfw-aTo3D/3d-nl"
+        "nsfw-anime/nsfw-img-3d"
       ],
       "widgets_values_named": {
-        "filename_prefix": "nsfw-aTo3D/3d-nl"
+        "filename_prefix": "nsfw-anime/nsfw-img-3d"
       }
     }
   ],
@@ -1929,6 +1929,22 @@
       "IMAGE"
     ],
     [
+      46,
+      15,
+      0,
+      35,
+      0,
+      "IMAGE"
+    ],
+    [
+      47,
+      34,
+      0,
+      35,
+      1,
+      "IMAGE"
+    ],
+    [
       35,
       29,
       0,
@@ -1951,22 +1967,6 @@
       31,
       4,
       "VAE"
-    ],
-    [
-      46,
-      15,
-      0,
-      35,
-      0,
-      "IMAGE"
-    ],
-    [
-      47,
-      34,
-      0,
-      35,
-      1,
-      "IMAGE"
     ]
   ],
   "groups": [
@@ -2046,10 +2046,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.6500000000000011,
+      "scale": 0.9516650000000015,
       "offset": [
-        -2086.923243390975,
-        189.3897018755738
+        -1853.0767011000282,
+        330.3846209384117
       ]
     },
     "frontendVersion": "1.61.16",

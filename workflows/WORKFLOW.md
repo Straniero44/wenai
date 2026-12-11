@@ -121,7 +121,7 @@ LoadImage 已移除，纯文生图：正面提示词（节点 85）→ 可选 Te
 1. 导入 JSON，确认模型：MOSS Image、Qwen3.5 9B、Flux2 VAE、MOSS NSFW LoRA、Blender3D 渲染 LoRA
 2. 节点 85 写真人写实提示词；节点 86 为负向（`@blender`）
 3. 画幅在节点 19 调整（默认 3:4 / 约 1MP）
-4. Agent 对接：`SKILL.3dR.md`，提示词写节点 85
+4. Agent 对接：comfy 插件配置 `workflowPath` 指向本文件，`promptNodeId: 85`，`promptInputName: value`（使用真人 3D 时 skill 用 `SKILL.3dR.md`）
 
 ## 注意
 

@@ -16,7 +16,7 @@
         309.6098944804643
       ],
       "flags": {},
-      "order": 11,
+      "order": 7,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SaveImage"
@@ -54,7 +54,7 @@
         680
       ],
       "flags": {},
-      "order": 10,
+      "order": 6,
       "mode": 0,
       "properties": {
         "previewExposures": []
@@ -175,8 +175,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            22,
-            142
+            22
           ]
         }
       ],
@@ -343,397 +342,6 @@
       "bgcolor": "#000"
     },
     {
-      "id": 75,
-      "type": "81ebcf9d-cbe8-49f0-9305-bcafbea83a9d",
-      "pos": [
-        1049.3513321486016,
-        737.7465634955029
-      ],
-      "size": [
-        462.16276463710324,
-        685.3164263111203
-      ],
-      "flags": {},
-      "order": 12,
-      "mode": 0,
-      "properties": {
-        "previewExposures": [
-          {
-            "name": "$$canvas-image-preview",
-            "sourceNodeId": "17",
-            "sourcePreviewName": "$$canvas-image-preview"
-          }
-        ]
-      },
-      "inputs": [
-        {
-          "label": "基本图",
-          "name": "基本图",
-          "type": "IMAGE",
-          "link": 142
-        },
-        {
-          "label": "脸图",
-          "name": "脸图",
-          "type": "IMAGE",
-          "link": 143
-        },
-        {
-          "label": "修图提示词",
-          "name": "prompt",
-          "type": "STRING",
-          "widget": {
-            "name": "prompt"
-          },
-          "link": 149
-        },
-        {
-          "label": "unet 模型",
-          "name": "unet_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "unet_name"
-          },
-          "link": null
-        },
-        {
-          "label": "clip 模型",
-          "name": "clip_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "clip_name"
-          },
-          "link": null
-        },
-        {
-          "label": "vae 模型",
-          "name": "vae_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "vae_name"
-          },
-          "link": null
-        },
-        {
-          "label": "lora 模型",
-          "name": "lora_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "lora_name"
-          },
-          "link": null
-        },
-        {
-          "label": "lora 强度",
-          "name": "strength_model",
-          "type": "FLOAT",
-          "widget": {
-            "name": "strength_model"
-          },
-          "link": null
-        },
-        {
-          "label": "种子",
-          "name": "seed",
-          "type": "INT",
-          "widget": {
-            "name": "seed"
-          },
-          "link": null
-        },
-        {
-          "label": "步数",
-          "name": "steps",
-          "type": "INT",
-          "widget": {
-            "name": "steps"
-          },
-          "link": null
-        },
-        {
-          "label": "cfg",
-          "name": "cfg",
-          "type": "FLOAT",
-          "widget": {
-            "name": "cfg"
-          },
-          "link": null
-        },
-        {
-          "label": "采样器",
-          "name": "sampler_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "sampler_name"
-          },
-          "link": null
-        },
-        {
-          "label": "调度器",
-          "name": "scheduler",
-          "type": "COMBO",
-          "widget": {
-            "name": "scheduler"
-          },
-          "link": null
-        },
-        {
-          "label": "噪音",
-          "name": "denoise",
-          "type": "FLOAT",
-          "widget": {
-            "name": "denoise"
-          },
-          "link": null
-        },
-        {
-          "label": "启用锁脸换头",
-          "name": "switch",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "switch"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "label": "结果图",
-          "name": "结果图",
-          "type": "IMAGE",
-          "links": [
-            144
-          ]
-        }
-      ],
-      "widgets_values": [
-        "",
-        "krea2TurboOfficialComfy_krea2TurboFp8.safetensors",
-        "qwen3vl_4b_bf16.safetensors",
-        "qwen_image_vae.safetensors",
-        "krea2_identity_edit_v2.safetensors",
-        1,
-        637094863408538,
-        8,
-        1,
-        "euler",
-        "simple",
-        1,
-        false
-      ],
-      "widgets_values_named": {
-        "prompt": "",
-        "unet_name": "krea2TurboOfficialComfy_krea2TurboFp8.safetensors",
-        "clip_name": "qwen3vl_4b_bf16.safetensors",
-        "vae_name": "qwen_image_vae.safetensors",
-        "lora_name": "krea2_identity_edit_v2.safetensors",
-        "strength_model": 1,
-        "seed": 637094863408538,
-        "steps": 8,
-        "cfg": 1,
-        "sampler_name": "euler",
-        "scheduler": "simple",
-        "denoise": 1,
-        "switch": false
-      }
-    },
-    {
-      "id": 76,
-      "type": "LoadImage",
-      "pos": [
-        373.3960026417755,
-        753.7162553304153
-      ],
-      "size": [
-        270,
-        314
-      ],
-      "flags": {},
-      "order": 4,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "LoadImage"
-      },
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            143
-          ]
-        },
-        {
-          "name": "MASK",
-          "type": "MASK",
-          "links": null
-        }
-      ],
-      "widgets_values": [
-        "aria-real.jpg",
-        "image"
-      ],
-      "widgets_values_named": {
-        "image": "aria-real.jpg",
-        "upload": "image"
-      }
-    },
-    {
-      "id": 77,
-      "type": "SaveImage",
-      "pos": [
-        1703.0592414461764,
-        737.4221623327207
-      ],
-      "size": [
-        270,
-        270.00000000000006
-      ],
-      "flags": {},
-      "order": 13,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "SaveImage"
-      },
-      "inputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "link": 144
-        }
-      ],
-      "outputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "links": null
-        }
-      ],
-      "widgets_values": [
-        "nsfw-real/image-kt-3d"
-      ],
-      "widgets_values_named": {
-        "filename_prefix": "nsfw-real/image-kt-3d"
-      }
-    },
-    {
-      "id": 78,
-      "type": "ComfySwitchNode",
-      "pos": [
-        592.287875922643,
-        1166.2719364120173
-      ],
-      "size": [
-        270,
-        78
-      ],
-      "flags": {},
-      "order": 9,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "ComfySwitchNode"
-      },
-      "inputs": [
-        {
-          "name": "on_false",
-          "shape": 7,
-          "type": "STRING",
-          "link": 147
-        },
-        {
-          "name": "on_true",
-          "shape": 7,
-          "type": "STRING",
-          "link": 148
-        }
-      ],
-      "outputs": [
-        {
-          "name": "output",
-          "type": "STRING",
-          "links": [
-            149
-          ]
-        }
-      ],
-      "widgets_values": [
-        false
-      ],
-      "widgets_values_named": {
-        "switch": false
-      }
-    },
-    {
-      "id": 81,
-      "type": "PrimitiveStringMultiline",
-      "pos": [
-        57.75916542223496,
-        1168.7400695081872
-      ],
-      "size": [
-        400,
-        200
-      ],
-      "flags": {},
-      "order": 5,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "PrimitiveStringMultiline"
-      },
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "STRING",
-          "type": "STRING",
-          "links": [
-            147
-          ]
-        }
-      ],
-      "title": "锁头（脸 + 发型）",
-      "widgets_values": [
-        "head_swap: Transfer the exact facial identity, bone structure, and hairstyle (including hair length, parting, texture, and color) from the second image onto the woman in the first image. Strictly preserve the exact eye state (whether wide open, squinting, half-closed, or completely closed), eyelid posture, facial expression, and mouth pose from the first image—if her eyes in the first image are closed or squinting, keep them closed or squinting identically and do NOT open her eyes; if open, preserve her exact gaze direction. Do not copy the eye openness, gaze, or expression from the second image. Also keep the first image's head size, skin tone, ambient lighting, body, pose, outfit, and background unchanged, with seamless neck, hair, and skin blending."
-      ],
-      "widgets_values_named": {
-        "value": "head_swap: Transfer the exact facial identity, bone structure, and hairstyle (including hair length, parting, texture, and color) from the second image onto the woman in the first image. Strictly preserve the exact eye state (whether wide open, squinting, half-closed, or completely closed), eyelid posture, facial expression, and mouth pose from the first image—if her eyes in the first image are closed or squinting, keep them closed or squinting identically and do NOT open her eyes; if open, preserve her exact gaze direction. Do not copy the eye openness, gaze, or expression from the second image. Also keep the first image's head size, skin tone, ambient lighting, body, pose, outfit, and background unchanged, with seamless neck, hair, and skin blending."
-      }
-    },
-    {
-      "id": 82,
-      "type": "PrimitiveStringMultiline",
-      "pos": [
-        55.05179548693854,
-        1448.2739239646558
-      ],
-      "size": [
-        400,
-        200
-      ],
-      "flags": {},
-      "order": 6,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "PrimitiveStringMultiline"
-      },
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "STRING",
-          "type": "STRING",
-          "links": [
-            148
-          ]
-        }
-      ],
-      "title": "仅锁脸",
-      "widgets_values": [
-        "face_swap: Transfer only the facial identity and bone structure from the second image onto the woman in the first image. Strictly preserve the exact eye state (whether wide open, squinting, half-closed, or completely closed), eyelid posture, facial expression, and mouth pose from the first image—if her eyes in the first image are closed or squinting, keep them closed or squinting identically and do NOT open her eyes; if open, preserve her exact gaze direction. Do not copy the eye openness, gaze, or expression from the second image. Also keep the first image's original hairstyle, head size, skin tone, ambient lighting, body, pose, outfit, and background unchanged, with seamless neck and skin blending."
-      ],
-      "widgets_values_named": {
-        "value": "face_swap: Transfer only the facial identity and bone structure from the second image onto the woman in the first image. Strictly preserve the exact eye state (whether wide open, squinting, half-closed, or completely closed), eyelid posture, facial expression, and mouth pose from the first image—if her eyes in the first image are closed or squinting, keep them closed or squinting identically and do NOT open her eyes; if open, preserve her exact gaze direction. Do not copy the eye openness, gaze, or expression from the second image. Also keep the first image's original hairstyle, head size, skin tone, ambient lighting, body, pose, outfit, and background unchanged, with seamless neck and skin blending."
-      }
-    },
-    {
       "id": 85,
       "type": "PrimitiveStringMultiline",
       "pos": [
@@ -745,7 +353,7 @@
         200
       ],
       "flags": {},
-      "order": 7,
+      "order": 4,
       "mode": 0,
       "properties": {
         "Node name for S&R": "PrimitiveStringMultiline"
@@ -779,7 +387,7 @@
         200
       ],
       "flags": {},
-      "order": 8,
+      "order": 5,
       "mode": 0,
       "properties": {
         "Node name for S&R": "PrimitiveStringMultiline"
@@ -810,54 +418,6 @@
       9,
       0,
       "IMAGE"
-    ],
-    [
-      142,
-      18,
-      0,
-      75,
-      0,
-      "IMAGE"
-    ],
-    [
-      143,
-      76,
-      0,
-      75,
-      1,
-      "IMAGE"
-    ],
-    [
-      144,
-      75,
-      0,
-      77,
-      0,
-      "IMAGE"
-    ],
-    [
-      149,
-      78,
-      0,
-      75,
-      2,
-      "STRING"
-    ],
-    [
-      147,
-      81,
-      0,
-      78,
-      0,
-      "STRING"
-    ],
-    [
-      148,
-      82,
-      0,
-      78,
-      1,
-      "STRING"
     ],
     [
       154,
@@ -932,8 +492,8 @@
             "type": "INT",
             "linkIds": [],
             "pos": [
-              -868.5507625026655,
-              -129.9999992475986
+              -868.5507838372627,
+              -129.9999699138316
             ]
           },
           {
@@ -945,8 +505,8 @@
             ],
             "label": "ref_image (for llm)",
             "pos": [
-              -868.5507625026655,
-              -109.9999987459977
+              -868.5507838372627,
+              -110.00002055025755
             ]
           },
           {
@@ -958,8 +518,8 @@
             ],
             "label": "positive_prompt",
             "pos": [
-              -868.5507625026655,
-              -66.99999385538871
+              -868.5507838372627,
+              -67.00004901014658
             ]
           },
           {
@@ -971,8 +531,8 @@
             ],
             "label": "enable_prompt_enhancer",
             "pos": [
-              -868.5507625026655,
-              -20.00000244530449
+              -868.5507838372627,
+              -20.000021585162607
             ]
           },
           {
@@ -984,8 +544,8 @@
             ],
             "label": "prompt_enhancer_seed",
             "pos": [
-              -868.5507625026655,
-              7.999996112592832
+              -868.5507838372627,
+              8.000010053363388
             ]
           },
           {
@@ -997,8 +557,8 @@
             ],
             "label": "negative_prompt",
             "pos": [
-              -868.5507625026655,
-              55.00001254002304
+              -868.5507838372627,
+              55.00000798355327
             ]
           },
           {
@@ -1009,8 +569,8 @@
               27
             ],
             "pos": [
-              -868.5507625026655,
-              97.99999836979703
+              -868.5507838372627,
+              98.00000901845834
             ]
           },
           {
@@ -1021,8 +581,8 @@
               28
             ],
             "pos": [
-              -868.5507625026655,
-              117.99998576707384
+              -868.5507838372627,
+              117.9999288872383
             ]
           },
           {
@@ -1033,8 +593,8 @@
               42
             ],
             "pos": [
-              -868.5507625026655,
-              141.99999184898505
+              -868.5507838372627,
+              141.99996503499347
             ]
           },
           {
@@ -1045,8 +605,8 @@
               44
             ],
             "pos": [
-              -868.5507625026655,
-              170.0000154242284
+              -868.5507838372627,
+              169.99999667351943
             ]
           },
           {
@@ -1057,8 +617,8 @@
               33
             ],
             "pos": [
-              -868.5507625026655,
-              198.00001279082352
+              -868.5507838372627,
+              197.99996791794325
             ]
           },
           {
@@ -1069,8 +629,8 @@
               34
             ],
             "pos": [
-              -868.5507625026655,
-              225.99999824439675
+              -868.5507838372627,
+              225.99999955646922
             ]
           },
           {
@@ -1082,8 +642,8 @@
             ],
             "label": "SLG",
             "pos": [
-              -868.5507625026655,
-              253.9999968022941
+              -868.5507838372627,
+              254.00006209430336
             ]
           },
           {
@@ -1095,8 +655,8 @@
             ],
             "label": "unet_model",
             "pos": [
-              -868.5507625026655,
-              282.00004539488344
+              -868.5507838372627,
+              281.9999729446249
             ]
           },
           {
@@ -1108,8 +668,8 @@
             ],
             "label": "clip_model",
             "pos": [
-              -868.5507625026655,
-              310.00000583111074
+              -868.5507838372627,
+              310.00000458315094
             ]
           },
           {
@@ -1121,8 +681,8 @@
             ],
             "label": "vae_model",
             "pos": [
-              -868.5507625026655,
-              338.00002940635403
+              -868.5507838372627,
+              337.9999168379865
             ]
           },
           {
@@ -1134,8 +694,8 @@
             ],
             "label": "lora_model",
             "pos": [
-              -868.5507625026655,
-              366.00000175560325
+              -868.5507838372627,
+              365.9999484765125
             ]
           },
           {
@@ -1146,8 +706,8 @@
               86
             ],
             "pos": [
-              -868.5507625026655,
-              394.00002533084665
+              -868.5507838372627,
+              393.9999197209363
             ]
           }
         ],
@@ -1161,8 +721,8 @@
             ],
             "localized_name": "IMAGE",
             "pos": [
-              1630,
-              19.999994043489203
+              1629.9998806163678,
+              19.999925560794082
             ]
           }
         ],
@@ -2642,1520 +2202,6 @@
           }
         ],
         "extra": {}
-      },
-      {
-        "id": "81ebcf9d-cbe8-49f0-9305-bcafbea83a9d",
-        "version": 1,
-        "state": {
-          "lastGroupId": 15,
-          "lastNodeId": 88,
-          "lastLinkId": 157,
-          "lastRerouteId": 0
-        },
-        "revision": 0,
-        "config": {},
-        "name": "锁脸换头（Krea2-Turbo）",
-        "inputNode": {
-          "id": -10,
-          "bounding": [
-            242.30378051617987,
-            -172.11590753952183,
-            128,
-            348
-          ]
-        },
-        "outputNode": {
-          "id": -20,
-          "bounding": [
-            3010,
-            -130,
-            128,
-            68
-          ]
-        },
-        "inputs": [
-          {
-            "id": "4f56d0a2-7963-451f-8464-e37ead48e8bd",
-            "name": "基本图",
-            "type": "IMAGE",
-            "linkIds": [
-              100,
-              101,
-              102,
-              103,
-              104,
-              151
-            ],
-            "label": "基本图",
-            "pos": [
-              346.30378051617987,
-              -148.11590753952183
-            ]
-          },
-          {
-            "id": "2b97d7f9-1a18-407e-b8cc-bcbefe45f619",
-            "name": "脸图",
-            "type": "IMAGE",
-            "linkIds": [
-              105,
-              106,
-              107,
-              108
-            ],
-            "label": "脸图",
-            "pos": [
-              346.30378051617987,
-              -128.11590753952183
-            ]
-          },
-          {
-            "id": "5d19df0e-dd1d-4825-a9d1-c394f02ace24",
-            "name": "prompt",
-            "type": "STRING",
-            "linkIds": [
-              109
-            ],
-            "label": "修图提示词",
-            "pos": [
-              346.30378051617987,
-              -108.11590753952183
-            ]
-          },
-          {
-            "id": "3b3425f1-e86f-49c6-9944-4b61de130450",
-            "name": "unet_name",
-            "type": "COMBO",
-            "linkIds": [
-              110
-            ],
-            "label": "unet 模型",
-            "pos": [
-              346.30378051617987,
-              -88.11590753952183
-            ]
-          },
-          {
-            "id": "08588f2c-863a-4e45-be9f-2157371f3390",
-            "name": "clip_name",
-            "type": "COMBO",
-            "linkIds": [
-              111
-            ],
-            "label": "clip 模型",
-            "pos": [
-              346.30378051617987,
-              -68.11590753952183
-            ]
-          },
-          {
-            "id": "d3fcfa28-6226-49ea-aa34-a63d238d3f66",
-            "name": "vae_name",
-            "type": "COMBO",
-            "linkIds": [
-              112
-            ],
-            "label": "vae 模型",
-            "pos": [
-              346.30378051617987,
-              -48.11590753952183
-            ]
-          },
-          {
-            "id": "40b9ef28-7cf1-4c0b-9d8f-0b9073d44614",
-            "name": "lora_name",
-            "type": "COMBO",
-            "linkIds": [
-              113
-            ],
-            "label": "lora 模型",
-            "pos": [
-              346.30378051617987,
-              -28.115907539521828
-            ]
-          },
-          {
-            "id": "d7fa5141-1602-4b3e-acf3-09ffa2f5fa98",
-            "name": "strength_model",
-            "type": "FLOAT",
-            "linkIds": [
-              114
-            ],
-            "label": "lora 强度",
-            "pos": [
-              346.30378051617987,
-              -8.115907539521828
-            ]
-          },
-          {
-            "id": "1b0cc86d-68e3-444b-bbcf-13b944c2e105",
-            "name": "seed",
-            "type": "INT",
-            "linkIds": [
-              115
-            ],
-            "label": "种子",
-            "pos": [
-              346.30378051617987,
-              11.884092460478172
-            ]
-          },
-          {
-            "id": "bc585847-7e5b-425b-a0d4-34519adbb76a",
-            "name": "steps",
-            "type": "INT",
-            "linkIds": [
-              116
-            ],
-            "label": "步数",
-            "pos": [
-              346.30378051617987,
-              31.884092460478172
-            ]
-          },
-          {
-            "id": "48c8826c-d1be-4e7b-ba69-e0255a1fcff6",
-            "name": "cfg",
-            "type": "FLOAT",
-            "linkIds": [
-              117
-            ],
-            "label": "cfg",
-            "pos": [
-              346.30378051617987,
-              51.88409246047817
-            ]
-          },
-          {
-            "id": "7e9ba08f-cc6c-41de-9024-1d055ea822c4",
-            "name": "sampler_name",
-            "type": "COMBO",
-            "linkIds": [
-              118
-            ],
-            "label": "采样器",
-            "pos": [
-              346.30378051617987,
-              71.88409246047817
-            ]
-          },
-          {
-            "id": "a06f1a20-7fa2-472e-ae76-d639c811a29b",
-            "name": "scheduler",
-            "type": "COMBO",
-            "linkIds": [
-              119
-            ],
-            "label": "调度器",
-            "pos": [
-              346.30378051617987,
-              91.88409246047817
-            ]
-          },
-          {
-            "id": "2dfa2531-211a-4fdd-9c89-a293fdb9c01d",
-            "name": "denoise",
-            "type": "FLOAT",
-            "linkIds": [
-              120
-            ],
-            "label": "噪音",
-            "pos": [
-              346.30378051617987,
-              111.88409246047817
-            ]
-          },
-          {
-            "id": "838e63fe-c076-45c8-9218-9b5d55e9ada3",
-            "name": "switch",
-            "type": "BOOLEAN",
-            "linkIds": [
-              150
-            ],
-            "label": "启用锁脸换头",
-            "pos": [
-              346.30378051617987,
-              131.88409246047817
-            ]
-          }
-        ],
-        "outputs": [
-          {
-            "id": "1fdda71c-bf18-4650-b618-55e7c5e6a5e3",
-            "name": "结果图",
-            "type": "IMAGE",
-            "linkIds": [
-              152
-            ],
-            "label": "结果图",
-            "pos": [
-              3034,
-              -106
-            ]
-          }
-        ],
-        "widgets": [],
-        "nodes": [
-          {
-            "id": 64,
-            "type": "UNETLoader",
-            "pos": [
-              610.921181665508,
-              -154.3087005746639
-            ],
-            "size": [
-              480,
-              120
-            ],
-            "flags": {},
-            "order": 2,
-            "mode": 0,
-            "properties": {
-              "Node name for S&R": "UNETLoader"
-            },
-            "inputs": [
-              {
-                "localized_name": "UNet名称",
-                "name": "unet_name",
-                "type": "COMBO",
-                "widget": {
-                  "name": "unet_name"
-                },
-                "link": 110
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "模型",
-                "name": "MODEL",
-                "type": "MODEL",
-                "links": [
-                  131
-                ]
-              }
-            ],
-            "widgets_values": [
-              "krea2_turbo_fp8_scaled.safetensors",
-              "default"
-            ],
-            "widgets_values_named": {
-              "unet_name": "krea2_turbo_fp8_scaled.safetensors",
-              "weight_dtype": "default"
-            }
-          },
-          {
-            "id": 65,
-            "type": "LoraLoaderModelOnly",
-            "pos": [
-              610.921181665508,
-              15.691299425336075
-            ],
-            "size": [
-              480,
-              120
-            ],
-            "flags": {},
-            "order": 3,
-            "mode": 0,
-            "properties": {
-              "Node name for S&R": "LoraLoaderModelOnly"
-            },
-            "inputs": [
-              {
-                "localized_name": "模型",
-                "name": "model",
-                "type": "MODEL",
-                "link": 131
-              },
-              {
-                "localized_name": "LoRA名称",
-                "name": "lora_name",
-                "type": "COMBO",
-                "widget": {
-                  "name": "lora_name"
-                },
-                "link": 113
-              },
-              {
-                "localized_name": "模型强度",
-                "name": "strength_model",
-                "type": "FLOAT",
-                "widget": {
-                  "name": "strength_model"
-                },
-                "link": 114
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "模型",
-                "name": "MODEL",
-                "type": "MODEL",
-                "links": [
-                  132
-                ]
-              }
-            ],
-            "title": "Identity Edit LoRA (v2 或 v1_2)",
-            "widgets_values": [
-              "krea2_identity_edit_v2.safetensors",
-              1
-            ],
-            "widgets_values_named": {
-              "lora_name": "krea2_identity_edit_v2.safetensors",
-              "strength_model": 1
-            }
-          },
-          {
-            "id": 66,
-            "type": "CLIPLoader",
-            "pos": [
-              610.921181665508,
-              185.6912994253361
-            ],
-            "size": [
-              480,
-              140
-            ],
-            "flags": {},
-            "order": 4,
-            "mode": 0,
-            "properties": {
-              "Node name for S&R": "CLIPLoader"
-            },
-            "inputs": [
-              {
-                "localized_name": "CLIP名称",
-                "name": "clip_name",
-                "type": "COMBO",
-                "widget": {
-                  "name": "clip_name"
-                },
-                "link": 111
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "CLIP",
-                "name": "CLIP",
-                "type": "CLIP",
-                "links": [
-                  7,
-                  133
-                ]
-              }
-            ],
-            "widgets_values": [
-              "qwen3vl_4b_fp8_scaled.safetensors",
-              "krea2",
-              "default"
-            ],
-            "widgets_values_named": {
-              "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
-              "type": "krea2",
-              "device": "default"
-            }
-          },
-          {
-            "id": 67,
-            "type": "VAELoader",
-            "pos": [
-              610.921181665508,
-              375.691299425336
-            ],
-            "size": [
-              480,
-              90
-            ],
-            "flags": {},
-            "order": 5,
-            "mode": 0,
-            "properties": {
-              "Node name for S&R": "VAELoader"
-            },
-            "inputs": [
-              {
-                "localized_name": "vae名称",
-                "name": "vae_name",
-                "type": "COMBO",
-                "widget": {
-                  "name": "vae_name"
-                },
-                "link": 112
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "VAE",
-                "name": "VAE",
-                "type": "VAE",
-                "links": [
-                  10,
-                  11,
-                  134,
-                  135
-                ]
-              }
-            ],
-            "widgets_values": [
-              "qwen_image_vae.safetensors"
-            ],
-            "widgets_values_named": {
-              "vae_name": "qwen_image_vae.safetensors"
-            }
-          },
-          {
-            "id": 10,
-            "type": "VAEEncode",
-            "pos": [
-              1170,
-              -160
-            ],
-            "size": [
-              225,
-              60
-            ],
-            "flags": {
-              "collapsed": true
-            },
-            "order": 0,
-            "mode": 0,
-            "properties": {
-              "Node name for S&R": "VAEEncode"
-            },
-            "inputs": [
-              {
-                "localized_name": "像素",
-                "name": "pixels",
-                "type": "IMAGE",
-                "link": 100
-              },
-              {
-                "localized_name": "vae",
-                "name": "vae",
-                "type": "VAE",
-                "link": 134
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "Latent",
-                "name": "LATENT",
-                "type": "LATENT",
-                "links": [
-                  18
-                ]
-              }
-            ]
-          },
-          {
-            "id": 68,
-            "type": "VAEEncode",
-            "pos": [
-              1170,
-              360
-            ],
-            "size": [
-              225,
-              60
-            ],
-            "flags": {
-              "collapsed": true
-            },
-            "order": 6,
-            "mode": 0,
-            "properties": {
-              "Node name for S&R": "VAEEncode"
-            },
-            "inputs": [
-              {
-                "localized_name": "像素",
-                "name": "pixels",
-                "type": "IMAGE",
-                "link": 105
-              },
-              {
-                "localized_name": "vae",
-                "name": "vae",
-                "type": "VAE",
-                "link": 135
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "Latent",
-                "name": "LATENT",
-                "type": "LATENT",
-                "links": [
-                  136
-                ]
-              }
-            ]
-          },
-          {
-            "id": 12,
-            "type": "GetImageSize",
-            "pos": [
-              1170,
-              -60
-            ],
-            "size": [
-              240,
-              124
-            ],
-            "flags": {},
-            "order": 1,
-            "mode": 0,
-            "properties": {
-              "Node name for S&R": "GetImageSize"
-            },
-            "inputs": [
-              {
-                "localized_name": "图像",
-                "name": "image",
-                "type": "IMAGE",
-                "link": 101
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "宽度",
-                "name": "width",
-                "type": "INT",
-                "links": [
-                  20
-                ]
-              },
-              {
-                "localized_name": "高度",
-                "name": "height",
-                "type": "INT",
-                "links": [
-                  137
-                ]
-              },
-              {
-                "localized_name": "批处理大小",
-                "name": "batch_size",
-                "type": "INT",
-                "links": null
-              }
-            ],
-            "title": "自动读取底图宽高"
-          },
-          {
-            "id": 69,
-            "type": "EmptySD3LatentImage",
-            "pos": [
-              1170,
-              110
-            ],
-            "size": [
-              260,
-              140
-            ],
-            "flags": {},
-            "order": 7,
-            "mode": 0,
-            "properties": {
-              "Node name for S&R": "EmptySD3LatentImage"
-            },
-            "inputs": [
-              {
-                "localized_name": "宽度",
-                "name": "width",
-                "type": "INT",
-                "widget": {
-                  "name": "width"
-                },
-                "link": 20
-              },
-              {
-                "localized_name": "高度",
-                "name": "height",
-                "type": "INT",
-                "widget": {
-                  "name": "height"
-                },
-                "link": 137
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "Latent",
-                "name": "LATENT",
-                "type": "LATENT",
-                "links": [
-                  23,
-                  138
-                ]
-              }
-            ],
-            "widgets_values": [
-              1024,
-              1024,
-              1
-            ],
-            "widgets_values_named": {
-              "width": 1024,
-              "height": 1024,
-              "batch_size": 1
-            }
-          },
-          {
-            "id": 70,
-            "type": "Krea2EditGroundedEncode",
-            "pos": [
-              1510,
-              -160
-            ],
-            "size": [
-              560,
-              320
-            ],
-            "flags": {},
-            "order": 8,
-            "mode": 0,
-            "properties": {
-              "Node name for S&R": "Krea2EditGroundedEncode"
-            },
-            "inputs": [
-              {
-                "localized_name": "clip",
-                "name": "clip",
-                "type": "CLIP",
-                "link": 133
-              },
-              {
-                "localized_name": "prompt",
-                "name": "prompt",
-                "type": "STRING",
-                "widget": {
-                  "name": "prompt"
-                },
-                "link": 109
-              },
-              {
-                "localized_name": "image",
-                "name": "image",
-                "shape": 7,
-                "type": "IMAGE",
-                "link": 102
-              },
-              {
-                "localized_name": "image_b",
-                "name": "image_b",
-                "shape": 7,
-                "type": "IMAGE",
-                "link": 106
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "条件",
-                "name": "CONDITIONING",
-                "type": "CONDITIONING",
-                "links": [
-                  24
-                ]
-              }
-            ],
-            "title": "正面锁脸/换头指令",
-            "widgets_values": [
-              "head_swap: Keep the body, pose, outfit, and background of the first image completely unchanged, and replace only the woman's head and face with the exact facial identity, facial structure, and hair of the woman from the second image. Preserve seamless natural lighting and skin tone blending.",
-              768,
-              ""
-            ],
-            "widgets_values_named": {
-              "prompt": "head_swap: Keep the body, pose, outfit, and background of the first image completely unchanged, and replace only the woman's head and face with the exact facial identity, facial structure, and hair of the woman from the second image. Preserve seamless natural lighting and skin tone blending.",
-              "grounding_px": 768,
-              "system_prompt": ""
-            }
-          },
-          {
-            "id": 71,
-            "type": "Krea2EditGroundedEncode",
-            "pos": [
-              1510,
-              210
-            ],
-            "size": [
-              260,
-              80
-            ],
-            "flags": {
-              "collapsed": true
-            },
-            "order": 9,
-            "mode": 0,
-            "properties": {
-              "Node name for S&R": "Krea2EditGroundedEncode"
-            },
-            "inputs": [
-              {
-                "localized_name": "clip",
-                "name": "clip",
-                "type": "CLIP",
-                "link": 7
-              },
-              {
-                "localized_name": "image",
-                "name": "image",
-                "shape": 7,
-                "type": "IMAGE",
-                "link": 103
-              },
-              {
-                "localized_name": "image_b",
-                "name": "image_b",
-                "shape": 7,
-                "type": "IMAGE",
-                "link": 107
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "条件",
-                "name": "CONDITIONING",
-                "type": "CONDITIONING",
-                "links": [
-                  139
-                ]
-              }
-            ],
-            "title": "负面条件 (CFG=1 时保持空即可)",
-            "widgets_values": [
-              "",
-              768,
-              ""
-            ],
-            "widgets_values_named": {
-              "prompt": "",
-              "grounding_px": 768,
-              "system_prompt": ""
-            }
-          },
-          {
-            "id": 72,
-            "type": "Krea2EditModelPatch",
-            "pos": [
-              2140,
-              -160
-            ],
-            "size": [
-              420,
-              380
-            ],
-            "flags": {},
-            "order": 10,
-            "mode": 0,
-            "properties": {
-              "Node name for S&R": "Krea2EditModelPatch"
-            },
-            "inputs": [
-              {
-                "localized_name": "model",
-                "name": "model",
-                "type": "MODEL",
-                "link": 132
-              },
-              {
-                "localized_name": "source_latent",
-                "name": "source_latent",
-                "type": "LATENT",
-                "link": 18
-              },
-              {
-                "localized_name": "source_latent_b",
-                "name": "source_latent_b",
-                "shape": 7,
-                "type": "LATENT",
-                "link": 136
-              },
-              {
-                "localized_name": "ref_boost_mask",
-                "name": "ref_boost_mask",
-                "shape": 7,
-                "type": "MASK",
-                "link": null
-              },
-              {
-                "localized_name": "vae",
-                "name": "vae",
-                "shape": 7,
-                "type": "VAE",
-                "link": 10
-              },
-              {
-                "localized_name": "source_image",
-                "name": "source_image",
-                "shape": 7,
-                "type": "IMAGE",
-                "link": 104
-              },
-              {
-                "localized_name": "source_image_b",
-                "name": "source_image_b",
-                "shape": 7,
-                "type": "IMAGE",
-                "link": 108
-              },
-              {
-                "name": "target_latent",
-                "shape": 7,
-                "type": "LATENT",
-                "link": 23
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "模型",
-                "name": "MODEL",
-                "type": "MODEL",
-                "links": [
-                  140
-                ]
-              }
-            ],
-            "title": "锁脸参考权重与空间位置",
-            "widgets_values": [
-              2,
-              4,
-              "fit"
-            ],
-            "widgets_values_named": {
-              "ref_boost": 2,
-              "ref_boost_a": 4,
-              "fit_mode": "fit"
-            }
-          },
-          {
-            "id": 73,
-            "type": "KSampler",
-            "pos": [
-              2630,
-              -160
-            ],
-            "size": [
-              320,
-              520
-            ],
-            "flags": {},
-            "order": 11,
-            "mode": 0,
-            "properties": {
-              "Node name for S&R": "KSampler"
-            },
-            "inputs": [
-              {
-                "localized_name": "模型",
-                "name": "model",
-                "type": "MODEL",
-                "link": 140
-              },
-              {
-                "localized_name": "种子",
-                "name": "seed",
-                "type": "INT",
-                "widget": {
-                  "name": "seed"
-                },
-                "link": 115
-              },
-              {
-                "localized_name": "步数",
-                "name": "steps",
-                "type": "INT",
-                "widget": {
-                  "name": "steps"
-                },
-                "link": 116
-              },
-              {
-                "localized_name": "cfg",
-                "name": "cfg",
-                "type": "FLOAT",
-                "widget": {
-                  "name": "cfg"
-                },
-                "link": 117
-              },
-              {
-                "localized_name": "采样器名称",
-                "name": "sampler_name",
-                "type": "COMBO",
-                "widget": {
-                  "name": "sampler_name"
-                },
-                "link": 118
-              },
-              {
-                "localized_name": "调度器",
-                "name": "scheduler",
-                "type": "COMBO",
-                "widget": {
-                  "name": "scheduler"
-                },
-                "link": 119
-              },
-              {
-                "localized_name": "正面条件",
-                "name": "positive",
-                "type": "CONDITIONING",
-                "link": 24
-              },
-              {
-                "localized_name": "负面条件",
-                "name": "negative",
-                "type": "CONDITIONING",
-                "link": 139
-              },
-              {
-                "localized_name": "Latent图像",
-                "name": "latent_image",
-                "type": "LATENT",
-                "link": 138
-              },
-              {
-                "localized_name": "降噪",
-                "name": "denoise",
-                "type": "FLOAT",
-                "widget": {
-                  "name": "denoise"
-                },
-                "link": 120
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "Latent",
-                "name": "LATENT",
-                "type": "LATENT",
-                "links": [
-                  141
-                ]
-              }
-            ],
-            "widgets_values": [
-              42,
-              "randomize",
-              10,
-              1,
-              "euler",
-              "simple",
-              1
-            ],
-            "widgets_values_named": {
-              "seed": 42,
-              "control_after_generate": "randomize",
-              "steps": 10,
-              "cfg": 1,
-              "sampler_name": "euler",
-              "scheduler": "simple",
-              "denoise": 1
-            }
-          },
-          {
-            "id": 74,
-            "type": "VAEDecode",
-            "pos": [
-              2630,
-              410
-            ],
-            "size": [
-              225,
-              60
-            ],
-            "flags": {
-              "collapsed": true
-            },
-            "order": 12,
-            "mode": 0,
-            "properties": {
-              "Node name for S&R": "VAEDecode"
-            },
-            "inputs": [
-              {
-                "localized_name": "Latent",
-                "name": "samples",
-                "type": "LATENT",
-                "link": 141
-              },
-              {
-                "localized_name": "vae",
-                "name": "vae",
-                "type": "VAE",
-                "link": 11
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "图像",
-                "name": "IMAGE",
-                "type": "IMAGE",
-                "links": [
-                  121
-                ]
-              }
-            ]
-          },
-          {
-            "id": 83,
-            "type": "ComfySwitchNode",
-            "pos": [
-              2611.3520577848117,
-              462.8758967841719
-            ],
-            "size": [
-              344.5982421875,
-              78
-            ],
-            "flags": {},
-            "order": 13,
-            "mode": 0,
-            "properties": {
-              "Node name for S&R": "ComfySwitchNode"
-            },
-            "inputs": [
-              {
-                "localized_name": "切换",
-                "name": "switch",
-                "type": "BOOLEAN",
-                "widget": {
-                  "name": "switch"
-                },
-                "link": 150
-              },
-              {
-                "localized_name": "为假时",
-                "name": "on_false",
-                "shape": 7,
-                "type": "IMAGE",
-                "link": 151
-              },
-              {
-                "localized_name": "为真时",
-                "name": "on_true",
-                "shape": 7,
-                "type": "IMAGE",
-                "link": 121
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "输出",
-                "name": "output",
-                "type": "IMAGE",
-                "links": [
-                  152
-                ]
-              }
-            ],
-            "title": "启用锁脸/换头开关 (true=启用 / false=原图直出)",
-            "widgets_values": [
-              true
-            ],
-            "widgets_values_named": {
-              "switch": true
-            }
-          }
-        ],
-        "groups": [
-          {
-            "id": 12,
-            "title": "1 · 模型加载 (Krea2 Turbo + Identity Edit LoRA)",
-            "bounding": [
-              590.921181665508,
-              -219.3087005746639,
-              520,
-              705
-            ],
-            "color": "#3f789e",
-            "flags": {}
-          },
-          {
-            "id": 13,
-            "title": "2 · 图像编码与底图尺寸",
-            "bounding": [
-              1150,
-              -225,
-              300,
-              635
-            ],
-            "color": "#8A8",
-            "flags": {}
-          },
-          {
-            "id": 14,
-            "title": "3 · 换头锁脸指令 (Grounded Encode)",
-            "bounding": [
-              1490,
-              -225,
-              600,
-              485
-            ],
-            "color": "#b58b2a",
-            "flags": {}
-          },
-          {
-            "id": 15,
-            "title": "4 · 锁脸补丁 & 采样解码",
-            "bounding": [
-              2120,
-              -225,
-              850,
-              820
-            ],
-            "color": "#c15f3c",
-            "flags": {}
-          }
-        ],
-        "links": [
-          {
-            "id": 131,
-            "origin_id": 64,
-            "origin_slot": 0,
-            "target_id": 65,
-            "target_slot": 0,
-            "type": "MODEL"
-          },
-          {
-            "id": 132,
-            "origin_id": 65,
-            "origin_slot": 0,
-            "target_id": 72,
-            "target_slot": 0,
-            "type": "MODEL"
-          },
-          {
-            "id": 133,
-            "origin_id": 66,
-            "origin_slot": 0,
-            "target_id": 70,
-            "target_slot": 0,
-            "type": "CLIP"
-          },
-          {
-            "id": 7,
-            "origin_id": 66,
-            "origin_slot": 0,
-            "target_id": 71,
-            "target_slot": 0,
-            "type": "CLIP"
-          },
-          {
-            "id": 134,
-            "origin_id": 67,
-            "origin_slot": 0,
-            "target_id": 10,
-            "target_slot": 1,
-            "type": "VAE"
-          },
-          {
-            "id": 135,
-            "origin_id": 67,
-            "origin_slot": 0,
-            "target_id": 68,
-            "target_slot": 1,
-            "type": "VAE"
-          },
-          {
-            "id": 11,
-            "origin_id": 67,
-            "origin_slot": 0,
-            "target_id": 74,
-            "target_slot": 1,
-            "type": "VAE"
-          },
-          {
-            "id": 18,
-            "origin_id": 10,
-            "origin_slot": 0,
-            "target_id": 72,
-            "target_slot": 1,
-            "type": "LATENT"
-          },
-          {
-            "id": 136,
-            "origin_id": 68,
-            "origin_slot": 0,
-            "target_id": 72,
-            "target_slot": 2,
-            "type": "LATENT"
-          },
-          {
-            "id": 20,
-            "origin_id": 12,
-            "origin_slot": 0,
-            "target_id": 69,
-            "target_slot": 0,
-            "type": "INT"
-          },
-          {
-            "id": 137,
-            "origin_id": 12,
-            "origin_slot": 1,
-            "target_id": 69,
-            "target_slot": 1,
-            "type": "INT"
-          },
-          {
-            "id": 140,
-            "origin_id": 72,
-            "origin_slot": 0,
-            "target_id": 73,
-            "target_slot": 0,
-            "type": "MODEL"
-          },
-          {
-            "id": 141,
-            "origin_id": 73,
-            "origin_slot": 0,
-            "target_id": 74,
-            "target_slot": 0,
-            "type": "LATENT"
-          },
-          {
-            "id": 23,
-            "origin_id": 69,
-            "origin_slot": 0,
-            "target_id": 72,
-            "target_slot": 7,
-            "type": "LATENT"
-          },
-          {
-            "id": 152,
-            "origin_id": 83,
-            "origin_slot": 0,
-            "target_id": -20,
-            "target_slot": 0,
-            "type": "IMAGE"
-          },
-          {
-            "id": 10,
-            "origin_id": 67,
-            "origin_slot": 0,
-            "target_id": 72,
-            "target_slot": 4,
-            "type": "VAE"
-          },
-          {
-            "id": 24,
-            "origin_id": 70,
-            "origin_slot": 0,
-            "target_id": 73,
-            "target_slot": 6,
-            "type": "CONDITIONING"
-          },
-          {
-            "id": 139,
-            "origin_id": 71,
-            "origin_slot": 0,
-            "target_id": 73,
-            "target_slot": 7,
-            "type": "CONDITIONING"
-          },
-          {
-            "id": 138,
-            "origin_id": 69,
-            "origin_slot": 0,
-            "target_id": 73,
-            "target_slot": 8,
-            "type": "LATENT"
-          },
-          {
-            "id": 121,
-            "origin_id": 74,
-            "origin_slot": 0,
-            "target_id": 83,
-            "target_slot": 2,
-            "type": "IMAGE"
-          },
-          {
-            "id": 100,
-            "origin_id": -10,
-            "origin_slot": 0,
-            "target_id": 10,
-            "target_slot": 0,
-            "type": "IMAGE"
-          },
-          {
-            "id": 101,
-            "origin_id": -10,
-            "origin_slot": 0,
-            "target_id": 12,
-            "target_slot": 0,
-            "type": "IMAGE"
-          },
-          {
-            "id": 102,
-            "origin_id": -10,
-            "origin_slot": 0,
-            "target_id": 70,
-            "target_slot": 2,
-            "type": "IMAGE"
-          },
-          {
-            "id": 103,
-            "origin_id": -10,
-            "origin_slot": 0,
-            "target_id": 71,
-            "target_slot": 1,
-            "type": "IMAGE"
-          },
-          {
-            "id": 104,
-            "origin_id": -10,
-            "origin_slot": 0,
-            "target_id": 72,
-            "target_slot": 5,
-            "type": "IMAGE"
-          },
-          {
-            "id": 151,
-            "origin_id": -10,
-            "origin_slot": 0,
-            "target_id": 83,
-            "target_slot": 1,
-            "type": "IMAGE"
-          },
-          {
-            "id": 105,
-            "origin_id": -10,
-            "origin_slot": 1,
-            "target_id": 68,
-            "target_slot": 0,
-            "type": "IMAGE"
-          },
-          {
-            "id": 106,
-            "origin_id": -10,
-            "origin_slot": 1,
-            "target_id": 70,
-            "target_slot": 3,
-            "type": "IMAGE"
-          },
-          {
-            "id": 107,
-            "origin_id": -10,
-            "origin_slot": 1,
-            "target_id": 71,
-            "target_slot": 2,
-            "type": "IMAGE"
-          },
-          {
-            "id": 108,
-            "origin_id": -10,
-            "origin_slot": 1,
-            "target_id": 72,
-            "target_slot": 6,
-            "type": "IMAGE"
-          },
-          {
-            "id": 109,
-            "origin_id": -10,
-            "origin_slot": 2,
-            "target_id": 70,
-            "target_slot": 1,
-            "type": "STRING"
-          },
-          {
-            "id": 110,
-            "origin_id": -10,
-            "origin_slot": 3,
-            "target_id": 64,
-            "target_slot": 0,
-            "type": "COMBO"
-          },
-          {
-            "id": 111,
-            "origin_id": -10,
-            "origin_slot": 4,
-            "target_id": 66,
-            "target_slot": 0,
-            "type": "COMBO"
-          },
-          {
-            "id": 112,
-            "origin_id": -10,
-            "origin_slot": 5,
-            "target_id": 67,
-            "target_slot": 0,
-            "type": "COMBO"
-          },
-          {
-            "id": 113,
-            "origin_id": -10,
-            "origin_slot": 6,
-            "target_id": 65,
-            "target_slot": 1,
-            "type": "COMBO"
-          },
-          {
-            "id": 114,
-            "origin_id": -10,
-            "origin_slot": 7,
-            "target_id": 65,
-            "target_slot": 2,
-            "type": "FLOAT"
-          },
-          {
-            "id": 115,
-            "origin_id": -10,
-            "origin_slot": 8,
-            "target_id": 73,
-            "target_slot": 1,
-            "type": "INT"
-          },
-          {
-            "id": 116,
-            "origin_id": -10,
-            "origin_slot": 9,
-            "target_id": 73,
-            "target_slot": 2,
-            "type": "INT"
-          },
-          {
-            "id": 117,
-            "origin_id": -10,
-            "origin_slot": 10,
-            "target_id": 73,
-            "target_slot": 3,
-            "type": "FLOAT"
-          },
-          {
-            "id": 118,
-            "origin_id": -10,
-            "origin_slot": 11,
-            "target_id": 73,
-            "target_slot": 4,
-            "type": "COMBO"
-          },
-          {
-            "id": 119,
-            "origin_id": -10,
-            "origin_slot": 12,
-            "target_id": 73,
-            "target_slot": 5,
-            "type": "COMBO"
-          },
-          {
-            "id": 120,
-            "origin_id": -10,
-            "origin_slot": 13,
-            "target_id": 73,
-            "target_slot": 9,
-            "type": "FLOAT"
-          },
-          {
-            "id": 150,
-            "origin_id": -10,
-            "origin_slot": 14,
-            "target_id": 83,
-            "target_slot": 0,
-            "type": "BOOLEAN"
-          }
-        ],
-        "extra": {}
       }
     ]
   },
@@ -4167,10 +2213,10 @@
     "VHS_MetadataImage": true,
     "VHS_KeepIntermediate": true,
     "ds": {
-      "scale": 0.7409171611756106,
+      "scale": 0.7186047283579775,
       "offset": [
-        951.5456905283266,
-        542.6999901249343
+        190.49503417254553,
+        486.56338431573636
       ]
     }
   },

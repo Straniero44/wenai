@@ -4,7 +4,7 @@
 
 - **3dA 生图工作流**（`nsfw-3dA-tag-v1.0.json` = 标签版 / `nsfw-3dA-nl-v1.0.json` = 自然语言版）：供本分支 `SKILL.*.md` 对接使用，直接生成二次元 3D 图。
 - **aTo3D 二次元转 3D 工具流**（`nsfw-aTo3D-tag-v1.0.json` / `nsfw-aTo3D-nl-v1.0.json`）：**不供 SKILL 对接使用**，工作流自带二次元图生成部分：先生成/重绘二次元底图，再转换为 3D 渲染图。
-- **3dR 真人 3D 生图工作流**（`nsfw-3dR-v1.0.json`）：供 `SKILL.3dR.md` 对接使用，MOSS Image 出真人底图并叠加 Blender3D 渲染 LoRA，再由 Krea2 Turbo 做换头/换脸修正。
+- **3dR 真人 3D 生图工作流**（`nsfw-3dR-v1.0.json`）：供 `SKILL.3dR.md` 对接使用，MOSS Image 出真人底图并叠加 Blender3D 渲染 LoRA。
 
 ---
 
@@ -96,40 +96,32 @@
 
 > **真人 3D 版**，供 `SKILL.3dR.md` 对接使用。
 
-适配：**MOSS Image**（真人底图 + Blender3D 渲染 LoRA）+ **Krea2 Turbo**（换头/换脸一致性修正）
+适配模型：**MOSS Image**（真人底图 + Blender3D 渲染 LoRA）
 
-## 流程（两段式，输出两张图）
+## 流程（单段式，一次输出一张图）
 
-1. **真人 3D 底图（MOSS）**：LoadImage（节点 76，默认真人参考图）→ 可选 TextGenerate 扩写提示词 → MOSS Image KSampler（节点 18:7，12 步 / CFG 1）+ MOSS NSFW LoRA（0.7）+ Blender3D 渲染 LoRA（0.8）→ 输出 `nsfw-real/image-mt-3d`
-2. **换头/换脸修正（Krea2）**：以 MOSS 结果为第一图、节点 76 为第二图 → Krea2EditGroundedEncode（节点 78 选 head_swap / face_swap）→ Krea2 Turbo KSampler（节点 75:73，8 步 / CFG 1）→ 输出 `nsfw-real/image-kt-3d`
+LoadImage 已移除，纯文生图：正面提示词（节点 85）→ 可选 TextGenerate 扩写 → MOSS Image KSampler（节点 18:7，12 步 / CFG 1）+ MOSS NSFW LoRA（0.7）+ Blender3D 渲染 LoRA（0.8）→ 输出 `nsfw-real/image-mt-3d`
 
 ## 节点结构（关键）
 
 | 节点 | 类型 | 作用 |
 |---|---|---|
 | 19 | ResolutionSelector | 画幅：3:4，约 1MP，16 对齐 |
-| 76 | LoadImage | 真人参考图（默认 aria-real.jpg） |
 | 85 | PrimitiveStringMultiline | 正面提示词输入口 |
 | 86 | PrimitiveStringMultiline | 负向提示词（`@blender`） |
 | 18:11 / 18:16 | TextGenerate / ComfySwitchNode | 可选提示词扩写（默认关闭） |
 | 18:1 / 18:2 / 18:3 | UNETLoader / CLIPLoader / VAELoader | MOSS Image + Qwen3.5 9B + Flux2 VAE |
 | 18:37 / 18:87 | LoraLoaderModelOnly | MOSS NSFW LoRA（0.7）/ Blender3D 渲染 LoRA（0.8） |
 | 18:7 | KSampler | 12 步 / CFG 1 / euler / simple |
-| 18:8 | VAEDecode | MOSS 结果 → `nsfw-real/image-mt-3d` |
-| 81 / 82 / 78 | PrimitiveStringMultiline ×2 / ComfySwitchNode | 换头（head_swap）/ 换脸（face_swap）提示切换 |
-| 75:64 / 75:65 / 75:66 / 75:67 | UNETLoader / LoraLoaderModelOnly / CLIPLoader / VAELoader | Krea2 Turbo + identity edit LoRA + Qwen3-VL 4B + Qwen-Image VAE |
-| 75:70 / 75:71 / 75:72 | Krea2EditGroundedEncode ×2 / Krea2EditModelPatch | 正/负条件与编辑模型补丁 |
-| 75:73 | KSampler | 8 步 / CFG 1 / euler / simple |
-| 75:83 | ComfySwitchNode | kt 输出选择（默认 False = MOSS 结果，True = Krea2 结果） |
-| 9 / 77 | SaveImage | `nsfw-real/image-mt-3d` / `nsfw-real/image-kt-3d` |
+| 18:8 | VAEDecode | 解码 |
+| 9 | SaveImage | 输出 `nsfw-real/image-mt-3d` |
 
 ## 使用方法
 
-1. 导入 JSON，确认模型：MOSS Image、Qwen3.5 9B、Flux2 VAE、MOSS NSFW LoRA、Blender3D 渲染 LoRA、Krea2 Turbo、identity edit LoRA、Qwen3-VL 4B、Qwen-Image VAE
+1. 导入 JSON，确认模型：MOSS Image、Qwen3.5 9B、Flux2 VAE、MOSS NSFW LoRA、Blender3D 渲染 LoRA
 2. 节点 85 写真人写实提示词；节点 86 为负向（`@blender`）
-3. 节点 76 上传真人参考图（用于换头/换脸）
-4. 节点 78 选 head_swap / face_swap；节点 75:83 选最终 kt 输出（MOSS / Krea2）
-5. Agent 对接：`SKILL.3dR.md`，提示词写节点 85
+3. 画幅在节点 19 调整（默认 3:4 / 约 1MP）
+4. Agent 对接：`SKILL.3dR.md`，提示词写节点 85
 
 ---
 

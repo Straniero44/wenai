@@ -46,7 +46,7 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 
 ### 4. 生图环境
 
-本 skill 的生图流程适配 **ComfyUI** 环境，生图工作流为**二次元 3D（anime 3D）风格**——基于 Nova Anime3D XL / Nova 3DCG AM 模型与 Danbooru 标签 / 自然语言体系，提供两个版本：
+本 skill 的生图流程适配 **ComfyUI** 环境，生图工作流涵盖**二次元 3D（anime 3D）**与**三次元 3D**两种风格——基于 Nova Anime3D XL / Nova 3DCG AM / MOSS Image 模型与 Danbooru 标签 / 自然语言体系，提供三个版本：
 
 - **3dA tag v1.0（`nsfw-3dA-tag-v1.0.json`，当前使用）**：Nova Anime3D XL 模型，质量前缀 `masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered`
 - **3dA nl v1.0（`nsfw-3dA-nl-v1.0.json`，自然语言版）**：Nova 3DCG AM 模型，质量前缀 `masterpiece, best quality, score_9, score_8, score_7, year 2025, newest, highres, absurdres, very aesthetic, 3d, rendered, cgi`
@@ -55,7 +55,7 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 - 女主固定特征标签 / 固定特征自然语言描述需与你的 LoRA / 人设保持一致，保证出图形象统一
 - 工作流文件均位于 `workflows/` 目录：不带 `-raw` 后缀的为 **API 格式**（Agent 对接用），带 `-raw` 后缀的为 **UI 格式**（可在 ComfyUI 界面中直接导入显示），详见 `workflows/WORKFLOW.md`
 - 另有两条**二次元转 3D 工具流**：`nsfw-aTo3D-tag-v1.0.json` 与 `nsfw-aTo3D-nl-v1.0.json`
-  - ⚠️ 它们**不适用于本分支的 `SKILL.*.md`**：skill 的生图规则只对应 3dA tag / 3dA nl
+  - ⚠️ 它们**不适用于本分支的 `SKILL.*.md`**：skill 的生图规则只对应 3dA tag / 3dA nl / 3dR 工作流
   - 工作流**自带二次元图生成部分**：先按对应风格生成/重绘二次元底图，再用 Qwen-Image 2.1 Turbo 转换为 3D 渲染图，一次输出二次元底图与 3D 图（3D 图前缀 `nsfw-anime/nsfw-img-3d`）
   - 适合需要「从二次元到 3D」完整出图时作为独立工具流单独调用，不参与 skill 的自动生图流程，详见 `workflows/WORKFLOW.md`
 - 请将 `image_generate` 指向你的 ComfyUI 服务并加载对应工作流
@@ -71,7 +71,7 @@ wenai/
 ├── HEARTBEAT.md          # 主动心动（心跳）：随机主动消息（可选，需 Agent 心跳功能）
 ├── CRON.md               # 主动心动（定时）：按节奏主动消息（可选，需 Agent 定时任务功能）
 ├── workflows/            # ComfyUI 生图工作流（详见 workflows/WORKFLOW.md）
-│   ├── WORKFLOW.md       # 工作流说明：节点结构 / 使用方法 / 注意事项
+│   ├── WORKFLOW.md       # 工作流说明：节点结构 / 使用方法 / 注意
 │   ├── nsfw-3dA-tag-v1.0.json / -raw.json
 │   ├── nsfw-3dA-nl-v1.0.json / -raw.json
 │   ├── nsfw-3dR-v1.0.json / -raw.json

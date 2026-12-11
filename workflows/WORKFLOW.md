@@ -94,15 +94,11 @@
 
 # 生图工作流 3dR v1.0（nsfw-3dR-v1.0.json）
 
-> **真人 3D 版**，供 `SKILL.3dR.md` 对接使用。
+> **真人 3D 版**。
 
 适配模型：**MOSS Image**（真人底图 + Blender3D 渲染 LoRA）
 
-## 流程
-
-节点 85 提示词 → MOSS Image 采样（节点 18:7）→ 输出 `nsfw-real/image-mt-3d`
-
-## 节点结构（关键）
+## 节点结构
 
 | 节点 | 类型 | 作用 |
 |---|---|---|
@@ -145,7 +141,7 @@
 1. **二次元底图（工作流自带生成）**：默认按提示词文生图（节点 19 可选上传参考图做图生图）→ KSampler（节点 5，28 步 / CFG 5.5 / euler_ancestral）→ 输出 `nsfw-anime/nsfw-img`
 2. **3D 转换**：底图缩放至约 1MP → TextEncodeQwenImage21（节点 180，固定英文转换提示）→ Qwen-Image 2.1 Turbo KSampler（节点 182，8 步 / CFG 1 / euler / simple）→ 输出 `nsfw-anime/nsfw-img-3d`
 
-## 节点结构（关键）
+## 节点结构
 
 | 节点 | 类型 | 作用 |
 |---|---|---|
@@ -188,7 +184,7 @@
 1. **二次元底图（工作流自带生成）**：默认按提示词文生图（节点 20 可选上传参考图做图生图）→ KSampler（节点 14，28 步 / CFG 4.5 / euler_ancestral）→ 输出 `nsfw-anime/nsfw-img`
 2. **3D 转换**：底图缩放至约 1MP → TextEncodeQwenImage21（节点 31，固定英文转换提示）→ Qwen-Image 2.1 Turbo KSampler（节点 33，8 步 / CFG 1 / euler / simple）→ 输出 `nsfw-anime/nsfw-img-3d`
 
-## 节点结构（关键）
+## 节点结构
 
 | 节点 | 类型 | 作用 |
 |---|---|---|

@@ -42,7 +42,7 @@ description: "成人百合亲密角色扮演工作流，涵盖场景引导、露
    - 用户固定特征（自定义，首次使用时按角色设定填写）: `<用户特征标签，如 1girl, hair color, hairstyle, eye color, body type...>`
    - 双人/多人生图统一加: `correct anatomy`, 人数标签（如 `2girls` / `3girls`）, `four limbs visible`
    - 失禁/喷尿固定组合: `peeing` + `yellow urine`；不用 `golden shower` / `urination`；不得用自然语言短语替代标签
-   - 将 `assets/profile.md` 里的身体状态体现在图里：经期、体力与敏感状态等；档案没写的细节不编造；描述和档案必须一致
+   - 将 `assets/profile.md` 里的身体状态体现在图里：经期等；档案没写的细节不编造
    - 文件名: `wenai_<角色名>_<场景>_<5位序号>`（序号从记忆取下一个）
 3. 图片一律用 `message` 工具发送到 `[用户名]` 所在会话（带色气文字旁白），不依赖自动投递。
 4. **图片发送后必须立即完成以下步骤（按顺序执行）**：

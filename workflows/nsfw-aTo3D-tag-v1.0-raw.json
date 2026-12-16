@@ -1,8 +1,8 @@
 {
   "id": "4885febb-3703-4e36-9d2c-64282ef00800",
   "revision": 0,
-  "last_node_id": 185,
-  "last_link_id": 447,
+  "last_node_id": 187,
+  "last_link_id": 450,
   "nodes": [
     {
       "id": 13,
@@ -658,7 +658,7 @@
       ],
       "title": "保存 2D 原图",
       "widgets_values": [
-        "nsfw-anime/nsfw-img"
+        "nsfw-aTo3D/2d-raw"
       ],
       "widgets_values_named": {
         "filename_prefix": "nsfw-aTo3D/2d-raw"
@@ -939,19 +939,20 @@
           "type": "IMAGE",
           "links": [
             433,
-            435
+            435,
+            450
           ]
         }
       ],
-      "title": "缩放至 1MP (32对齐)",
+      "title": "缩放至 1.3MP (32对齐)",
       "widgets_values": [
         "lanczos",
-        1,
+        1.3,
         32
       ],
       "widgets_values_named": {
         "upscale_method": "lanczos",
-        "megapixels": 1,
+        "megapixels": 1.3,
         "resolution_steps": 32
       }
     },
@@ -1204,14 +1205,14 @@
       ],
       "title": "Qwen2.1 转 3D 编码 (Prompt)",
       "widgets_values": [
-        "Convert this image into a high-end 3D anime CGI render in Blender and Unreal Engine 5 style. Keep the exact same composition, camera angle, character poses, anatomy, hair colors, hairstyles, eye colors, breast sizes, facial expressions, fluids, and background completely unchanged. Re-render all characters and surfaces with dreamy smooth polished 3D skin, soft subsurface scattering, subtle wet oily skin highlights, sculpted 3D hair strands, and rich cinematic 3D lighting.",
+        "Convert this image into a high-end 3D anime CGI render in Blender style. Strictly preserve the exact original exposure, brightness level, ambient lighting, color temperature, vibrant color palette, composition, camera angle, character poses, anatomy, hair colors, hairstyles, eye colors, pupils, breast sizes, facial expressions, clothing patterns, accessories, jewelry, glasses, fluids, and every small detail in both the foreground and background without omitting, simplifying, darkening, or altering the original lighting mood. Re-render all characters and surfaces with smooth polished 3D skin, soft subsurface scattering, subtle glossy skin highlights, finely sculpted 3D hair strands, and clean natural 3D shading that faithfully matches the source image's exact lighting and tone.",
         "",
-        1024
+        1280
       ],
       "widgets_values_named": {
-        "prompt": "Convert this image into a high-end 3D anime CGI render in Blender and Unreal Engine 5 style. Keep the exact same composition, camera angle, character poses, anatomy, hair colors, hairstyles, eye colors, breast sizes, facial expressions, fluids, and background completely unchanged. Re-render all characters and surfaces with dreamy smooth polished 3D skin, soft subsurface scattering, subtle wet oily skin highlights, sculpted 3D hair strands, and rich cinematic 3D lighting.",
+        "prompt": "Convert this image into a high-end 3D anime CGI render in Blender style. Strictly preserve the exact original exposure, brightness level, ambient lighting, color temperature, vibrant color palette, composition, camera angle, character poses, anatomy, hair colors, hairstyles, eye colors, pupils, breast sizes, facial expressions, clothing patterns, accessories, jewelry, glasses, fluids, and every small detail in both the foreground and background without omitting, simplifying, darkening, or altering the original lighting mood. Re-render all characters and surfaces with smooth polished 3D skin, soft subsurface scattering, subtle glossy skin highlights, finely sculpted 3D hair strands, and clean natural 3D shading that faithfully matches the source image's exact lighting and tone.",
         "negative_prompt": "",
-        "resolution": 1024
+        "resolution": 1280
       }
     },
     {
@@ -1374,8 +1375,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            446,
-            447
+            448
           ]
         }
       ],
@@ -1393,7 +1393,7 @@
         460
       ],
       "flags": {},
-      "order": 25,
+      "order": 27,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ImageCompare"
@@ -1429,7 +1429,7 @@
         360
       ],
       "flags": {},
-      "order": 26,
+      "order": 28,
       "mode": 0,
       "properties": {
         "Node name for S&R": "SaveImage"
@@ -1454,6 +1454,94 @@
       ],
       "widgets_values_named": {
         "filename_prefix": "nsfw-anime/nsfw-img-3d"
+      }
+    },
+    {
+      "id": 186,
+      "type": "Images to RGB",
+      "pos": [
+        3200,
+        555
+      ],
+      "size": [
+        320,
+        60
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Images to RGB"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 448
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            449
+          ]
+        }
+      ],
+      "title": "转 RGB (去 Alpha 通道)"
+    },
+    {
+      "id": 187,
+      "type": "ColorMatchV2",
+      "pos": [
+        3200,
+        665
+      ],
+      "size": [
+        320,
+        126
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ColorMatchV2"
+      },
+      "inputs": [
+        {
+          "name": "image_target",
+          "type": "IMAGE",
+          "link": 449
+        },
+        {
+          "name": "image_ref",
+          "type": "IMAGE",
+          "link": 450
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            446,
+            447
+          ]
+        }
+      ],
+      "title": "色调亮度匹配 (对齐原图)",
+      "widgets_values": [
+        "mkl",
+        0.8,
+        true
+      ],
+      "widgets_values_named": {
+        "method": "mkl",
+        "strength": 0.8,
+        "multithread": true
       }
     }
   ],
@@ -1748,7 +1836,7 @@
     ],
     [
       447,
-      183,
+      187,
       0,
       185,
       0,
@@ -1764,9 +1852,33 @@
     ],
     [
       446,
-      183,
+      187,
       0,
       184,
+      1,
+      "IMAGE"
+    ],
+    [
+      448,
+      183,
+      0,
+      186,
+      0,
+      "IMAGE"
+    ],
+    [
+      449,
+      186,
+      0,
+      187,
+      0,
+      "IMAGE"
+    ],
+    [
+      450,
+      175,
+      0,
+      187,
       1,
       "IMAGE"
     ],
@@ -1814,8 +1926,8 @@
     "ds": {
       "scale": 0.7223333333333357,
       "offset": [
-        -2551.08168686385,
-        281.88882545982506
+        -1461.0955590535884,
+        424.94375417121256
       ]
     },
     "frontendVersion": "1.61.16",

@@ -146,10 +146,12 @@
 | 17 | StringConcatenate | 第一段正面提示词拼接（string_b 为输入口） |
 | 19~23 | LoadImage / VAEEncode / ImageBatchFilter / easy mathString / easy ifElse | 输入图检测（空图=文生图，有图=图生图） |
 | 5 | KSampler | 28 步 / CFG 5.5 / euler_ancestral / normal |
-| 7 | SaveImage | 二次元底图 `nsfw-anime/nsfw-img` |
+| 7 | SaveImage | 二次元底图 `nsfw-aTo3D/2d-raw` |
+| 175 / 176 | ImageScaleToTotalPixels / GetImageSize | 输入图缩放至 1.3MP（32 对齐） |
 | 177 / 178 / 179 | UNETLoader / CLIPLoader / VAELoader | Qwen-Image 2.1 Turbo + qwen3vl_8b + Qwen-Image 2.1 VAE |
-| 180 | TextEncodeQwenImage21 | 固定 3D 转换提示（保持构图/姿势/特征不变，重渲染 3D 质感） |
+| 180 | TextEncodeQwenImage21 | 固定 3D 转换提示（保持曝光/亮度/色调/构图/姿势/特征不变，重渲染 3D 质感） |
 | 182 | KSampler | 8 步 / CFG 1 / euler / simple |
+| 186 / 187 | Images to RGB / ColorMatchV2 | 转 RGB 去 Alpha、色调亮度匹配（对齐原图，strength 0.8） |
 | 184 | ImageCompare | 2D / 3D 对比预览 |
 | 185 | SaveImage | 3D 输出 `nsfw-anime/nsfw-img-3d` |
 
@@ -159,7 +161,7 @@
 2. 第一段默认按提示词生成二次元底图；需要时在节点 19 上传参考图做图生图
 3. 第一段提示词写入节点 **17 的 string_b**（人物/场景/动作标签），会自动拼接节点 18 的 `asanagi style`
 4. 第二段转换提示固定在节点 180，一般无需修改
-5. 运行后同时得到 `nsfw-anime/nsfw-img` 与 `nsfw-anime/nsfw-img-3d` 两张图
+5. 运行后同时得到 `nsfw-aTo3D/2d-raw` 与 `nsfw-anime/nsfw-img-3d` 两张图
 
 ## 注意
 
@@ -188,9 +190,11 @@
 | 20~24 | LoadImage / ImageBatchFilter / VAEEncode / easy mathString / easy ifElse | 输入图检测（空图=文生图，有图=图生图） |
 | 14 | KSampler | 28 步 / CFG 4.5 / euler_ancestral / normal |
 | 16 | SaveImage | 二次元底图 `nsfw-anime/nsfw-img` |
+| 26 | ImageScaleToTotalPixels | 输入图缩放至 1.3MP（32 对齐） |
 | 28 / 29 / 30 | UNETLoader / CLIPLoader / VAELoader | Qwen-Image 2.1 Turbo + qwen3vl_8b + Qwen-Image 2.1 VAE |
-| 31 | TextEncodeQwenImage21 | 固定 3D 转换提示（保持构图/姿势/特征不变） |
+| 31 | TextEncodeQwenImage21 | 固定 3D 转换提示（保持曝光/亮度/色调/构图/姿势/特征不变） |
 | 33 | KSampler | 8 步 / CFG 1 / euler / simple |
+| 37 / 38 | Images to RGB / ColorMatchV2 | 转 RGB 去 Alpha、色调亮度匹配（对齐原图，strength 0.8） |
 | 35 | ImageCompare | 2D / 3D 对比预览 |
 | 36 | SaveImage | 3D 输出 `nsfw-anime/nsfw-img-3d` |
 

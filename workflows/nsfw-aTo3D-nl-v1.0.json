@@ -320,7 +320,7 @@
   "26": {
     "inputs": {
       "upscale_method": "lanczos",
-      "megapixels": 1,
+      "megapixels": 1.3,
       "resolution_steps": 32,
       "image": [
         "15",
@@ -329,7 +329,7 @@
     },
     "class_type": "ImageScaleToTotalPixels",
     "_meta": {
-      "title": "缩放至 1MP (32对齐)"
+      "title": "缩放至 1.3MP (32对齐)"
     }
   },
   "27": {
@@ -376,9 +376,9 @@
   },
   "31": {
     "inputs": {
-      "prompt": "Convert this image into a high-end 3D anime CGI render in Blender and Unreal Engine 5 style. Keep the exact same composition, camera angle, character poses, anatomy, hair colors, hairstyles, eye colors, breast sizes, facial expressions, fluids, and background completely unchanged. Re-render all characters and surfaces with dreamy smooth polished 3D skin, soft subsurface scattering, subtle wet oily skin highlights, sculpted 3D hair strands, and rich cinematic 3D lighting.",
+      "prompt": "Convert this image into a high-end 3D anime CGI render in Blender style. Strictly preserve the exact original exposure, brightness level, ambient lighting, color temperature, vibrant color palette, composition, camera angle, character poses, anatomy, hair colors, hairstyles, eye colors, pupils, breast sizes, facial expressions, clothing patterns, accessories, jewelry, glasses, fluids, and every small detail in both the foreground and background without omitting, simplifying, darkening, or altering the original lighting mood. Re-render all characters and surfaces with smooth polished 3D skin, soft subsurface scattering, subtle glossy skin highlights, finely sculpted 3D hair strands, and clean natural 3D shading that faithfully matches the source image's exact lighting and tone.",
       "negative_prompt": "",
-      "resolution": 1024,
+      "resolution": 1280,
       "clip": [
         "29",
         0
@@ -473,7 +473,7 @@
         0
       ],
       "image_b": [
-        "34",
+        "38",
         0
       ]
     },
@@ -486,13 +486,44 @@
     "inputs": {
       "filename_prefix": "nsfw-anime/nsfw-img-3d",
       "images": [
-        "34",
+        "38",
         0
       ]
     },
     "class_type": "SaveImage",
     "_meta": {
       "title": "保存 3D 成品图"
+    }
+  },
+  "37": {
+    "inputs": {
+      "images": [
+        "34",
+        0
+      ]
+    },
+    "class_type": "Images to RGB",
+    "_meta": {
+      "title": "转 RGB (去 Alpha 通道)"
+    }
+  },
+  "38": {
+    "inputs": {
+      "method": "mkl",
+      "strength": 0.8,
+      "multithread": true,
+      "image_target": [
+        "37",
+        0
+      ],
+      "image_ref": [
+        "26",
+        0
+      ]
+    },
+    "class_type": "ColorMatchV2",
+    "_meta": {
+      "title": "色调亮度匹配 (对齐原图)"
     }
   }
 }

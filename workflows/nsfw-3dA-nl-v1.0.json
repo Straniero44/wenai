@@ -219,7 +219,7 @@
   },
   "18": {
     "inputs": {
-      "value": "\n@asanagi, 3D, rendered"
+      "value": "\n@asanagi, 3D, rendered, height difference, size difference"
     },
     "class_type": "PrimitiveStringMultiline",
     "_meta": {

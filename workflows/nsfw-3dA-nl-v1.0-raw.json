@@ -762,10 +762,10 @@
       ],
       "title": "补充提示词 B (Prompt B)",
       "widgets_values": [
-        "\n@asanagi, 3D, rendered"
+        "\n@asanagi, 3D, rendered, height difference, size difference"
       ],
       "widgets_values_named": {
-        "value": "\n@asanagi, 3D, rendered"
+        "value": "\n@asanagi, 3D, rendered, height difference, size difference"
       }
     },
     {

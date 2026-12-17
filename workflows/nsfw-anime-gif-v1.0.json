@@ -232,7 +232,7 @@
         "29",
         0
       ],
-      "delimiter": ""
+      "delimiter": ", "
     },
     "class_type": "StringConcatenate",
     "_meta": {

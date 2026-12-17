@@ -98,7 +98,7 @@
         0
       ],
       "string_b": "masterpiece, best quality, amazing quality, very aesthetic, high resolution, ultra-detailed, absurdres, newest, scenery, 3D, rendered, rating_explicit, 1girl, 1boy, heterosexual, nude, correct anatomy, four limbs visible, black hair, long hair, purple eyes, muscular male, standing sex, reverse suspended congress, facing viewer, holding legs, m legs, spread legs, from below, low angle, anal, anal penetration, deep penetration, scat, feces, peeing, yellow urine, head back, ahegao, rolling eyes, heart-shaped pupils, tears, crying, blush, open mouth, tongue out, saliva, drooling, sweat, bathroom, tiles, bright lighting, full body",
-      "delimiter": ""
+      "delimiter": ", "
     },
     "class_type": "StringConcatenate",
     "_meta": {

@@ -107,7 +107,7 @@
   },
   "18": {
     "inputs": {
-      "value": "@asanagi, 3D, rendered"
+      "value": "@asanagi, 3D, rendered, height difference, size difference"
     },
     "class_type": "PrimitiveString",
     "_meta": {

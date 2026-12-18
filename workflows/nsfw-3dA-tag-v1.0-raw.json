@@ -125,10 +125,10 @@
         }
       ],
       "widgets_values": [
-        "@asanagi, 3D, rendered"
+        "@asanagi, 3D, rendered, height difference, size difference"
       ],
       "widgets_values_named": {
-        "value": "@asanagi, 3D, rendered"
+        "value": "@asanagi, 3D, rendered, height difference, size difference"
       }
     },
     {

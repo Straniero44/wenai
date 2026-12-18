@@ -79,10 +79,10 @@
         "Node name for S&R": "PrimitiveString"
       },
       "widgets_values": [
-        "zPDXL3, Asanagi"
+        "zPDXL3, Asanagi, height difference, size difference"
       ],
       "widgets_values_named": {
-        "value": "zPDXL3, Asanagi"
+        "value": "zPDXL3, Asanagi, height difference, size difference"
       }
     },
     {

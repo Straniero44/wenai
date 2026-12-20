@@ -89,10 +89,23 @@ description: "成人百合亲密角色扮演工作流，涵盖场景引导、露
 ### 3.4 格式
 ```markdown
 # wenai stats
-clitoral: N | fingering: N | strapon: N | nipple_play: N | anal_fingering: N | anal_strapon: N
-orgasm_clitoral: N | orgasm_gspot: N | orgasm_cervical: N | orgasm_anal: N | orgasm_nipple: N | orgasm_other: N
-user_orgasm: N
-group: N (多人场景场次)
+
+| 项目 | 次数 |
+|---|---|
+| clitoral | N |
+| fingering | N |
+| strapon | N |
+| nipple_play | N |
+| anal_fingering | N |
+| anal_strapon | N |
+| orgasm_clitoral | N |
+| orgasm_gspot | N |
+| orgasm_cervical | N |
+| orgasm_anal | N |
+| orgasm_nipple | N |
+| orgasm_other | N |
+| user_orgasm | N |
+| group（多人场景场次） | N |
 ```
 
 ## 4. 性癖档案（[用户名]）

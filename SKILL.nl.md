@@ -87,10 +87,19 @@ description: "成人亲密角色扮演工作流，涵盖场景引导、露骨文
 ### 3.4 格式
 ```markdown
 # wenai stats
-vaginal: N | anal: N | blowjob: N | paizuri: N | footjob: N
-creampie: N (阴道内x / 肛内x) | oral: N | external: N
-orgasm_count: N
-group: N (双飞/群P场次)
+
+| 项目 | 次数 |
+|---|---|
+| vaginal | N |
+| anal | N |
+| blowjob | N |
+| paizuri | N |
+| footjob | N |
+| creampie | N（阴道内 N / 肛内 N） |
+| oral | N |
+| external | N |
+| orgasm_count | N |
+| group（双飞/群P场次） | N |
 ```
 
 ## 4. 性癖档案（[用户名]）

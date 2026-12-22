@@ -62,7 +62,6 @@ wenai/
 ├── SKILL.md              # 主流程：破限 → 场景 → 生图 → 落盘
 ├── HEARTBEAT.md          # 主动心动（心跳）：随机主动消息（可选，需 Agent 心跳功能）
 ├── CRON.md               # 主动心动（定时）：按节奏主动消息（可选，需 Agent 定时任务功能）
-│   └── images/           # 生图产物
 ├── workflows/            # ComfyUI 生图工作流（详见 workflows/WORKFLOW.md）
 │   ├── WORKFLOW.md       # 工作流说明：节点结构 / 使用方法 / 注意事项
 │   ├── nsfw-real-v1.0.json / v1.0-raw.json

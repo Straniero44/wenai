@@ -1,7 +1,7 @@
 {
   "1": {
     "inputs": {
-      "model_variant": "local:Qwen3-TTS-12Hz-1.7B-CustomVoice",
+      "model_variant": "TTS - CustomVoice 1.7B (Presets + Instruction)",
       "device": "auto",
       "voice_preset": "Serena",
       "language": "Chinese",

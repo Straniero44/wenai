@@ -154,10 +154,8 @@ def main():
     ap.add_argument("-p", "--prompt", help="prompt 文本（也可以用位置参数）")
     ap.add_argument("prompt_pos", nargs="?", help="prompt 文本")
     ap.add_argument("-f", "--prompt-file", help="从文件读取 prompt")
-    ap.add_argument("--workflow", help="workflow JSON 路径（覆盖 COMFY_IMAGE_WORKFLOW）")
     ap.add_argument("--out", help="输出文件或目录（默认 outputs/images/）")
     ap.add_argument("-i", "--image", "--input-image", dest="input_image", help="参考图路径（图生图/编辑，可选）")
-    ap.add_argument("--timeout", type=float, help="超时秒数（默认 COMFY_TIMEOUT_MS/1000）")
     args = ap.parse_args()
 
     prompt = args.prompt or args.prompt_pos
@@ -167,7 +165,7 @@ def main():
         raise SystemExit("缺少 prompt：用 -p/位置参数/-f 提供")
 
     base_url = env("COMFY_BASE_URL", "http://127.0.0.1:8188").rstrip("/")
-    wf_path = Path(args.workflow or env("COMFY_IMAGE_WORKFLOW", "workflows/nsfw-auto-v2.0.json")).expanduser()
+    wf_path = Path(env("COMFY_IMAGE_WORKFLOW", "workflows/nsfw-auto-v2.0.json")).expanduser()
     if not wf_path.is_absolute():
         wf_path = ROOT / wf_path
     prompt_node = str(env("COMFY_IMAGE_PROMPT_NODE_ID", "29"))
@@ -178,7 +176,7 @@ def main():
 
     timeout_ms = int(env("COMFY_TIMEOUT_MS", "300000"))
     poll_ms = int(env("COMFY_POLL_INTERVAL_MS", "1500"))
-    timeout_s = args.timeout if args.timeout else timeout_ms / 1000.0
+    timeout_s = timeout_ms / 1000.0
 
     workflow = json.loads(wf_path.read_text(encoding="utf-8"))
     node = workflow.get(prompt_node)

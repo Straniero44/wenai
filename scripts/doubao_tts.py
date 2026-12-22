@@ -132,8 +132,6 @@ def main():
     ap.add_argument("text_pos", nargs="?")
     ap.add_argument("-f", "--text-file", help="从文件读取台词")
     ap.add_argument("--out", help="输出文件或目录（默认 outputs/audios/）")
-    ap.add_argument("--voice", help="音色（覆盖 VOLCENGINE_TTS_VOICE）")
-    ap.add_argument("--timeout", type=float, help="超时秒数")
     args = ap.parse_args()
 
     text = args.text or args.text_pos
@@ -149,11 +147,11 @@ def main():
         raise SystemExit("缺少 VOLCENGINE_TTS_API_KEY（写在 repo 根目录 .env 里）")
     base_url = env("VOLCENGINE_TTS_BASE_URL", "https://voice.cn-beijing.volces.com")
     resource_id = env("VOLCENGINE_TTS_RESOURCE_ID", "doubao-seed-tts-3.0")
-    voice = args.voice or env("VOLCENGINE_TTS_VOICE")
+    voice = env("VOLCENGINE_TTS_VOICE")
     if not voice:
         raise SystemExit("缺少音色：设置 VOLCENGINE_TTS_VOICE 或用 --voice")
     timeout_ms = int(env("VOLCENGINE_TTS_TIMEOUT_MS", "30000"))
-    timeout_s = args.timeout if args.timeout else timeout_ms / 1000.0
+    timeout_s = timeout_ms / 1000.0
 
     audio = synth(text, api_key, voice, resource_id, base_url, timeout_s)
 

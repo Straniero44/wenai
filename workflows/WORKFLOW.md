@@ -191,6 +191,7 @@
 | **29 / 31** | PrimitiveStringMultiline | **手写提示词输入口（29 的 value = 正向完整提示词）** |
 | 25:x 组 | CheckpointLoaderSimple / LoraLoader / easy pipeIn / easy pipeEdit / KSampler / VAEDecode 等 | WAI-SDXL 静帧生成（含 A1111 BREAK 解析，结构同 tag v2.0，首尾帧） |
 | 236:xx 组 | WanFirstLastFrameToVideo / KSamplerAdvanced ×2 / CreateVideo 等 | 首尾帧图生视频（fp8 unet HIGH/LOW 双档） |
+| 236:301–306 | PathchSageAttentionKJ / ModelPatchTorchSettings / TorchCompileModelAdvanced | Wan 加速链（HIGH/LOW 各一组）：SageAttention 2 → FP16 累加 → TorchCompile |
 | 247 | ImageScaleBy | GIF 压缩：缩图 0.8x |
 | 248 | ImageQuantize | GIF 压缩：128 色 bayer-8 |
 | 243 | VHS_VideoCombine | GIF 输出（12fps 无限循环，前缀 nsfw-anime/nsfw-gif） |
@@ -209,6 +210,7 @@
 - **流程时间明显长于 tag v2.0**（视频采样是耗时大头），建议按需切换 workflow
 - 节点 id 带冒号（如 25:18）是子图（subgraph）节点，导入后属正常结构
 - Wan 模型文件名需与本机 models 目录一致
+- Wan 视频段已配加速：SageAttention 2（int8 qk / fp8 pv）+ FP16 累加 + TorchCompile；UNET 加载 dtype 为 fp8_e4m3fn_fast。首次运行 TorchCompile 会编译预热
 
 ---
 

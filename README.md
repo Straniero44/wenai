@@ -67,7 +67,7 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
   - **云 TTS 服务**：如豆包等云端语音合成服务（通过 Agent 的 tts 工具调用）。Seed TTS 3.0 支持在台词文本里写方括号情绪标签，标签清单与用法见 `references/emotion.md`；**不使用 Seed TTS 3.0 模型时，需要用户修改 skill.md 去除情绪标签相关规则**
   - **ComfyUI 本地 TTS**：本分支提供工作流示例（`voice-qwen.json`，适配 Qwen3-TTS），详见 workflows/WORKFLOW.md
 
-### 6. 脚本版（不依赖 OpenClaw 原生工具）
+### 6. 脚本版（不依赖 OpenClaw 原生工具，用于适配不同 Agent 应用）
 
 除上述原生工具流程（`image_generate` / `tts`）外，`scripts/` 目录下提供功能等价的脚本，可替代原生工具使用：
 

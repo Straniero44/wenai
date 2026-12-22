@@ -42,7 +42,7 @@
       "num_beams": 1,
       "repetition_penalty": 1,
       "keep_model_loaded": false,
-      "seed": 4213010679,
+      "seed": 1216894231,
       "keep_last_prompt": false,
       "passthrough": false,
       "frame_count": 12,
@@ -59,7 +59,7 @@
   },
   "240": {
     "inputs": {
-      "switch": true,
+      "switch": false,
       "on_false": [
         "241",
         0
@@ -76,7 +76,7 @@
   },
   "241": {
     "inputs": {
-      "value": ""
+      "value": "Energetic, pronounced, continuous full-range motion transitioning directly from the exact starting pose, expression, and composition of the first frame to the exact ending pose, expression, and composition of the last frame. Strictly anchor the opening moment to the first frame and resolve cleanly into the exact final state of the last frame without drifting. Drive the transition with strong rhythmic momentum, clear noticeable body amplitude, realistic weight shift, visible soft-tissue and hair physics, and dynamic expressive movement throughout the middle frames. Maintain consistent character identity, face, anatomy, lighting, and background across the entire clip, sharp focus, fluid motion, no freezing, no teleporting, no morphing."
     },
     "class_type": "PrimitiveStringMultiline",
     "_meta": {
@@ -97,7 +97,9 @@
     },
     "class_type": "SaveVideo",
     "_meta": {
-      "title": "保存视频"
+      "title": "保存视频",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.49"
     }
   },
   "243": {
@@ -129,7 +131,7 @@
     },
     "class_type": "ImageScaleBy",
     "_meta": {
-      "title": "GIF压缩: 缩图 0.8x"
+      "title": "缩放图像（比例）"
     }
   },
   "248": {
@@ -148,7 +150,7 @@
   },
   "25:18": {
     "inputs": {
-      "value": "asanagi style, height difference, size difference"
+      "value": "asanagi style"
     },
     "class_type": "PrimitiveString",
     "_meta": {
@@ -232,7 +234,7 @@
         "29",
         0
       ],
-      "delimiter": ", "
+      "delimiter": ""
     },
     "class_type": "StringConcatenate",
     "_meta": {
@@ -338,6 +340,67 @@
       "title": "空Latent图像"
     }
   },
+  "25:249": {
+    "inputs": {
+      "model": [
+        "25:13",
+        0
+      ],
+      "pos": [
+        "25:3",
+        0
+      ],
+      "neg": [
+        "25:3",
+        0
+      ],
+      "latent": [
+        "25:23",
+        0
+      ],
+      "vae": [
+        "25:1",
+        2
+      ],
+      "clip": [
+        "25:13",
+        1
+      ]
+    },
+    "class_type": "easy pipeIn",
+    "_meta": {
+      "title": "节点束输入"
+    }
+  },
+  "25:250": {
+    "inputs": {
+      "clip_skip": 0,
+      "optional_positive": [
+        "25:17",
+        0
+      ],
+      "positive_token_normalization": "none",
+      "positive_weight_interpretation": "A1111",
+      "optional_negative": "",
+      "negative_token_normalization": "none",
+      "negative_weight_interpretation": "A1111",
+      "a1111_prompt_style": false,
+      "conditioning_mode": "replace",
+      "average_strength": 1,
+      "old_cond_start": 0,
+      "old_cond_end": 1,
+      "new_cond_start": 0,
+      "new_cond_end": 1,
+      "pipe": [
+        "25:249",
+        0
+      ]
+    },
+    "class_type": "easy pipeEdit",
+    "_meta": {
+      "title": "Positive Encode (A1111 BREAK)"
+    }
+  },
   "236:84": {
     "inputs": {
       "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
@@ -346,40 +409,46 @@
     },
     "class_type": "CLIPLoader",
     "_meta": {
-      "title": "加载CLIP"
+      "title": "加载CLIP",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
     }
   },
   "236:96": {
     "inputs": {
       "unet_name": "Wan2_2-I2V-A14B-NSFW_fast_move-LOW_FP8(lightning_edition)V2.safetensors",
-      "weight_dtype": "default"
+      "weight_dtype": "fp8_e4m3fn_fast"
     },
     "class_type": "UNETLoader",
     "_meta": {
-      "title": "Load Diffusion Model LOW (fp8)"
+      "title": "Load Diffusion Model LOW (fp8)",
+      "cnr_id": "comfy-core"
     }
   },
   "236:95": {
     "inputs": {
       "unet_name": "Wan2_2-I2V-A14B-NSFW_fast_move-HIGH_FP8(lightning_edition)V2.safetensors",
-      "weight_dtype": "default"
+      "weight_dtype": "fp8_e4m3fn_fast"
     },
     "class_type": "UNETLoader",
     "_meta": {
-      "title": "Load Diffusion Model HIGH (fp8)"
+      "title": "Load Diffusion Model HIGH (fp8)",
+      "cnr_id": "comfy-core"
     }
   },
   "236:104": {
     "inputs": {
       "shift": 5.000000000000001,
       "model": [
-        "236:95",
+        "236:303",
         0
       ]
     },
     "class_type": "ModelSamplingSD3",
     "_meta": {
-      "title": "采样算法（SD3）"
+      "title": "采样算法（SD3）",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
     }
   },
   "236:87": {
@@ -395,7 +464,9 @@
     },
     "class_type": "VAEDecode",
     "_meta": {
-      "title": "VAE解码"
+      "title": "VAE解码",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
     }
   },
   "236:94": {
@@ -406,6 +477,7 @@
       ],
       "bit_depth": 8,
       "color_space": "sRGB",
+      "chroma_subsampling": "none",
       "codec": "none",
       "images": [
         "236:87",
@@ -414,7 +486,9 @@
     },
     "class_type": "CreateVideo",
     "_meta": {
-      "title": "创建视频"
+      "title": "创建视频",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
     }
   },
   "236:161": {
@@ -423,7 +497,9 @@
     },
     "class_type": "PrimitiveFloat",
     "_meta": {
-      "title": "Float (Duration)"
+      "title": "Float (Duration)",
+      "cnr_id": "comfy-core",
+      "ver": "0.19.1"
     }
   },
   "236:118": {
@@ -432,7 +508,9 @@
     },
     "class_type": "PrimitiveInt",
     "_meta": {
-      "title": "Int (Steps)"
+      "title": "Int (Steps)",
+      "cnr_id": "comfy-core",
+      "ver": "0.13.0"
     }
   },
   "236:122": {
@@ -441,7 +519,9 @@
     },
     "class_type": "PrimitiveFloat",
     "_meta": {
-      "title": "Float (CFG)"
+      "title": "Float (CFG)",
+      "cnr_id": "comfy-core",
+      "ver": "0.13.0"
     }
   },
   "236:124": {
@@ -450,20 +530,24 @@
     },
     "class_type": "PrimitiveInt",
     "_meta": {
-      "title": "Int (split_step)"
+      "title": "Int (split_step)",
+      "cnr_id": "comfy-core",
+      "ver": "0.13.0"
     }
   },
   "236:103": {
     "inputs": {
       "shift": 5.000000000000001,
       "model": [
-        "236:96",
+        "236:306",
         0
       ]
     },
     "class_type": "ModelSamplingSD3",
     "_meta": {
-      "title": "采样算法（SD3）"
+      "title": "采样算法（SD3）",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
     }
   },
   "236:162": {
@@ -472,7 +556,9 @@
     },
     "class_type": "PrimitiveFloat",
     "_meta": {
-      "title": "Float (FPS)"
+      "title": "Float (FPS)",
+      "cnr_id": "comfy-core",
+      "ver": "0.19.1"
     }
   },
   "236:163": {
@@ -489,7 +575,9 @@
     },
     "class_type": "ComfyMathExpression",
     "_meta": {
-      "title": "数学表达式"
+      "title": "数学表达式",
+      "cnr_id": "comfy-core",
+      "ver": "0.19.1"
     }
   },
   "236:90": {
@@ -498,7 +586,9 @@
     },
     "class_type": "VAELoader",
     "_meta": {
-      "title": "加载VAE"
+      "title": "加载VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
     }
   },
   "236:93": {
@@ -514,7 +604,9 @@
     },
     "class_type": "CLIPTextEncode",
     "_meta": {
-      "title": "CLIP Text Encode (Positive Prompt)"
+      "title": "CLIP Text Encode (Positive Prompt)",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
     }
   },
   "236:89": {
@@ -527,7 +619,9 @@
     },
     "class_type": "CLIPTextEncode",
     "_meta": {
-      "title": "CLIP Text Encode (Negative Prompt)"
+      "title": "CLIP Text Encode (Negative Prompt)",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
     }
   },
   "236:246": {
@@ -562,13 +656,15 @@
     },
     "class_type": "WanFirstLastFrameToVideo",
     "_meta": {
-      "title": "Wan首尾帧视频"
+      "title": "Wan首尾帧视频",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.48"
     }
   },
   "236:86": {
     "inputs": {
       "add_noise": "enable",
-      "noise_seed": 834779646514850,
+      "noise_seed": 283692663059212,
       "steps": [
         "236:118",
         0
@@ -604,7 +700,9 @@
     },
     "class_type": "KSamplerAdvanced",
     "_meta": {
-      "title": "K采样器（高级）"
+      "title": "K采样器（高级）",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
     }
   },
   "236:85": {
@@ -649,68 +747,103 @@
     },
     "class_type": "KSamplerAdvanced",
     "_meta": {
-      "title": "K采样器（高级）"
+      "title": "K采样器（高级）",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
     }
   },
-  "25:249": {
+  "236:301": {
     "inputs": {
+      "sage_attention": "sageattn_qk_int8_pv_fp8_cuda",
+      "allow_compile": false,
       "model": [
-        "25:13",
+        "236:95",
         0
-      ],
-      "pos": [
-        "25:3",
-        0
-      ],
-      "neg": [
-        "25:3",
-        0
-      ],
-      "latent": [
-        "25:23",
-        0
-      ],
-      "vae": [
-        "25:1",
-        2
-      ],
-      "clip": [
-        "25:13",
-        1
       ]
     },
-    "class_type": "easy pipeIn",
+    "class_type": "PathchSageAttentionKJ",
     "_meta": {
-      "title": "Pipe In"
+      "title": "SageAttention 2 (HIGH)"
     }
   },
-  "25:250": {
+  "236:302": {
     "inputs": {
-      "clip_skip": 0,
-      "optional_positive": [
-        "25:17",
-        0
-      ],
-      "positive_token_normalization": "none",
-      "positive_weight_interpretation": "A1111",
-      "optional_negative": "",
-      "negative_token_normalization": "none",
-      "negative_weight_interpretation": "A1111",
-      "a1111_prompt_style": false,
-      "conditioning_mode": "replace",
-      "average_strength": 1.0,
-      "old_cond_start": 0.0,
-      "old_cond_end": 1.0,
-      "new_cond_start": 0.0,
-      "new_cond_end": 1.0,
-      "pipe": [
-        "25:249",
+      "enable_fp16_accumulation": true,
+      "model": [
+        "236:301",
         0
       ]
     },
-    "class_type": "easy pipeEdit",
+    "class_type": "ModelPatchTorchSettings",
     "_meta": {
-      "title": "Positive Encode (A1111 BREAK)"
+      "title": "FP16 Accumulation (HIGH)"
+    }
+  },
+  "236:303": {
+    "inputs": {
+      "backend": "inductor",
+      "fullgraph": false,
+      "mode": "default",
+      "dynamic": "false",
+      "compile_transformer_blocks_only": true,
+      "dynamo_cache_size_limit": 64,
+      "debug_compile_keys": false,
+      "disable_dynamic_vram": false,
+      "model": [
+        "236:302",
+        0
+      ]
+    },
+    "class_type": "TorchCompileModelAdvanced",
+    "_meta": {
+      "title": "TorchCompile (HIGH)"
+    }
+  },
+  "236:304": {
+    "inputs": {
+      "sage_attention": "sageattn_qk_int8_pv_fp8_cuda",
+      "allow_compile": false,
+      "model": [
+        "236:96",
+        0
+      ]
+    },
+    "class_type": "PathchSageAttentionKJ",
+    "_meta": {
+      "title": "SageAttention 2 (LOW)"
+    }
+  },
+  "236:305": {
+    "inputs": {
+      "enable_fp16_accumulation": true,
+      "model": [
+        "236:304",
+        0
+      ]
+    },
+    "class_type": "ModelPatchTorchSettings",
+    "_meta": {
+      "title": "FP16 Accumulation (LOW)"
+    }
+  },
+  "236:306": {
+    "inputs": {
+      "backend": "inductor",
+      "fullgraph": false,
+      "mode": "default",
+      "dynamic": "false",
+      "compile_transformer_blocks_only": true,
+      "dynamo_cache_size_limit": 64,
+      "debug_compile_keys": false,
+      "disable_dynamic_vram": false,
+      "model": [
+        "236:305",
+        0
+      ]
+    },
+    "class_type": "TorchCompileModelAdvanced",
+    "_meta": {
+      "title": "TorchCompile (LOW)"
     }
   }
 }

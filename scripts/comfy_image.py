@@ -154,7 +154,7 @@ def main():
     ap.add_argument("-p", "--prompt", help="prompt 文本（也可以用位置参数）")
     ap.add_argument("prompt_pos", nargs="?", help="prompt 文本")
     ap.add_argument("-f", "--prompt-file", help="从文件读取 prompt")
-    ap.add_argument("--out", help="输出文件或目录（默认 outputs/images/）")
+    ap.add_argument("-o", "--out", help="输出文件或目录（默认 outputs/images/）")
     ap.add_argument("-i", "--image", "--input-image", dest="input_image", help="参考图路径（图生图/编辑，可选）")
     args = ap.parse_args()
 

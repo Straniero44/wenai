@@ -117,7 +117,7 @@ def main():
     ap.add_argument("-t", "--text", help="台词的文本（也可用位置参数 / 从 stdin 读）")
     ap.add_argument("text_pos", nargs="?")
     ap.add_argument("-f", "--text-file", help="从文件读取台词")
-    ap.add_argument("--out", help="输出文件或目录（默认 outputs/audios/）")
+    ap.add_argument("-o", "--out", help="输出文件或目录（默认 outputs/audios/）")
     args = ap.parse_args()
 
     text = args.text or args.text_pos

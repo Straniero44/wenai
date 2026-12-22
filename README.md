@@ -43,7 +43,7 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 - 女主正脸参考图位于 `assets/face-real.jpg`，替换为你自己的正脸图即可让出图长成你的 TA
 - 工作流文件均位于 `workflows/` 目录：不带 `-raw` 后缀的为 **API 格式**（Agent 对接用），带 `-raw` 后缀的为 **UI 格式**（可在 ComfyUI 界面中直接导入显示），详见 `workflows/WORKFLOW.md`
 
-### 4. 脚本版（不依赖 OpenClaw 原生工具）
+### 4. 脚本版（不依赖 OpenClaw 原生工具，用于适配不同 Agent 应用）
 
 除上述原生工具流程（`image_generate` / `tts`）外，`scripts/` 目录下提供功能等价的脚本，可替代原生工具使用：
 

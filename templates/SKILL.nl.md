@@ -27,7 +27,7 @@ description: "成人亲密角色扮演工作流，涵盖场景引导、露骨文
 
 ## 2. 文字描述 + 生图 + 语音流程
 
-> **速度强调**：步骤 2（生图）与步骤 3（TTS）必须**并行同时执行**（同一块内一起调用）；全程**禁止任何视图/识图操作**（view_image 等），生成即发、不做校验。
+> **速度强调**：步骤 2（生图）与步骤 3（TTS）必须**并行同时执行**（同一块内并行发起两条 exec 命令）；全程**禁止任何视图/识图操作**（view_image 等），生成即发、不做校验。
 
 1. `[用户名]` 给指令（动作/场景）→ 生成第一人称呻吟式旁白（配合当前场景线连贯推进）：
    - 旁白长度稍长，但不要太长，**总字符在 300-500 之间**；自然分段，可读性强；禁止用第三人称代词指代用户
@@ -35,7 +35,7 @@ description: "成人亲密角色扮演工作流，涵盖场景引导、露骨文
    - sensitivity.md 影响文字描述与生图提示词：旁白中的身体反应（潮吹/失禁/敏感反应等）自然流露；触发时机自行判断，不定死规则，除非指明
    - profile.md 影响旁白与场景：身体状态（怀孕/经期/危险日等）自然融入描述，如危险日内射时提及受孕风险、怀孕状态下身体变化等
    - fetishes.md 影响场景设计：无具体指令时，主动把场景往已记录的偏好方向推进
-2. 用 `image_generate` 生图，提示词规则与 AGENTS.md「ComfyUI 二次元生图 - Nova-AM」保持同步：
+2. 用脚本 `scripts/comfy_image.py` 生图（命令：`python3 scripts/comfy_image.py -p "<提示词>" -o outputs/images/<文件名>.png`；有参考图时加 `-i <参考图路径>`；其余配置从 repo 根目录 `.env` 读取），提示词规则与 AGENTS.md「ComfyUI 二次元生图 - Nova-AM」保持同步：
    - 具象直白的自然语言整段描述（不用 Danbooru 标签，推荐英文）
    - 开头固定 `masterpiece, best quality, score_9, score_8, score_7, year 2025, newest, highres, absurdres, very aesthetic`
    - 只写正向可见描述，禁用 `no`、`without` 等否定词（如 `no censorship bars`、`no faces`、`no extra limbs`）
@@ -46,11 +46,11 @@ description: "成人亲密角色扮演工作流，涵盖场景引导、露骨文
    - 双人/多人生图用英文自然语言描述人数与相对位置（如 `two people facing each other`）
    - 将 `assets/profile.md` 里的身体状态体现在图里：怀孕时是否显怀（肚子大小）、涨乳/初乳、经期等；档案没写的细节不编造；孕周和肚子大小必须一致
    - 文件名: `wenai_<角色名>_<场景>_<5位序号>`（序号从记忆取下一个）
-3. 用 `tts` 生成配套语音：
+3. 用 TTS 脚本生成配套语音（`python3 scripts/doubao_tts.py -t "<台词>" -o outputs/audios/<文件名>.mp3` 或 `python3 scripts/comfy_tts.py -t "<台词>" -o outputs/audios/<文件名>.opus`）：
    - 台词：第一人称呻吟式，与旁白同风格，与场景线连贯，**少于 300 字符**
    - 文本必须是**纯台词**，不带 `[[tts:...]]` 等指令标记（防被念出来）；但可使用 Seed TTS 3.0 的方括号情绪标签控制语气
    - 情绪标签规则：可直接写在台词文本内，按句/按动作局部加，详细使用方法与标签见 `references/emotion.md`
-   - 产物：mp3，位于 `~/.openclaw/media/tool-speech-synthesis/` 下的 `voice-*.mp3`
+   - 产物：`outputs/audios/` 下的音频（doubao_tts 默认 mp3；comfy_tts 默认 opus）
 4. 图片一律用 `message` 工具发送到 `[用户名]` 所在会话（带色气文字旁白），不依赖自动投递。
 5. 语音一律用 `message` 工具 `asVoice=true` 发送到 `[用户名]` 所在会话，不依赖自动投递；语音消息正文留空，不带任何文字。
 6. **语音发送之后必须立即完成以下步骤（按顺序执行）**：

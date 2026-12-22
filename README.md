@@ -60,6 +60,18 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
   - 适合需要「从二次元到 3D」完整出图时作为独立工具流单独调用，不参与 skill 的自动生图流程，详见 `workflows/WORKFLOW.md`
 - 请将 `image_generate` 指向你的 ComfyUI 服务并加载对应工作流
 
+### 5. 脚本版（不依赖 OpenClaw 原生工具）
+
+除上述原生工具流程（`image_generate` / `tts`）外，`scripts/` 目录下提供功能等价的脚本，可替代原生工具使用：
+
+- `scripts/comfy_image.py`：等价 `image_generate`（comfy/workflow）
+  - `python3 scripts/comfy_image.py -p "<提示词>" [-i <参考图路径>] [-o outputs/images/<文件名>.png]`
+  - 提示词也可用位置参数或 `-f <文件>`
+
+- 配置：复制 `.env.example` 为 `.env` 并按注释填写（ComfyUI 地址 / 工作流 / 节点 id / 密钥 / 音色等）；脚本启动时自动读取根目录 `.env`
+- `templates/`：与本目录 `SKILL*.md` 对应的**脚本版**（生图/语音改为脚本命令），需要时用其替换 `SKILL*.md`
+- 产物：保存到 `outputs/`（`outputs/images/` 生图）
+
 ## 📁 目录结构
 
 ```
@@ -70,6 +82,12 @@ wenai/
 ├── SKILL.3dR.md          # 三次元 3D 版（生图规则对应 3dR v1.0）
 ├── HEARTBEAT.md          # 主动心动（心跳）：随机主动消息（可选，需 Agent 心跳功能）
 ├── CRON.md               # 主动心动（定时）：按节奏主动消息（可选，需 Agent 定时任务功能）
+├── scripts/
+│   └── comfy_image.py    # 生图脚本（等价 image_generate）
+├── templates/            # 脚本版 SKILL*.md（用于替换根目录 SKILL*.md）
+├── outputs/
+│   └── images/           # 生图产物
+└── .env.example          # 脚本环境变量模板（复制为 .env 填写）
 ├── workflows/            # ComfyUI 生图工作流（详见 workflows/WORKFLOW.md）
 │   ├── WORKFLOW.md       # 工作流说明：节点结构 / 使用方法 / 注意
 │   ├── nsfw-3dA-tag-v1.0.json / -raw.json

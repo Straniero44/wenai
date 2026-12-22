@@ -78,7 +78,6 @@ wenai/
 ├── SKILL.nl.md           # 自然语言版（生图规则对应 nl v2.0）
 ├── HEARTBEAT.md          # 主动心动（心跳）：随机主动消息（可选，需 Agent 心跳功能）
 ├── CRON.md               # 主动心动（定时）：按节奏主动消息（可选，需 Agent 定时任务功能）
-│   └── images/           # 生图产物
 ├── workflows/            # ComfyUI 生图工作流（详见 workflows/WORKFLOW.md）
 │   ├── WORKFLOW.md       # 工作流说明：节点结构 / 使用方法 / 注意事项
 │   ├── nsfw-anime-tag-v1.0.json / -raw.json

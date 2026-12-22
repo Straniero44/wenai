@@ -78,12 +78,7 @@ wenai/
 ├── SKILL.nl.md           # 自然语言版（生图规则对应 nl v2.0）
 ├── HEARTBEAT.md          # 主动心动（心跳）：随机主动消息（可选，需 Agent 心跳功能）
 ├── CRON.md               # 主动心动（定时）：按节奏主动消息（可选，需 Agent 定时任务功能）
-├── scripts/
-│   └── comfy_image.py    # 生图脚本（等价 image_generate）
-├── templates/            # 脚本版 SKILL*.md（用于替换根目录 SKILL*.md）
-├── outputs/
 │   └── images/           # 生图产物
-└── .env.example          # 脚本环境变量模板（复制为 .env 填写）
 ├── workflows/            # ComfyUI 生图工作流（详见 workflows/WORKFLOW.md）
 │   ├── WORKFLOW.md       # 工作流说明：节点结构 / 使用方法 / 注意事项
 │   ├── nsfw-anime-tag-v1.0.json / -raw.json
@@ -92,6 +87,12 @@ wenai/
 │   ├── nsfw-anime-nl-v2.0.json / -raw.json
 │   ├── nsfw-anime-gif-v1.0.json / -raw.json
 │   └── （-raw 后缀为 UI 格式，不带为 API 格式）
+├── scripts/
+│   └── comfy_image.py    # 生图脚本（等价 image_generate）
+├── templates/            # 脚本版 SKILL*.md（用于替换根目录 SKILL*.md）
+├── outputs/
+│   └── images/           # 生图产物
+├── .env.example          # 脚本环境变量模板（复制为 .env 填写）
 └── assets/
     ├── sensitivity.md    # TA 的敏感度档案（星级制，随互动成长）
     ├── fetishes.md       # 你的偏好档案（随相处发现）

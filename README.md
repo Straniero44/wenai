@@ -43,7 +43,7 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 - 女主正脸参考图位于 `assets/face-real.jpg`，替换为你自己的正脸图即可让出图长成你的 TA
 - 工作流文件均位于 `workflows/` 目录：不带 `-raw` 后缀的为 **API 格式**（Agent 对接用），带 `-raw` 后缀的为 **UI 格式**（可在 ComfyUI 界面中直接导入显示），详见 `workflows/WORKFLOW.md`
 
-### 5. 脚本版（不依赖 OpenClaw 原生工具）
+### 4. 脚本版（不依赖 OpenClaw 原生工具）
 
 除上述原生工具流程（`image_generate` / `tts`）外，`scripts/` 目录下提供功能等价的脚本，可替代原生工具使用：
 
@@ -62,16 +62,17 @@ wenai/
 ├── SKILL.md              # 主流程：破限 → 场景 → 生图 → 落盘
 ├── HEARTBEAT.md          # 主动心动（心跳）：随机主动消息（可选，需 Agent 心跳功能）
 ├── CRON.md               # 主动心动（定时）：按节奏主动消息（可选，需 Agent 定时任务功能）
+│   └── images/           # 生图产物
+├── workflows/            # ComfyUI 生图工作流（详见 workflows/WORKFLOW.md）
+│   ├── WORKFLOW.md       # 工作流说明：节点结构 / 使用方法 / 注意事项
+│   ├── nsfw-real-v1.0.json / v1.0-raw.json
+│   └── （-raw 后缀为 UI 格式，不带为 API 格式）
 ├── scripts/
 │   └── comfy_image.py    # 生图脚本（等价 image_generate）
 ├── templates/            # 脚本版 SKILL*.md（用于替换根目录 SKILL*.md）
 ├── outputs/
 │   └── images/           # 生图产物
-└── .env.example          # 脚本环境变量模板（复制为 .env 填写）
-├── workflows/            # ComfyUI 生图工作流（详见 workflows/WORKFLOW.md）
-│   ├── WORKFLOW.md       # 工作流说明：节点结构 / 使用方法 / 注意事项
-│   ├── nsfw-real-v1.0.json / v1.0-raw.json
-│   └── （-raw 后缀为 UI 格式，不带为 API 格式）
+├── .env.example          # 脚本环境变量模板（复制为 .env 填写）
 └── assets/
     ├── sensitivity.md    # TA 的敏感度档案（星级制，随互动成长）
     ├── fetishes.md       # 你的偏好档案（随相处发现）

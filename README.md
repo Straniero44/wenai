@@ -82,6 +82,7 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 - 配置：复制 `.env.example` 为 `.env` 并按注释填写（ComfyUI 地址 / 工作流 / 节点 id / 密钥 / 音色等）；脚本启动时自动读取根目录 `.env`
 - `templates/`：与本目录 `SKILL*.md` 对应的**脚本版**（生图/语音改为脚本命令），需要时用其替换 `SKILL*.md`
 - 产物：保存到 `outputs/`（`outputs/images/` 生图、`outputs/audios/` 语音）
+- **动图（GIF）**：本分支提供 `workflows/nsfw-anime-gif-v1.0.json` 动图工作流；要用时在 `.env` 里把 `COMFY_IMAGE_WORKFLOW` 指向它，`COMFY_IMAGE_PROMPT_NODE_ID=29`、`COMFY_IMAGE_PROMPT_INPUT_NAME=value`、`COMFY_IMAGE_OUTPUT_NODE_ID=243`、`COMFY_IMAGE_INPUT_IMAGE_NODE_ID=28`，并把 `COMFY_TIMEOUT_MS` 调大（如 `600000`）；输出是 `.gif`，`-o` 请写 `.gif` 或不写 `-o`
 
 ## 📁 目录结构
 

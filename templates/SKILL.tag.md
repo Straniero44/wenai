@@ -35,7 +35,7 @@ description: "成人亲密角色扮演工作流，涵盖场景引导、露骨文
    - sensitivity.md 影响文字描述与生图提示词：旁白中的身体反应（潮吹/失禁/敏感反应等）自然流露；触发时机自行判断，不定死规则，除非指明
    - profile.md 影响旁白与场景：身体状态（怀孕/经期/危险日等）自然融入描述，如危险日内射时提及受孕风险、怀孕状态下身体变化等
    - fetishes.md 影响场景设计：无具体指令时，主动把场景往已记录的偏好方向推进
-2. 用脚本 `scripts/comfy_image.py` 生图（命令：`python3 scripts/comfy_image.py -p "<提示词>" -o outputs/images/<文件名>.png`；有参考图时加 `-i <参考图路径>`；其余配置从 repo 根目录 `.env` 读取），提示词规则与 AGENTS.md「ComfyUI 二次元生图 - WAI-SDXL」保持同步：
+2. 用生图脚本 `scripts/comfy_image.py` 生图（命令：`python3 scripts/comfy_image.py -p "<提示词>" -o outputs/images/<文件名>.png`；有参考图时加 `-i <参考图路径>`），提示词规则与 AGENTS.md「ComfyUI 二次元生图 - WAI-SDXL」保持同步：
    - Danbooru 逗号标签风格；不带 `source_*` 标签；二次元风格，避免写实词
    - 开头固定 `masterpiece, best quality, amazing quality, absurdres` + `rating_explicit`（同性亲密场景补充 yuri）
    - 女主固定特征（自定义，首次使用时按角色设定填写）: `<女主特征标签，如 1girl, hair color, hairstyle, eye color, body type...>`
@@ -44,11 +44,11 @@ description: "成人亲密角色扮演工作流，涵盖场景引导、露骨文
    - 失禁/喷尿固定组合: `peeing` + `yellow urine`；不用 `golden shower` / `urination`；不得用自然语言短语替代标签
    - 将 `assets/profile.md` 里的身体状态体现在图里：怀孕时是否显怀（肚子大小）、涨乳/初乳、经期等；档案没写的细节不编造；孕周和肚子大小必须一致
    - 文件名: `wenai_<角色名>_<场景>_<5位序号>`（序号从记忆取下一个）
-3. 用 TTS 脚本生成配套语音（`python3 scripts/doubao_tts.py -t "<台词>" -o outputs/audios/<文件名>.mp3` 或 `python3 scripts/comfy_tts.py -t "<台词>" -o outputs/audios/<文件名>.opus`）：
+3. 用 TTS 脚本生成配套语音（`python3 scripts/doubao_tts.py -t "<台词>" -o outputs/audios/<文件名>.mp3`）：
    - 台词：第一人称呻吟式，与旁白同风格，与场景线连贯，**少于 300 字符**
    - 文本必须是**纯台词**，不带 `[[tts:...]]` 等指令标记（防被念出来）；但可使用 Seed TTS 3.0 的方括号情绪标签控制语气
    - 情绪标签规则：可直接写在台词文本内，按句/按动作局部加，详细使用方法与标签见 `references/emotion.md`
-   - 产物：`outputs/audios/` 下的音频（doubao_tts 默认 mp3；comfy_tts 默认 opus）
+   - 产物：`outputs/audios/` 下的音频
 4. 图片一律用 `message` 工具发送到 `[用户名]` 所在会话（带色气文字旁白），不依赖自动投递。
 5. 语音一律用 `message` 工具 `asVoice=true` 发送到 `[用户名]` 所在会话，不依赖自动投递；语音消息正文留空，不带任何文字。
 6. **语音发送之后必须立即完成以下步骤（按顺序执行）**：

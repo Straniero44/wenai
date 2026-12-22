@@ -60,7 +60,7 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
   - 适合需要「从二次元到 3D」完整出图时作为独立工具流单独调用，不参与 skill 的自动生图流程，详见 `workflows/WORKFLOW.md`
 - 请将 `image_generate` 指向你的 ComfyUI 服务并加载对应工作流
 
-### 5. 脚本版（不依赖 OpenClaw 原生工具）
+### 5. 脚本版（不依赖 OpenClaw 原生工具，用于适配不同 Agent 应用）
 
 除上述原生工具流程（`image_generate` / `tts`）外，`scripts/` 目录下提供功能等价的脚本，可替代原生工具使用：
 

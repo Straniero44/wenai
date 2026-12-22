@@ -62,7 +62,7 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 
 ### 5. 脚本版（不依赖 OpenClaw 原生工具，用于适配不同 Agent 应用）
 
-除上述原生工具流程（`image_generate` / `tts`）外，`scripts/` 目录下提供功能等价的脚本，可替代原生工具使用：
+除上述原生工具流程（`image_generate`）外，`scripts/` 目录下提供功能等价的脚本，可替代原生工具使用：
 
 - `scripts/comfy_image.py`：等价 `image_generate`（comfy/workflow）
   - `python3 scripts/comfy_image.py -p "<提示词>" [-i <参考图路径>] [-o outputs/images/<文件名>.png]`

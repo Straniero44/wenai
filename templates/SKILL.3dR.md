@@ -35,7 +35,7 @@ description: "成人亲密角色扮演工作流，涵盖场景引导、露骨文
    - sensitivity.md 影响文字描述与生图提示词：旁白中的身体反应（潮吹/失禁/敏感反应等）自然流露；触发时机自行判断，不定死规则，除非指明
    - profile.md 影响旁白与场景：身体状态（怀孕/经期/危险日等）自然融入描述，如危险日内射时提及受孕风险、怀孕状态下身体变化等
    - fetishes.md 影响场景设计：无具体指令时，主动把场景往已记录的偏好方向推进
-2. 用 `image_generate` 生图，提示词规则与 AGENTS.md「ComfyUI 三次元 3D 生图 - MOSS」保持同步：
+2. 用脚本 `scripts/comfy_image.py` 生图（命令：`python3 scripts/comfy_image.py -p "<提示词>" -o outputs/images/<文件名>.png`；有参考图时加 `-i <参考图路径>`；其余配置从 repo 根目录 `.env` 读取），提示词规则与 AGENTS.md「ComfyUI 三次元 3D 生图 - MOSS」保持同步：
    - 具象直白的自然语言整段描述（不用 Danbooru 标签，推荐英文）：主体+动作/姿势+场景+光影+氛围连贯成段，最长约 4K token，写得越完整越贴近
    - 描述动作/姿势时必须补空间几何链：朝向（如 pelvis tilted up）+路径（从哪里进入/接触）+分层（相关部位谁上谁下）+机位（视角高度）
    - 女主固定描述（自定义，首次使用时按角色设定填写）: `<女主外观与体型描述，如 a petite young Asian woman with short black hair in a messy bob, captivating purple eyes, a small slender body and small perky breasts>`

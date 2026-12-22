@@ -222,7 +222,7 @@
 
 | 节点 | 类型 | 作用 |
 |---|---|---|
-| 1 | Qwen3TTSEngineNode | TTS 引擎：加载 Qwen3-TTS 模型（model_variant=`TTS - CustomVoice 1.7B (Presets + Instruction)`），voice_preset=Serena，中文，**instruct 情感指令**（默认：连声浪叫、鼻音哭腔破音） |
+| 1 | Qwen3TTSEngineNode | TTS 引擎：加载 Qwen3-TTS 模型，voice_preset=Serena，中文，**instruct 情感指令**（默认：连声浪叫、鼻音哭腔破音） |
 | 2 | UnifiedTTSTextNode | **台词输入口（text）**：含分块（400字/块）、缓存、seed |
 | 3 | SaveAudioAdvanced | 输出 opus（128k，前缀 audio/voice） |
 | 4 | PreviewAny | 预览 |
@@ -236,7 +236,6 @@
 
 ## 注意
 
-- 节点 1 的 `model_variant` 必须选当前节点提供的 `TTS - CustomVoice 1.7B (Presets + Instruction)`（旧值 `local:Qwen3-TTS-12Hz-1.7B-CustomVoice` 会报 value_not_in_list）
 - `runtime_mode` 默认 Shared Runtime（⚠️ 开头为正常显示，非错误）
 - 分块参数 max_chars_per_chunk=400，台词较长时自动切分并 100ms 静音衔接
 - enable_audio_cache=true：相同台词+参数命中缓存，重复生成零耗时

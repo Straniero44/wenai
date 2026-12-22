@@ -83,8 +83,13 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 - `templates/`：与本目录 `SKILL*.md` 对应的**脚本版**（生图/语音改为脚本命令），需要时用其替换 `SKILL*.md`
 - 产物：保存到 `outputs/`（`outputs/images/` 生图、`outputs/audios/` 语音）
 - **动图（GIF）**：本分支提供 `workflows/nsfw-anime-gif-v1.0.json` 动图工作流
-  - `.env`：`COMFY_IMAGE_WORKFLOW=workflows/nsfw-anime-gif-v1.0.json`、`COMFY_IMAGE_PROMPT_NODE_ID=29`、`COMFY_IMAGE_PROMPT_INPUT_NAME=value`、`COMFY_IMAGE_OUTPUT_NODE_ID=243`、`COMFY_IMAGE_INPUT_IMAGE_NODE_ID=28`
-  - `COMFY_TIMEOUT_MS` 调大（如 `600000`）
+  - `.env` 改：
+    - `COMFY_IMAGE_WORKFLOW=workflows/nsfw-anime-gif-v1.0.json`
+    - `COMFY_IMAGE_PROMPT_NODE_ID=29`
+    - `COMFY_IMAGE_PROMPT_INPUT_NAME=value`
+    - `COMFY_IMAGE_OUTPUT_NODE_ID=243`
+    - `COMFY_IMAGE_INPUT_IMAGE_NODE_ID=28`
+    - `COMFY_TIMEOUT_MS=600000`
   - 输出是 `.gif`：`-o` 写 `.gif` 或不写 `-o`
 
 ## 📁 目录结构

@@ -18,6 +18,7 @@
 """
 import argparse
 import base64
+import http.client
 import json
 import os
 import sys
@@ -85,7 +86,10 @@ def synth(text, api_key, voice, resource_id, base_url, timeout_s):
     try:
         with urllib.request.urlopen(req, timeout=timeout_s) as r:
             ct = (r.headers.get("Content-Type") or "").lower()
-            raw = r.read()
+            try:
+                raw = r.read()
+            except http.client.IncompleteRead as e:
+                raise IOError(f"incomplete TTS response {len(e.partial or b'')}/{e.expected} bytes")
     except urllib.error.HTTPError as e:
         detail = e.read().decode("utf-8", "replace")
         raise SystemExit(f"Doubao TTS HTTP {e.code}: {detail[:600]}")
@@ -123,6 +127,20 @@ def synth(text, api_key, voice, resource_id, base_url, timeout_s):
     if not chunks:
         raise SystemExit(f"Doubao TTS 没有返回音频数据: {text_body[:300]}")
     return b"".join(chunks)
+
+
+def synth_with_retry(text, api_key, voice, resource_id, base_url, timeout_s):
+    last_err = None
+    for attempt in range(1, 6):
+        try:
+            audio = synth_with_retry(text, api_key, voice, resource_id, base_url, timeout_s)
+            print(f"synthesized {len(audio)} bytes, attempt {attempt}", file=sys.stderr)
+            return audio
+        except (IOError, ConnectionError, TimeoutError, urllib.error.URLError, http.client.HTTPException) as e:
+            last_err = e
+            print(f"TTS attempt {attempt} failed: {e}; retrying", file=sys.stderr)
+            time.sleep(3)
+    raise SystemExit(f"Doubao TTS failed after 5 attempts: {last_err}")
 
 
 def main():

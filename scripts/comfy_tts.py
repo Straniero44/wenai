@@ -91,12 +91,31 @@ def download_file(base_url, f, timeout):
         }
     )
     url = f"{base_url}/view?{query}"
-    try:
-        with urllib.request.urlopen(url, timeout=timeout) as r:
-            return r.read()
-    except urllib.error.HTTPError as e:
-        detail = e.read().decode("utf-8", "replace")
-        raise SystemExit(f"Comfy download failed HTTP {e.code}: {detail[:500]}")
+    name = f.get("filename") or f.get("name")
+    last_err = None
+    for attempt in range(1, 9):
+        try:
+            with urllib.request.urlopen(url, timeout=timeout) as r:
+                expected = r.headers.get("Content-Length")
+                chunks = []
+                while True:
+                    chunk = r.read(65536)
+                    if not chunk:
+                        break
+                    chunks.append(chunk)
+                data = b"".join(chunks)
+            if expected is not None and len(data) != int(expected):
+                raise IOError(f"incomplete download {len(data)}/{expected} bytes")
+            print(f"downloaded {name} ({len(data)} bytes, attempt {attempt})", file=sys.stderr)
+            return data
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", "replace")
+            raise SystemExit(f"Comfy download failed HTTP {e.code}: {detail[:500]}")
+        except Exception as e:
+            last_err = e
+            print(f"download {name} attempt {attempt} failed: {e}; retrying same file", file=sys.stderr)
+            time.sleep(3)
+    raise SystemExit(f"Comfy download failed after 8 attempts for {name}: {last_err}")
 
 
 def unique_path(path: Path) -> Path:

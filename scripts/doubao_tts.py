@@ -7,7 +7,7 @@
     python3 scripts/doubao_tts.py -t "要念的台词" --voice ICL_uranus_female_zh_bingruoshaonv_tob_v3
     python3 scripts/doubao_tts.py -f text.txt
 
-产物默认保存到 <repo>/outputs/audios/。
+产物默认保存到 <skill>/outputs/audios/。
 
 环境变量（优先从 skill 根目录 .env 读取，已存在的进程环境变量优先）:
     VOLCENGINE_TTS_API_KEY      必填，火山引擎语音 API Key

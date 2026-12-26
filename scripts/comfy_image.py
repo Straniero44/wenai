@@ -7,7 +7,7 @@
     python3 scripts/comfy_image.py -f prompt.txt
     python3 scripts/comfy_image.py -p "prompt 文本" --input-image ref.png   # 图生图（可选）
 
-产物默认保存到 <repo>/outputs/images/。
+产物默认保存到 <skill>/outputs/images/。
 
 环境变量（优先从 skill 根目录 .env 读取，已存在的进程环境变量优先）:
     COMFY_BASE_URL                      默认 http://127.0.0.1:8188

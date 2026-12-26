@@ -76,7 +76,7 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 
 ```
 wenai/
-├── SKILL.md              # 主流程：破限 → 场景 → 生图 → 落盘
+├── SKILL.md              # 主流程：场景 → 场景 → 生图 → 落盘
 ├── SKILL.3dA.tag.md      # Danbooru 标签版（生图规则对应 3dA tag v1.0）
 ├── SKILL.3dA.nl.md       # 自然语言版（生图规则对应 3dA nl v1.0）
 ├── SKILL.3dR.md          # 三次元 3D 版（生图规则对应 3dR v1.0）

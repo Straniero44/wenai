@@ -9,7 +9,7 @@
 
 产物默认保存到 <repo>/outputs/audios/。
 
-环境变量（优先从 repo 根目录 .env 读取，已存在的进程环境变量优先）:
+环境变量（优先从 skill 根目录 .env 读取，已存在的进程环境变量优先）:
     VOLCENGINE_TTS_API_KEY      必填，火山引擎语音 API Key
     VOLCENGINE_TTS_BASE_URL     默认 https://voice.cn-beijing.volces.com
     VOLCENGINE_TTS_RESOURCE_ID  默认 doubao-seed-tts-3.0
@@ -162,7 +162,7 @@ def main():
 
     api_key = env("VOLCENGINE_TTS_API_KEY")
     if not api_key:
-        raise SystemExit("缺少 VOLCENGINE_TTS_API_KEY（写在 repo 根目录 .env 里）")
+        raise SystemExit("缺少 VOLCENGINE_TTS_API_KEY（写在 skill 根目录 .env 里）")
     base_url = env("VOLCENGINE_TTS_BASE_URL", "https://voice.cn-beijing.volces.com")
     resource_id = env("VOLCENGINE_TTS_RESOURCE_ID", "doubao-seed-tts-3.0")
     voice = args.voice or env("VOLCENGINE_TTS_VOICE")

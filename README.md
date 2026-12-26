@@ -59,7 +59,7 @@ AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据
 
 ```
 wenai/
-├── SKILL.md              # 主流程：破限 → 场景 → 生图 → 落盘
+├── SKILL.md              # 主流程：场景 → 场景 → 生图 → 落盘
 ├── HEARTBEAT.md          # 主动心动（心跳）：随机主动消息（可选，需 Agent 心跳功能）
 ├── CRON.md               # 主动心动（定时）：按节奏主动消息（可选，需 Agent 定时任务功能）
 ├── workflows/            # ComfyUI 生图工作流（详见 workflows/WORKFLOW.md）

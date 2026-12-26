@@ -9,7 +9,7 @@
 
 产物默认保存到 <repo>/outputs/images/。
 
-环境变量（优先从 repo 根目录 .env 读取，已存在的进程环境变量优先）:
+环境变量（优先从 skill 根目录 .env 读取，已存在的进程环境变量优先）:
     COMFY_BASE_URL                      默认 http://127.0.0.1:8188
     COMFY_IMAGE_WORKFLOW                默认 workflows/nsfw-auto-v2.0.json
     COMFY_IMAGE_PROMPT_NODE_ID          默认 29

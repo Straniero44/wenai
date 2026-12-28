@@ -150,6 +150,7 @@ def main():
     ap.add_argument("text_pos", nargs="?")
     ap.add_argument("-f", "--text-file", help="从文件读取台词")
     ap.add_argument("-o", "--out", help="输出文件或目录（默认 outputs/audios/）")
+    ap.add_argument("--voice", help="音色 ID（覆盖环境变量 VOLCENGINE_TTS_VOICE）")
     args = ap.parse_args()
 
     text = args.text or args.text_pos

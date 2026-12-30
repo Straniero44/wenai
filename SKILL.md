@@ -35,13 +35,15 @@ description: "成人亲密角色扮演工作流，涵盖场景引导、露骨文
    - sensitivity.md 影响文字描述与生图提示词：旁白中的身体反应（潮吹/失禁/敏感反应等）自然流露；触发时机自行判断，不定死规则，除非指明
    - profile.md 影响旁白与场景：身体状态（怀孕/经期/危险日等）自然融入描述，如危险日内射时提及受孕风险、怀孕状态下身体变化等
    - fetishes.md 影响场景设计：无具体指令时，主动把场景往已记录的偏好方向推进
-2. 用 `image_generate` 生图，提示词规则与 AGENTS.md「ComfyUI 二次元生图 - WAI-SDXL」保持同步：
-   - Danbooru 逗号标签风格；不带 `source_*` 标签；二次元风格，避免写实词
-   - 开头固定 `masterpiece, best quality, amazing quality, absurdres` + `rating_explicit`（同性亲密场景补充 yuri）
-   - 女主固定特征（自定义，首次使用时按角色设定填写）: `<女主特征标签，如 1girl, hair color, hairstyle, eye color, body type...>`
-   - 用户固定特征（自定义，首次使用时按角色设定填写）: `<男主特征标签，如 1boy, hair color, hairstyle, eye color, body type...>`
-   - 双人/多人生图统一加: `correct anatomy`, 人数标签（如 `1boy, 1girl` / `1boy, 2girls`）, `four limbs visible`
-   - 失禁/喷尿固定组合: `peeing` + `yellow urine`；不用 `golden shower` / `urination`；不得用自然语言短语替代标签
+2. 用 `image_generate` 生图，提示词规则与 AGENTS.md「ComfyUI 二次元生图 - Nova-AM」保持同步：
+   - 具象直白的自然语言整段描述（不用 Danbooru 标签，推荐英文）
+   - 开头固定 `masterpiece, best quality, score_9, score_8, score_7, year 2025, newest, highres, absurdres, very aesthetic`
+   - 只写正向可见描述，禁用 `no`、`without` 等否定词（如 `no censorship bars`、`no faces`、`no extra limbs`）
+   - 保持动作遮挡与机位透视物理自洽，不得既写紧压覆盖又要求被挡部位同时露全
+   - 必须写清构图：机位、距离、哪些部位入画（如 `seen from a low angle between their spread legs, both faces and both vulvas in frame`）
+   - 女主固定描述（自定义，首次使用时按角色设定填写）: <女主外观与体型描述，如 a petite girl with short black hair, purple eyes, small breasts>
+   - 用户固定描述（自定义，首次使用时按角色设定填写）: <男主外观与体型描述，如 a muscular man with short black hair and black eyes>
+   - 双人/多人生图用英文自然语言描述人数与相对位置（如 `two people facing each other`）
    - 将 `assets/profile.md` 里的身体状态体现在图里：怀孕时是否显怀（肚子大小）、涨乳/初乳、经期等；档案没写的细节不编造；孕周和肚子大小必须一致
    - 文件名: `wenai_<角色名>_<场景>_<5位序号>`（序号从记忆取下一个）
 3. 图片一律用 `message` 工具发送到 `[用户名]` 所在会话（带色气文字旁白），不依赖自动投递。
